@@ -2,8 +2,46 @@
 <html lang="sv" class="dark">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <title>Blom & Liljas Familjechatt</title>
+
+  <!-- PWA & Mobil App-ikon (iOS "Lägg till på hemskärmen" & Android Chrome) -->
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Blom & Lilja" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="theme-color" content="#0a0f1a" />
+
+  <!-- Inline SVG App-ikon för Favicon & Apple Touch Icon -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='112' fill='%230a0f1a'/%3E%3Crect x='24' y='24' width='464' height='464' rx='96' fill='%23161d2b' stroke='%23e58e26' stroke-width='16'/%3E%3Cpath d='M256 392s-128-84-128-176c0-44 36-80 80-80 28 0 48 16 48 36 0-20 20-36 48-36 44 0 80 36 80 80 0 92-128 176-128 176z' fill='%23e58e26'/%3E%3Ccircle cx='356' cy='156' r='28' fill='%2306b6d4'/%3E%3C/svg%3E" />
+  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='112' fill='%230a0f1a'/%3E%3Crect x='24' y='24' width='464' height='464' rx='96' fill='%23161d2b' stroke='%23e58e26' stroke-width='16'/%3E%3Cpath d='M256 392s-128-84-128-176c0-44 36-80 80-80 28 0 48 16 48 36 0-20 20-36 48-36 44 0 80 36 80 80 0 92-128 176-128 176z' fill='%23e58e26'/%3E%3Ccircle cx='356' cy='156' r='28' fill='%2306b6d4'/%3E%3C/svg%3E" />
+
+  <!-- Dynamiskt PWA Web App Manifest för Android/Chrome installation -->
+  <script>
+    (function () {
+      try {
+        const iconSvg = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='112' fill='%230a0f1a'/%3E%3Crect x='24' y='24' width='464' height='464' rx='96' fill='%23161d2b' stroke='%23e58e26' stroke-width='16'/%3E%3Cpath d='M256 392s-128-84-128-176c0-44 36-80 80-80 28 0 48 16 48 36 0-20 20-36 48-36 44 0 80 36 80 80 0 92-128 176-128 176z' fill='%23e58e26'/%3E%3Ccircle cx='356' cy='156' r='28' fill='%2306b6d4'/%3E%3C/svg%3E";
+        const manifest = {
+          name: 'Blom & Liljas Familjechatt',
+          short_name: 'Blom & Lilja',
+          start_url: window.location.pathname || './',
+          display: 'standalone',
+          background_color: '#0a0f1a',
+          theme_color: '#0a0f1a',
+          orientation: 'portrait',
+          icons: [
+            { src: iconSvg, sizes: '192x192', type: 'image/svg+xml' },
+            { src: iconSvg, sizes: '512x512', type: 'image/svg+xml' }
+          ]
+        };
+        const blob = new Blob([JSON.stringify(manifest)], { type: 'application/manifest+json' });
+        const link = document.createElement('link');
+        link.rel = 'manifest';
+        link.href = URL.createObjectURL(blob);
+        document.head.appendChild(link);
+      } catch (_) {}
+    })();
+  </script>
 
   <!-- Google Fonts: Inter & JetBrains Mono -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -33,7 +71,7 @@
   <!-- Babel Standalone för direkt JSX-kompilering i webbläsaren utan byggsteg -->
   <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
 
-  <!-- Firebase v10 Compat SDK via gstatic CDN (fungerar överallt: lokalt, GitHub Pages & Canvas) -->
+  <!-- Firebase v10.12.2 Compat SDK via gstatic CDN (fungerar felfritt på GitHub Pages) -->
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
@@ -51,7 +89,12 @@
       font-family: 'Inter', system-ui, sans-serif;
       overscroll-behavior-y: none;
     }
-    /* Anpassad scrollbar för mörkt taktiskt tema */
+    .safe-top {
+      padding-top: max(0.75rem, env(safe-area-inset-top));
+    }
+    .safe-bottom {
+      padding-bottom: max(0.75rem, env(safe-area-inset-bottom));
+    }
     ::-webkit-scrollbar {
       width: 6px;
       height: 6px;
@@ -150,7 +193,7 @@
       Disc: (p) => <SvgIcon {...p}><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="2"/></SvgIcon>,
       Smartphone: (p) => <SvgIcon {...p}><rect width="14" height="20" x="5" y="2" rx="2" ry="2"/><path d="M12 18h.01"/></SvgIcon>,
       IceCream: (p) => <SvgIcon {...p}><path d="m7 11 4.08 10.35a1 1 0 0 0 1.84 0L17 11"/><path d="M17 7A5 5 0 0 0 7 7"/><path d="M17 7a2 2 0 0 1 0 4H7a2 2 0 0 1 0-4"/></SvgIcon>,
-      Rainbow: (p) => <SvgIcon {...p}><path d="M22 17a10 10 0 0 0-20 0"/><path d="M6 17a6 6 0 0 1 12 0"/><path d="M10 17a2 2 0 0 1 4 0"/></SvgIcon>,
+      Dino: (p) => <SvgIcon {...p}><path d="M14 4h4l2 2v4l-3 1v3h2v3h-3v4h-3v-4H9v4H6v-6l-3-2V8l3 2h5V6l3-2z"/><circle cx="17" cy="7" r="0.8" fill="currentColor"/></SvgIcon>,
       AlertTriangle: (p) => <SvgIcon {...p}><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><path d="M12 9v4"/><path d="M12 17h.01"/></SvgIcon>,
       Globe: (p) => <SvgIcon {...p}><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></SvgIcon>,
       Maximize2: (p) => <SvgIcon {...p}><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" x2="14" y1="3" y2="10"/><line x1="3" x2="10" y1="21" y2="14"/></SvgIcon>,
@@ -162,32 +205,59 @@
       Glasses: (p) => <SvgIcon {...p}><circle cx="6" cy="15" r="4"/><circle cx="18" cy="15" r="4"/><path d="M14 15a2 2 0 0 0-2-2 2 2 0 0 0-2 2"/><path d="M2.5 13 5 7c.7-1.3 1.4-2 3-2"/><path d="M21.5 13 19 7c-.7-1.3-1.5-2-3-2"/></SvgIcon>,
       Settings: (p) => <SvgIcon {...p}><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></SvgIcon>,
       Cloud: (p) => <SvgIcon {...p}><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></SvgIcon>,
-      Database: (p) => <SvgIcon {...p}><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5V19A9 3 0 0 0 21 19V5"/><path d="M3 12A9 3 0 0 0 21 12"/></SvgIcon>
+      Database: (p) => <SvgIcon {...p}><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5V19A9 3 0 0 0 21 19V5"/><path d="M3 12A9 3 0 0 0 21 12"/></SvgIcon>,
+      Share: (p) => <SvgIcon {...p}><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><polyline points="16 6 12 2 8 6"/><line x1="12" x2="12" y1="2" y2="15"/></SvgIcon>
     };
 
     // ============================================================================
-    // 2. FELSÄKER FIREBASE & LOKAL SYNK-MOTOR (Canvas + LocalStorage + GitHub)
+    // 2. PRODUKTIONSKLAR FIREBASE-MOTOR (URL-import via QR + LocalStorage)
     // ============================================================================
-    const FIREBASE_STORAGE_KEY = 'blom_lilja_firebase_config';
-    const appId = typeof window.__app_id !== 'undefined' ? window.__app_id : 'blom-lilja-family-chat';
+    const FIREBASE_STORAGE_KEY = 'blom_lilja_fb_config';
+    const COLLECTION_NAMESPACE = 'blom_lilja_prod_v1';
+
+    // Base64 URL-säker kodning/avkodning för att baka in Firebase-nycklar i QR-länken
+    function encodeBase64Url(str) {
+      try {
+        const bytes = new TextEncoder().encode(str);
+        let bin = '';
+        for (let i = 0; i < bytes.length; i++) {
+          bin += String.fromCharCode(bytes[i]);
+        }
+        return btoa(bin).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+      } catch (_) {
+        return '';
+      }
+    }
+
+    function decodeBase64Url(b64url) {
+      try {
+        let b64 = b64url.replace(/-/g, '+').replace(/_/g, '/');
+        while (b64.length % 4) b64 += '=';
+        const bin = atob(b64);
+        const bytes = new Uint8Array(bin.length);
+        for (let i = 0; i < bin.length; i++) {
+          bytes[i] = bin.charCodeAt(i);
+        }
+        return new TextDecoder().decode(bytes);
+      } catch (_) {
+        return '';
+      }
+    }
 
     function parseFirebaseConfigInput(rawStr) {
       if (!rawStr || typeof rawStr !== 'string') return null;
       const trimmed = rawStr.trim();
       if (!trimmed) return null;
 
-      // Försök först ren JSON
       try {
         const parsed = JSON.parse(trimmed);
         if (parsed && parsed.apiKey) return parsed;
       } catch (_) {}
 
-      // Försök extrahera objekt-blocket { ... } ur en Firebase JS-snippet (const firebaseConfig = { ... };)
       const startIdx = trimmed.indexOf('{');
       const endIdx = trimmed.lastIndexOf('}');
       if (startIdx !== -1 && endIdx > startIdx) {
         let objBody = trimmed.slice(startIdx, endIdx + 1);
-        // Konvertera JS-nycklar utan citattecken (apiKey: "...") till giltig JSON
         objBody = objBody
           .replace(/\/\/.*$/gm, '')
           .replace(/\/\*[\s\S]*?\*\//g, '')
@@ -202,29 +272,33 @@
       return null;
     }
 
-    function getStoredFirebaseConfig() {
-      // 1. Canvas-miljöns injicerade konfiguration
-      if (typeof window.__firebase_config !== 'undefined' && window.__firebase_config) {
-        const canvasCfg =
-          typeof window.__firebase_config === 'string'
-            ? parseFirebaseConfigInput(window.__firebase_config)
-            : window.__firebase_config;
-        if (canvasCfg && canvasCfg.apiKey) {
-          return { config: canvasCfg, source: 'canvas' };
+    function resolveInitialFirebaseConfig() {
+      // 1. Kolla om inbjudningslänken/QR-koden innehåller en inbakad fb-parameter
+      try {
+        const params = new URLSearchParams(window.location.search);
+        const fbParam = params.get('fb');
+        if (fbParam) {
+          const decodedStr = decodeBase64Url(fbParam);
+          const parsedFromUrl = parseFirebaseConfigInput(decodedStr);
+          if (parsedFromUrl && parsedFromUrl.apiKey) {
+            window.localStorage.setItem(FIREBASE_STORAGE_KEY, JSON.stringify(parsedFromUrl));
+            return { config: parsedFromUrl, importedFromUrl: true };
+          }
         }
-      }
-      // 2. Sparad konfiguration i localStorage
+      } catch (_) {}
+
+      // 2. Annars hämta sparad konfiguration från localStorage
       try {
         const saved = window.localStorage.getItem(FIREBASE_STORAGE_KEY);
         if (saved) {
           const parsed = parseFirebaseConfigInput(saved);
           if (parsed && parsed.apiKey) {
-            return { config: parsed, source: 'localStorage' };
+            return { config: parsed, importedFromUrl: false };
           }
         }
       } catch (_) {}
 
-      return { config: null, source: 'none' };
+      return { config: null, importedFromUrl: false };
     }
 
     // ============================================================================
@@ -430,8 +504,8 @@
       { id: 'stjarna', label: 'Stjärna', icon: Icons.Star, color: 'text-amber-400', bg: 'bg-amber-500/15 border-amber-500/40' },
       { id: 'hjarta', label: 'Hjärta', icon: Icons.Heart, color: 'text-rose-400', bg: 'bg-rose-500/15 border-rose-500/40' },
       { id: 'krona', label: 'Krona', icon: Icons.Crown, color: 'text-yellow-300', bg: 'bg-yellow-500/15 border-yellow-500/40' },
-      { id: 'musik', label: 'Musiknot', icon: Icons.Music, color: 'text-emerald-400', bg: 'bg-emerald-500/15 border-emerald-500/40' },
-      { id: 'regnbage', label: 'Regnbåge', icon: Icons.Rainbow, color: 'text-sky-400', bg: 'bg-sky-500/15 border-sky-500/40' }
+      { id: 'dino', label: 'Dinosaurie', icon: Icons.Dino, color: 'text-lime-400', bg: 'bg-lime-500/15 border-lime-500/40' },
+      { id: 'musik', label: 'Musiknot', icon: Icons.Music, color: 'text-emerald-400', bg: 'bg-emerald-500/15 border-emerald-500/40' }
     ];
 
     const MOODS = [
@@ -497,7 +571,7 @@
     };
 
     // ============================================================================
-    // 5. HJÄLPFUNKTIONER: EMOJI-LÅS, BILDKOMPRIMERING, SAFARI-AUDIO & MEDIALÄNKAR
+    // 5. HJÄLPFUNKTIONER (Emoji-kod, Bildkomprimering, Media-länkar, Audio MIME)
     // ============================================================================
     const generateRandomEmojiCode = () => {
       const picks = [];
@@ -516,18 +590,17 @@
       return valid.slice(0, 3);
     };
 
-    // Safari-säker detektering av bästa MIME-typ för MediaRecorder
     function getBestAudioMimeType() {
       if (typeof MediaRecorder === 'undefined') return '';
-      const candidates = [
+      const types = [
         'audio/mp4',
         'audio/webm;codecs=opus',
         'audio/webm',
         'audio/ogg;codecs=opus'
       ];
-      for (const mime of candidates) {
-        if (MediaRecorder.isTypeSupported && MediaRecorder.isTypeSupported(mime)) {
-          return mime;
+      for (const t of types) {
+        if (MediaRecorder.isTypeSupported && MediaRecorder.isTypeSupported(t)) {
+          return t;
         }
       }
       return '';
@@ -577,7 +650,7 @@
     }
 
     // ============================================================================
-    // 6. KOMPONENTER: KONFETTI & DISCO OVERLAYS
+    // 6. KOMPONENTER: KONFETTI & DISCO-ÖVERLÄGG
     // ============================================================================
     function ConfettiOverlay({ active }) {
       const canvasRef = useRef(null);
@@ -775,128 +848,7 @@
     }
 
     // ============================================================================
-    // 8. KOMPONENT: KOPPLA FIREBASE MODAL (Alt 1: Felsäker molninställning)
-    // ============================================================================
-    function FirebaseSettingsModal({
-      isOpen,
-      onClose,
-      firebaseMode,
-      onSaveFirebaseConfig,
-      onClearFirebaseConfig
-    }) {
-      const [configText, setConfigText] = useState(() => {
-        try {
-          return window.localStorage.getItem(FIREBASE_STORAGE_KEY) || '';
-        } catch (_) {
-          return '';
-        }
-      });
-      const [errorMsg, setErrorMsg] = useState('');
-
-      if (!isOpen) return null;
-
-      const handleSave = (e) => {
-        e.preventDefault();
-        setErrorMsg('');
-        const parsed = parseFirebaseConfigInput(configText);
-        if (!parsed || !parsed.apiKey) {
-          setErrorMsg(
-            'Kunde inte läsa någon giltig Firebase-konfiguration. Kontrollera att apiKey och projectId finns med.'
-          );
-          return;
-        }
-        onSaveFirebaseConfig(JSON.stringify(parsed, null, 2));
-        onClose();
-      };
-
-      return (
-        <div className="fixed inset-0 z-[85] flex items-center justify-center bg-black/80 backdrop-blur-md p-4 overflow-y-auto">
-          <div className="w-full max-w-lg bg-[#0f172a] border border-[#2d3748] rounded-[2.5rem] p-6 flex flex-col gap-5 shadow-2xl my-auto">
-            <div className="flex items-center justify-between">
-              <div className="flex items-center gap-3">
-                <div className="p-2.5 rounded-2xl bg-[#161d2b] border border-[#2d3748] text-[#e58e26]">
-                  <Icons.Cloud className="w-6 h-6" />
-                </div>
-                <div>
-                  <h3 className="text-lg font-black uppercase italic text-white">
-                    Koppla Firebase Molnsynk
-                  </h3>
-                  <p className="text-[11px] font-bold uppercase tracking-widest text-slate-400">
-                    {firebaseMode === 'firebase'
-                      ? 'Status: Ansluten till Firebase Moln'
-                      : 'Status: Lokalt Testläge (Synkar flikar på samma enhet)'}
-                  </p>
-                </div>
-              </div>
-              <button
-                type="button"
-                onClick={onClose}
-                className="p-2.5 rounded-2xl bg-[#161d2b] border border-[#2d3748] text-slate-300 hover:border-[#e58e26] hover:text-white transition-all cursor-pointer"
-              >
-                <Icons.X className="w-5 h-5" />
-              </button>
-            </div>
-
-            <div className="bg-[#161d2b] border border-[#2d3748] rounded-2xl p-4 text-xs text-slate-300 space-y-2 leading-relaxed">
-              <p>
-                <strong className="text-white">Lokalt Testläge:</strong> Fungerar direkt utan konton! Öppna denna sida i två webbläsarflikar (en som <span className="text-[#e58e26] font-bold">Blom</span> och en som <span className="text-cyan-400 font-bold">Lilja</span>) för att testa chatt, bilder, röstklipp och spex i realtid.
-              </p>
-              <p>
-                <strong className="text-[#e58e26]">Molnsynk mellan dator & telefon:</strong> Klistra in ditt <code className="text-cyan-300">firebaseConfig</code>-objekt från Firebase Console nedan och aktivera <em>Anonymous Auth</em> + <em>Firestore Database</em>.
-              </p>
-            </div>
-
-            <form onSubmit={handleSave} className="flex flex-col gap-3">
-              <label className="text-[11px] font-bold uppercase tracking-widest text-slate-400">
-                Klistra in Firebase Config (JSON eller JS-kod):
-              </label>
-              <textarea
-                rows={6}
-                value={configText}
-                onChange={(e) => {
-                  setConfigText(e.target.value);
-                  setErrorMsg('');
-                }}
-                placeholder={`{\n  "apiKey": "AIzaSy...",\n  "authDomain": "ditt-projekt.firebaseapp.com",\n  "projectId": "ditt-projekt",\n  "storageBucket": "ditt-projekt.appspot.com",\n  "messagingSenderId": "123456789",\n  "appId": "1:123456789:web:abcdef"\n}`}
-                className="w-full bg-[#0a0f1a] border border-[#2d3748] focus:border-[#e58e26] rounded-2xl p-3.5 font-mono text-xs text-cyan-300 outline-none"
-              />
-
-              {errorMsg && (
-                <div className="bg-rose-500/15 border border-rose-500/40 rounded-xl p-3 text-xs text-rose-300">
-                  {errorMsg}
-                </div>
-              )}
-
-              <div className="flex flex-col sm:flex-row gap-2.5 pt-1">
-                <button
-                  type="submit"
-                  className="flex-1 py-3.5 px-4 rounded-2xl bg-[#e58e26] text-[#0a0f1a] font-bold uppercase tracking-widest text-xs flex items-center justify-center gap-2 hover:brightness-110 transition-all cursor-pointer"
-                >
-                  <Icons.Check className="w-4 h-4 stroke-[2.5]" />
-                  <span>Spara & Anslut Firebase</span>
-                </button>
-
-                {firebaseMode === 'firebase' && (
-                  <button
-                    type="button"
-                    onClick={() => {
-                      onClearFirebaseConfig();
-                      onClose();
-                    }}
-                    className="py-3.5 px-4 rounded-2xl bg-[#161d2b] border border-[#2d3748] hover:border-rose-500 text-rose-400 font-bold uppercase tracking-widest text-xs transition-all cursor-pointer"
-                  >
-                    Växla till Lokalt Läge
-                  </button>
-                )}
-              </div>
-            </form>
-          </div>
-        </div>
-      );
-    }
-
-    // ============================================================================
-    // 9. KOMPONENT: WEBRTC RÖST- & VIDEOSAMTAL OVERLAY
+    // 8. KOMPONENT: WEBRTC RÖST- & VIDEOSAMTAL OVERLAY
     // ============================================================================
     function CallOverlay({
       callState,
@@ -1029,7 +981,7 @@
                 </div>
 
                 {callError && (
-                  <div className="max-w-md bg-rose-500/15 border border-rose-500/40 rounded-2xl p-3.5 text-xs text-rose-200 leading-relaxed">
+                  <div className="max-w-md bg-rose-500/15 border border-rose-500/40 rounded-2xl p-3 text-xs text-rose-200">
                     {callError}
                   </div>
                 )}
@@ -1141,7 +1093,7 @@
     }
 
     // ============================================================================
-    // 10. KOMPONENT: HEMLIG VIP-BILJETT (Magiskt kuvert för Lilja)
+    // 9. KOMPONENT: HEMLIG VIP-BILJETT (Magiskt kuvert för Lilja)
     // ============================================================================
     function SecretTicketScreen({ roomCode, onUnlockTicket, isPreview = false, onClosePreview }) {
       const [isOpening, setIsOpening] = useState(false);
@@ -1266,9 +1218,124 @@
     }
 
     // ============================================================================
-    // 11. KOMPONENT: BJUD IN LILJA MODAL (GitHub Pages-redo QR-kod & Emoji-kod)
+    // 10. KOMPONENT: FIREBASE INSTÄLLNINGAR MODAL
     // ============================================================================
-    function InviteModal({ isOpen, onClose, roomCode, onGenerateNewRoom, onPreviewTicket }) {
+    function FirebaseSettingsModal({
+      isOpen,
+      onClose,
+      firebaseMode,
+      onSaveFirebaseConfig,
+      onClearFirebaseConfig
+    }) {
+      const [configInput, setConfigInput] = useState(() => {
+        try {
+          return window.localStorage.getItem(FIREBASE_STORAGE_KEY) || '';
+        } catch (_) {
+          return '';
+        }
+      });
+      const [errorMsg, setErrorMsg] = useState('');
+
+      if (!isOpen) return null;
+
+      const handleSave = (e) => {
+        e.preventDefault();
+        setErrorMsg('');
+        const parsed = parseFirebaseConfigInput(configInput);
+        if (!parsed || !parsed.apiKey) {
+          setErrorMsg('Kunde inte hitta någon giltig apiKey. Klistra in hela firebaseConfig-objektet.');
+          return;
+        }
+        onSaveFirebaseConfig(JSON.stringify(parsed, null, 2));
+      };
+
+      return (
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 backdrop-blur-md p-4 overflow-y-auto">
+          <div className="w-full max-w-lg bg-[#0f172a] border border-[#2d3748] rounded-[2.5rem] p-6 flex flex-col gap-4 shadow-2xl my-auto">
+            <div className="flex items-center justify-between">
+              <div className="flex items-center gap-3">
+                <div className="p-2.5 rounded-2xl bg-[#161d2b] border border-[#2d3748] text-[#e58e26]">
+                  <Icons.Cloud className="w-6 h-6" />
+                </div>
+                <div>
+                  <h3 className="text-lg font-black uppercase italic text-white">Molnsynk (Firebase)</h3>
+                  <p className="text-[11px] font-bold uppercase tracking-widest text-slate-400">
+                    {firebaseMode === 'firebase' ? 'Status: Ansluten till molnet' : 'Status: Lokalt testläge'}
+                  </p>
+                </div>
+              </div>
+              <button
+                onClick={onClose}
+                className="p-2.5 rounded-2xl bg-[#161d2b] border border-[#2d3748] text-slate-300 hover:border-[#e58e26] hover:text-white transition-all cursor-pointer"
+              >
+                <Icons.X className="w-5 h-5" />
+              </button>
+            </div>
+
+            <div className="bg-[#161d2b] border border-[#2d3748] rounded-2xl p-3.5 text-xs text-slate-300 space-y-1.5 leading-relaxed">
+              <p>
+                För att chatta och ringa mellan <strong>dator och telefon</strong>, klistra in din <code className="text-cyan-300">firebaseConfig</code> nedan (från Firebase Console &rarr; Project Settings &rarr; Web App).
+              </p>
+              <p className="text-slate-400">
+                Tips: Slå på <strong>Anonymous Auth</strong> under Authentication och <strong>Firestore Database</strong> i Firebase Console.
+              </p>
+            </div>
+
+            <form onSubmit={handleSave} className="flex flex-col gap-3">
+              <textarea
+                rows={6}
+                value={configInput}
+                onChange={(e) => {
+                  setConfigInput(e.target.value);
+                  setErrorMsg('');
+                }}
+                placeholder={'{\n  "apiKey": "AIzaSy...",\n  "authDomain": "ditt-projekt.firebaseapp.com",\n  "projectId": "ditt-projekt",\n  ...\n}'}
+                className="w-full bg-[#0a0f1a] border border-[#2d3748] focus:border-[#e58e26] rounded-2xl p-3.5 text-xs font-mono text-cyan-300 outline-none"
+              />
+
+              {errorMsg && (
+                <div className="bg-rose-500/15 border border-rose-500/40 rounded-xl p-2.5 text-xs text-rose-300">
+                  {errorMsg}
+                </div>
+              )}
+
+              <div className="flex flex-col sm:flex-row gap-2.5">
+                <button
+                  type="submit"
+                  className="flex-1 py-3.5 px-4 rounded-2xl bg-[#e58e26] text-[#0a0f1a] font-bold uppercase tracking-widest text-xs flex items-center justify-center gap-2 hover:brightness-110 transition-all cursor-pointer"
+                >
+                  <Icons.Check className="w-4 h-4 stroke-[2.5]" />
+                  <span>Spara & Aktivera Molnsynk</span>
+                </button>
+
+                {firebaseMode === 'firebase' && (
+                  <button
+                    type="button"
+                    onClick={onClearFirebaseConfig}
+                    className="py-3.5 px-4 rounded-2xl bg-[#161d2b] border border-[#2d3748] hover:border-rose-500 text-rose-400 font-bold uppercase tracking-widest text-xs transition-all cursor-pointer"
+                  >
+                    Koppla från
+                  </button>
+                )}
+              </div>
+            </form>
+          </div>
+        </div>
+      );
+    }
+
+    // ============================================================================
+    // 11. KOMPONENT: BJUD IN LILJA MODAL (QR-kod med inbakad Firebase-koppling!)
+    // ============================================================================
+    function InviteModal({
+      isOpen,
+      onClose,
+      roomCode,
+      onGenerateNewRoom,
+      onPreviewTicket,
+      firebaseConfigObj,
+      onOpenFirebaseSettings
+    }) {
       const [copied, setCopied] = useState(false);
 
       const isNonHttpOrigin = useMemo(() => {
@@ -1277,13 +1344,13 @@
       }, []);
 
       const [publishedBaseUrl, setPublishedBaseUrl] = useState(() => {
+        if (!isNonHttpOrigin) {
+          return `${window.location.origin}${window.location.pathname}`;
+        }
         try {
           const saved = window.localStorage.getItem('family_chat_github_url');
           if (saved) return saved;
         } catch (_) {}
-        if (!isNonHttpOrigin) {
-          return `${window.location.origin}${window.location.pathname}`;
-        }
         return 'https://b10msk1.github.io/familjechatt/';
       });
 
@@ -1294,21 +1361,36 @@
         } catch (_) {}
       };
 
+      // Baka in Firebase-konfigurationen + rumskod + profil + VIP-biljett i QR-länken
       const inviteUrl = useMemo(() => {
-        const cleanBase = publishedBaseUrl.trim() || 'https://b10msk1.github.io/familjechatt/';
+        const cleanBase = publishedBaseUrl.trim() || `${window.location.origin}${window.location.pathname}`;
         try {
           const url = new URL(cleanBase.startsWith('http') ? cleanBase : `https://${cleanBase}`);
           url.searchParams.set('room', roomCode);
           url.searchParams.set('user', 'lilja');
           url.searchParams.set('ticket', '1');
+          if (firebaseConfigObj && firebaseConfigObj.apiKey) {
+            const minimalFb = {
+              apiKey: firebaseConfigObj.apiKey,
+              authDomain: firebaseConfigObj.authDomain,
+              projectId: firebaseConfigObj.projectId,
+              storageBucket: firebaseConfigObj.storageBucket,
+              messagingSenderId: firebaseConfigObj.messagingSenderId,
+              appId: firebaseConfigObj.appId
+            };
+            const encodedFb = encodeBase64Url(JSON.stringify(minimalFb));
+            if (encodedFb) {
+              url.searchParams.set('fb', encodedFb);
+            }
+          }
           return url.toString();
         } catch (_) {
-          return `https://b10msk1.github.io/familjechatt/?room=${roomCode}&user=lilja&ticket=1`;
+          return `${cleanBase}?room=${roomCode}&user=lilja&ticket=1`;
         }
-      }, [publishedBaseUrl, roomCode]);
+      }, [publishedBaseUrl, roomCode, firebaseConfigObj]);
 
       const qrImageUrl = useMemo(() => {
-        return `https://api.qrserver.com/v1/create-qr-code/?size=260x260&margin=12&color=0a0f1a&bgcolor=ffffff&data=${encodeURIComponent(
+        return `https://api.qrserver.com/v1/create-qr-code/?size=300x300&margin=12&color=0a0f1a&bgcolor=ffffff&data=${encodeURIComponent(
           inviteUrl
         )}`;
       }, [inviteUrl]);
@@ -1347,7 +1429,7 @@
                     Bjud in Lilja
                   </h2>
                   <p className="text-[11px] font-bold uppercase tracking-widest text-[#e58e26]">
-                    GITHUB PAGES QR-KOD & EMOJI-NYCKEL
+                    MAGISK QR-KOD & VIP-INBJUDAN
                   </p>
                 </div>
               </div>
@@ -1360,20 +1442,40 @@
               </button>
             </div>
 
-            {isNonHttpOrigin && (
-              <div className="bg-amber-500/10 border border-amber-500/40 rounded-2xl p-3.5 flex items-start gap-3 text-xs text-amber-200 leading-relaxed">
-                <Icons.AlertTriangle className="w-5 h-5 text-[#e58e26] shrink-0 mt-0.5" />
+            {firebaseConfigObj && firebaseConfigObj.apiKey ? (
+              <div className="bg-emerald-500/10 border border-emerald-500/40 rounded-2xl p-3.5 flex items-start gap-3 text-xs text-emerald-200 leading-relaxed">
+                <Icons.Check className="w-5 h-5 text-emerald-400 shrink-0 mt-0.5" />
                 <div>
-                  <strong className="text-white block mb-0.5">Lokalt eller förhandsvisningsläge</strong>
-                  Fyll i er publicerade GitHub Pages-adress nedan så blir QR-koden en riktig <code className="text-cyan-300">https://</code>-länk som Liljas telefon kan skanna direkt!
+                  <strong className="text-white block mb-0.5">Molnsynk inbakad i QR-koden!</strong>
+                  När Lilja skannar QR-koden med kameran kopplas hennes telefon automatiskt till ert Firebase-moln och loggar in henne direkt.
                 </div>
+              </div>
+            ) : (
+              <div className="bg-amber-500/10 border border-amber-500/40 rounded-2xl p-3.5 flex items-start justify-between gap-3 text-xs text-amber-200 leading-relaxed">
+                <div className="flex items-start gap-2.5">
+                  <Icons.AlertTriangle className="w-5 h-5 text-[#e58e26] shrink-0 mt-0.5" />
+                  <div>
+                    <strong className="text-white block mb-0.5">Firebase ej kopplat ännu</strong>
+                    Koppla Firebase först så följer molnnycklarna med i QR-koden till Liljas telefon!
+                  </div>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => {
+                    onClose();
+                    onOpenFirebaseSettings();
+                  }}
+                  className="px-3 py-2 rounded-xl bg-[#e58e26] text-[#0a0f1a] font-bold uppercase tracking-wider text-[10px] shrink-0 cursor-pointer"
+                >
+                  Koppla nu
+                </button>
               </div>
             )}
 
             <div className="bg-[#161d2b] border border-[#2d3748] rounded-2xl p-3.5 flex flex-col gap-1.5">
               <label className="text-[10px] font-bold uppercase tracking-widest text-slate-400 flex items-center gap-1.5">
                 <Icons.Globe className="w-3.5 h-3.5 text-cyan-400" />
-                <span>Er GitHub Pages-webbadress</span>
+                <span>Appens webbadress (GitHub Pages)</span>
               </label>
               <input
                 type="url"
@@ -1441,7 +1543,7 @@
                 }`}
               >
                 {copied ? <Icons.Check className="w-4 h-4 stroke-[2.5]" /> : <Icons.Copy className="w-4 h-4" />}
-                <span>{copied ? 'Länk kopierad!' : 'Kopiera inbjudningslänk'}</span>
+                <span>{copied ? 'Magisk länk kopierad!' : 'Kopiera inbjudningslänk'}</span>
               </button>
 
               <button
@@ -2378,7 +2480,7 @@
 
       // Firebase / Lokalt läge
       const [firebaseState, setFirebaseState] = useState(() => {
-        const { config, source } = getStoredFirebaseConfig();
+        const { config, importedFromUrl } = resolveInitialFirebaseConfig();
         if (config && window.firebase) {
           try {
             const fbApp =
@@ -2387,19 +2489,26 @@
                 : window.firebase.initializeApp(config);
             return {
               mode: 'firebase',
-              source,
+              config,
+              importedFromUrl,
               auth: fbApp.auth(),
               db: fbApp.firestore()
             };
           } catch (err) {
-            console.warn('Firebase init misslyckades, kör lokalt testläge:', err);
+            console.warn('Firebase init misslyckades, kör lokalt läge:', err);
           }
         }
-        return { mode: 'local', source: 'none', auth: null, db: null };
+        return { mode: 'local', config: null, importedFromUrl: false, auth: null, db: null };
       });
 
       const [user, setUser] = useState(null);
       const [authReady, setAuthReady] = useState(firebaseState.mode === 'local');
+      const [showPwaHint, setShowPwaHint] = useState(() => {
+        const isStandalone =
+          window.matchMedia?.('(display-mode: standalone)').matches ||
+          window.navigator.standalone === true;
+        return !isStandalone;
+      });
 
       // Rumskod (3-ikoners emoji-nyckel)
       const [roomCode, setRoomCode] = useState(() => {
@@ -2484,12 +2593,15 @@
         };
       }, []);
 
-      // Synka rumskod till localStorage & URL
+      // Synka rumskod till localStorage & rensa känslig fb-parameter ur adressfältet
       useEffect(() => {
         try {
           window.localStorage.setItem('family_chat_emoji_room', roomCode);
           const url = new URL(window.location.href);
           url.searchParams.set('room', roomCode);
+          if (url.searchParams.has('fb')) {
+            url.searchParams.delete('fb');
+          }
           if (activeProfileId) {
             url.searchParams.set('user', activeProfileId);
           }
@@ -2528,13 +2640,9 @@
 
         const initAuth = async () => {
           try {
-            if (typeof window.__initial_auth_token !== 'undefined' && window.__initial_auth_token) {
-              await firebaseState.auth.signInWithCustomToken(window.__initial_auth_token);
-            } else {
-              await firebaseState.auth.signInAnonymously();
-            }
+            await firebaseState.auth.signInAnonymously();
           } catch (err) {
-            console.error('Firebase Auth-fel (kontrollerat):', err);
+            console.error('Firebase Auth-fel (kontrollera att Anonymous Auth är påslaget):', err);
             setAuthReady(true);
           }
         };
@@ -2593,11 +2701,9 @@
           const db = firebaseState.db;
 
           const messagesRef = db
-            .collection('artifacts')
-            .doc(appId)
-            .collection('public')
-            .doc('data')
-            .collection(`family_messages_${roomCode}`);
+            .collection('familjechatt_rum')
+            .doc(`${COLLECTION_NAMESPACE}_${roomCode}`)
+            .collection('messages');
 
           const unsubMessages = messagesRef.onSnapshot(
             (snapshot) => {
@@ -2617,11 +2723,9 @@
           );
 
           const statusRef = db
-            .collection('artifacts')
-            .doc(appId)
-            .collection('public')
-            .doc('data')
-            .collection(`family_status_${roomCode}`);
+            .collection('familjechatt_rum')
+            .doc(`${COLLECTION_NAMESPACE}_${roomCode}`)
+            .collection('status');
 
           const unsubStatus = statusRef.onSnapshot((snapshot) => {
             const statusMap = {};
@@ -2719,11 +2823,9 @@
               try {
                 const db = firebaseState.db;
                 const callDocRef = db
-                  .collection('artifacts')
-                  .doc(appId)
-                  .collection('public')
-                  .doc('data')
-                  .collection(`family_calls_${roomCode}`)
+                  .collection('familjechatt_rum')
+                  .doc(`${COLLECTION_NAMESPACE}_${roomCode}`)
+                  .collection('calls')
                   .doc('active_call');
                 await callDocRef.delete();
               } catch (_) {}
@@ -2761,11 +2863,9 @@
         }
         const db = firebaseState.db;
         const callDocRef = db
-          .collection('artifacts')
-          .doc(appId)
-          .collection('public')
-          .doc('data')
-          .collection(`family_calls_${roomCode}`)
+          .collection('familjechatt_rum')
+          .doc(`${COLLECTION_NAMESPACE}_${roomCode}`)
+          .collection('calls')
           .doc('active_call');
 
         const unsub = callDocRef.onSnapshot(
@@ -2861,14 +2961,12 @@
           };
 
           const db = firebaseState.db;
-          const baseCol = db
-            .collection('artifacts')
-            .doc(appId)
-            .collection('public')
-            .doc('data');
+          const roomDoc = db
+            .collection('familjechatt_rum')
+            .doc(`${COLLECTION_NAMESPACE}_${roomCode}`);
 
-          const callerIceCol = baseCol.collection(`family_call_ice_${roomCode}_caller`);
-          const calleeIceCol = baseCol.collection(`family_call_ice_${roomCode}_callee`);
+          const callerIceCol = roomDoc.collection('call_ice_caller');
+          const calleeIceCol = roomDoc.collection('call_ice_callee');
 
           pc.onicecandidate = (event) => {
             if (event.candidate) {
@@ -2879,7 +2977,7 @@
           const offerDescription = await pc.createOffer();
           await pc.setLocalDescription(offerDescription);
 
-          const callDocRef = baseCol.collection(`family_calls_${roomCode}`).doc('active_call');
+          const callDocRef = roomDoc.collection('calls').doc('active_call');
           await callDocRef.set({
             callerId: activeProfileId,
             callType: actualType,
@@ -2941,13 +3039,11 @@
 
         try {
           const db = firebaseState.db;
-          const baseCol = db
-            .collection('artifacts')
-            .doc(appId)
-            .collection('public')
-            .doc('data');
+          const roomDoc = db
+            .collection('familjechatt_rum')
+            .doc(`${COLLECTION_NAMESPACE}_${roomCode}`);
 
-          const callDocRef = baseCol.collection(`family_calls_${roomCode}`).doc('active_call');
+          const callDocRef = roomDoc.collection('calls').doc('active_call');
           const snap = await callDocRef.get();
           const callData = snap.data();
 
@@ -2985,8 +3081,8 @@
             event.streams[0].getTracks().forEach((track) => remote.addTrack(track));
           };
 
-          const callerIceCol = baseCol.collection(`family_call_ice_${roomCode}_caller`);
-          const calleeIceCol = baseCol.collection(`family_call_ice_${roomCode}_callee`);
+          const callerIceCol = roomDoc.collection('call_ice_caller');
+          const calleeIceCol = roomDoc.collection('call_ice_callee');
 
           pc.onicecandidate = (event) => {
             if (event.candidate) {
@@ -3082,11 +3178,9 @@
         try {
           const db = firebaseState.db;
           const messagesRef = db
-            .collection('artifacts')
-            .doc(appId)
-            .collection('public')
-            .doc('data')
-            .collection(`family_messages_${roomCode}`);
+            .collection('familjechatt_rum')
+            .doc(`${COLLECTION_NAMESPACE}_${roomCode}`)
+            .collection('messages');
 
           await messagesRef.add({
             ...newMsgObj,
@@ -3138,11 +3232,9 @@
         try {
           const db = firebaseState.db;
           await db
-            .collection('artifacts')
-            .doc(appId)
-            .collection('public')
-            .doc('data')
-            .collection(`family_status_${roomCode}`)
+            .collection('familjechatt_rum')
+            .doc(`${COLLECTION_NAMESPACE}_${roomCode}`)
+            .collection('status')
             .doc(activeProfileId)
             .set({
               moodId,
@@ -3167,11 +3259,9 @@
         try {
           const db = firebaseState.db;
           const colRef = db
-            .collection('artifacts')
-            .doc(appId)
-            .collection('public')
-            .doc('data')
-            .collection(`family_messages_${roomCode}`);
+            .collection('familjechatt_rum')
+            .doc(`${COLLECTION_NAMESPACE}_${roomCode}`)
+            .collection('messages');
 
           await Promise.all(messages.map((msg) => colRef.doc(msg.id).delete()));
         } catch (err) {
@@ -3281,7 +3371,7 @@
           {/* ==================================================================== */}
           {/* HEADER: PROFILER, HUMÖR, RING-KNAPPAR, BJUD IN, FIREBASE & RENSA     */}
           {/* ==================================================================== */}
-          <header className="sticky top-0 z-30 bg-[#0f172a]/90 backdrop-blur-md border-b border-[#1e293b] px-3 sm:px-6 py-3">
+          <header className="sticky top-0 z-30 bg-[#0f172a]/90 backdrop-blur-md border-b border-[#1e293b] px-3 sm:px-6 pb-3 safe-top">
             <div className="max-w-4xl mx-auto flex items-center justify-between gap-2">
               {/* Vänster: Aktiv profil & Humörväljare */}
               <div className="flex items-center gap-2.5 sm:gap-3">
@@ -3451,6 +3541,26 @@
             className="flex-1 overflow-y-auto px-3 sm:px-6 py-4 space-y-4"
           >
             <div className="max-w-4xl mx-auto flex flex-col gap-4 pb-2">
+              {/* Diskret tips-banner för att spara som app på hemskärmen */}
+              {showPwaHint && (
+                <div className="bg-[#161d2b]/90 border border-[#2d3748] rounded-2xl px-4 py-2.5 flex items-center justify-between gap-3 text-xs text-slate-300">
+                  <div className="flex items-center gap-2.5">
+                    <Icons.Share className="w-4 h-4 text-cyan-400 shrink-0" />
+                    <span>
+                      <strong className="text-white">Tips:</strong> Tryck på webbläsarens <span className="text-cyan-400 font-semibold">Dela / Meny</span> och välj <span className="text-[#e58e26] font-semibold">"Lägg till på hemskärmen"</span> för att få en egen app-ikon!
+                    </span>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => setShowPwaHint(false)}
+                    className="p-1 text-slate-400 hover:text-white cursor-pointer shrink-0"
+                    aria-label="Stäng tips"
+                  >
+                    <Icons.X className="w-4 h-4" />
+                  </button>
+                </div>
+              )}
+
               {loadingMessages ? (
                 <div className="text-center py-12 text-slate-400 text-xs uppercase tracking-widest">
                   Laddar familjekanalen...
@@ -3851,7 +3961,7 @@
           {/* ==================================================================== */}
           {/* BOTTENPANEL: BARNVÄNLIGA MEDIA- & SPEXVERKTYG + TEXTFÄLT             */}
           {/* ==================================================================== */}
-          <footer className="bg-[#0f172a]/95 backdrop-blur-md border-t border-[#1e293b] px-3 sm:px-6 py-3">
+          <footer className="bg-[#0f172a]/95 backdrop-blur-md border-t border-[#1e293b] px-3 sm:px-6 pt-3 safe-bottom">
             <div className="max-w-4xl mx-auto flex flex-col gap-2.5">
               <input
                 ref={fileInputRef}
@@ -4002,6 +4112,8 @@
             roomCode={roomCode}
             onGenerateNewRoom={() => setRoomCode(generateRandomEmojiCode())}
             onPreviewTicket={() => setIsTicketPreview(true)}
+            firebaseConfigObj={firebaseState.config}
+            onOpenFirebaseSettings={() => setIsFirebaseSettingsOpen(true)}
           />
 
           <DrawingModal
