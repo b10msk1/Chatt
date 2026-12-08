@@ -2,596 +2,853 @@
 <html lang="sv" class="dark">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <title>Min 3D-Avatar Studio • Blom & Lilja</title>
-
-  <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <meta name="theme-color" content="#0a0f1a" />
-
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>3D Avatar Studio — Familjechatten</title>
   <script src="https://cdn.tailwindcss.com"></script>
-  <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
-  <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
-  <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
-
-  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
-  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
-  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
-
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;600;700&display=swap" rel="stylesheet">
   <style>
-    * { -webkit-tap-highlight-color: transparent; box-sizing: border-box; }
     body {
-      margin: 0;
-      background: radial-gradient(circle at top, #1e1b4b 0%, #0a0f1a 65%);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background: radial-gradient(circle at top, #172033 0%, #090d16 100%);
       color: #f8fafc;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      min-height: 100dvh;
-      padding-bottom: env(safe-area-inset-bottom);
+      min-height: 100vh;
+      overflow-x: hidden;
     }
-    .no-scrollbar::-webkit-scrollbar { display: none; }
-    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
-    @keyframes magicPulse {
-      0%, 100% { transform: scale(1); }
-      50% { transform: scale(1.03); }
+    h1, h2, h3, .font-playful {
+      font-family: 'Fredoka', sans-serif;
     }
-    .animate-magic { animation: magicPulse 3s ease-in-out infinite; }
+    /* Rutigt transparensmönster bakom färdig frilagd avatar */
+    .checkerboard {
+      background-color: #1e293b;
+      background-image:
+        linear-gradient(45deg, #0f172a 25%, transparent 25%),
+        linear-gradient(-45deg, #0f172a 25%, transparent 25%),
+        linear-gradient(45deg, transparent 75%, #0f172a 75%),
+        linear-gradient(-45deg, transparent 75%, #0f172a 75%);
+      background-size: 20px 20px;
+      background-position: 0 0, 0 10px, 10px -10px, -10px 0px;
+    }
+    .chip-active {
+      border-color: #38bdf8 !important;
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.25), rgba(168, 85, 247, 0.25)) !important;
+      box-shadow: 0 0 15px rgba(56, 189, 248, 0.35);
+      transform: translateY(-1px);
+    }
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-6px); }
+    }
+    .animate-float {
+      animation: floatSlow 3.5s ease-in-out infinite;
+    }
   </style>
 </head>
-<body>
-  <div id="root"></div>
+<body class="pb-16">
 
-  <script type="text/babel">
-    const { useState, useEffect, useRef, useMemo } = React;
+  <!-- Toppmeny -->
+  <header class="sticky top-0 z-40 bg-slate-950/85 backdrop-blur-md border-b border-slate-800/80 px-3 py-2.5">
+    <div class="max-w-4xl mx-auto flex items-center justify-between gap-2">
+      <div class="flex items-center gap-2">
+        <a id="backChatBtn" href="index.html" class="px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs sm:text-sm font-bold flex items-center gap-1.5 transition">
+          <span>💬</span> <span>Chatten</span>
+        </a>
+        <a id="backProfilBtn" href="profil.html" class="px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs sm:text-sm font-bold flex items-center gap-1.5 transition">
+          <span>👤</span> <span>Profil</span>
+        </a>
+      </div>
+      <div class="flex items-center gap-2">
+        <span id="userBadge" class="px-3 py-1.5 rounded-full bg-indigo-500/20 border border-indigo-400/40 text-indigo-200 text-xs font-bold">
+          👤 Laddar...
+        </span>
+      </div>
+    </div>
+  </header>
 
-    // =========================================================================
-    // 1. KONFIGURATION & TRIPPEL-BACKUP (Delas med index.html, meny.html & profil.html)
-    // =========================================================================
-    const DEFAULT_FIREBASE_CONFIG = {
-      apiKey: "AIzaSyCfkPHejKWK7oHz6pnRJbi5nnvAKvhG9ic",
-      authDomain: "chatt-5a7e9.firebaseapp.com",
-      projectId: "chatt-5a7e9",
-      storageBucket: "chatt-5a7e9.firebasestorage.app",
-      messagingSenderId: "379724260614",
-      appId: "1:379724260614:web:45305307ac12019398ea87",
-      measurementId: "G-98VW8LZZ29"
-    };
+  <main class="max-w-4xl mx-auto px-3 sm:px-5 pt-5 space-y-6">
 
-    const APP_ID_NS = 'blom-lilja-family';
-    const STORAGE_KEY_AVATARS = 'blom_lilja_shared_avatars_v1';
-    const STORAGE_KEY_WARDROBE = 'blom_lilja_avatar_wardrobe_v1';
-    const STORAGE_KEY_MSGS = 'blom_lilja_offline_msgs_v1';
+    <!-- Rubrik -->
+    <div class="text-center space-y-1">
+      <h1 class="text-2xl sm:text-3xl font-bold bg-gradient-to-r from-sky-400 via-fuchsia-400 to-amber-300 bg-clip-text text-transparent">
+        ✨ 3D Avatar Studio
+      </h1>
+      <p class="text-xs sm:text-sm text-slate-300">
+        Skapa din animerade helkroppsfigur — med automatisk genomskinlig bakgrund!
+      </p>
+    </div>
 
-    const ImmortalStore = {
-      dbName: 'BlomLiljaImmortalDB_v1',
-      storeName: 'kv_backup',
-      openDB() {
-        return new Promise((resolve, reject) => {
-          if (!window.indexedDB) return reject('No IDB');
-          const req = indexedDB.open(this.dbName, 1);
+    <!-- Huvudsektion: Förhandsvisning + Selfie-analys -->
+    <div class="grid grid-cols-1 md:grid-cols-12 gap-5 items-start">
+
+      <!-- Vänster/Topp: Live Helkroppsscen -->
+      <div class="md:col-span-5 bg-slate-900/90 border border-slate-800 rounded-3xl p-4 shadow-2xl space-y-4">
+        <div class="relative w-full aspect-[3/4] rounded-2xl checkerboard border border-slate-700/80 overflow-hidden flex items-center justify-center">
+          <!-- Laddningsindikator -->
+          <div id="loadingOverlay" class="hidden absolute inset-0 z-20 bg-slate-950/85 backdrop-blur-sm flex flex-col items-center justify-center p-4 text-center space-y-3">
+            <div class="w-12 h-12 border-4 border-sky-400 border-t-transparent rounded-full animate-spin"></div>
+            <p class="font-playful text-base text-sky-300">Skapar din 3D-figur från topp till tå...</p>
+            <p class="text-xs text-slate-400">Tar ca 5–10 sekunder</p>
+          </div>
+
+          <!-- Färdig bild -->
+          <img id="avatarPreviewImg" src="" alt="Din 3D Avatar" class="hidden w-full h-full object-contain animate-float p-1" />
+
+          <!-- Startplatshållare -->
+          <div id="emptyStage" class="text-center p-5 space-y-2">
+            <div class="text-5xl">🧍✨</div>
+            <p class="font-playful text-base text-slate-200">Din 3D-avatar visas här</p>
+            <p class="text-xs text-slate-400">Välj person, kläder eller ladda upp en selfie och tryck på "Skapa min 3D-Avatar"</p>
+          </div>
+
+          <!-- Statusbricka för genomskinlig bakgrund -->
+          <div id="transparentBadge" class="hidden absolute top-2.5 left-2.5 px-2.5 py-1 rounded-full bg-emerald-500/90 text-slate-950 text-[11px] font-bold shadow">
+            ✓ Genomskinlig bakgrund
+          </div>
+        </div>
+
+        <!-- Huvudknappar -->
+        <div class="space-y-2.5">
+          <button id="generateBtn" class="w-full py-3.5 px-4 rounded-2xl bg-gradient-to-r from-sky-500 via-indigo-500 to-fuchsia-500 hover:brightness-110 active:scale-[0.99] text-white font-playful text-base sm:text-lg font-bold shadow-lg shadow-indigo-500/30 transition flex items-center justify-center gap-2">
+            <span>🪄</span> <span>Skapa min 3D-Avatar!</span>
+          </button>
+
+          <button id="useAvatarBtn" disabled class="w-full py-3 px-4 rounded-2xl bg-emerald-500 hover:bg-emerald-400 disabled:opacity-40 disabled:pointer-events-none text-slate-950 font-playful text-sm sm:text-base font-bold shadow-lg shadow-emerald-500/20 transition flex items-center justify-center gap-2">
+            <span>✅</span> <span>Använd som min Avatar (tar bort bakgrund)</span>
+          </button>
+
+          <div class="grid grid-cols-2 gap-2">
+            <button id="sendToChatBtn" disabled class="py-2.5 px-3 rounded-xl bg-slate-800 hover:bg-slate-700 disabled:opacity-40 text-xs font-bold text-sky-300 border border-slate-700 transition flex items-center justify-center gap-1.5">
+              <span>💬</span> <span>Skicka i chatten</span>
+            </button>
+            <button id="downloadPngBtn" disabled class="py-2.5 px-3 rounded-xl bg-slate-800 hover:bg-slate-700 disabled:opacity-40 text-xs font-bold text-amber-300 border border-slate-700 transition flex items-center justify-center gap-1.5">
+              <span>💾</span> <span>Spara PNG</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Höger/Botten: Smart Fotoanalys & Anpassningsval -->
+      <div class="md:col-span-7 space-y-4">
+
+        <!-- Kort 1: Skapa utifrån foto / Selfie + Fota kläder -->
+        <div class="bg-slate-900/90 border border-indigo-500/30 rounded-3xl p-4 space-y-3">
+          <div class="flex items-center justify-between">
+            <h2 class="font-playful text-base sm:text-lg text-indigo-300 flex items-center gap-2">
+              <span>📸</span> <span>Skapa från foto (Selfie eller Kläder)</span>
+            </h2>
+            <span class="text-[11px] px-2 py-0.5 rounded-full bg-indigo-500/20 text-indigo-300 font-semibold">100% Gratis</span>
+          </div>
+          <p class="text-xs text-slate-300">
+            Ladda upp eller ta en selfie på dig själv så läser appen av din hårfärg, hudton och tröjfärg och ställer in avataren automatiskt!
+          </p>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            <label class="cursor-pointer py-2.5 px-3 rounded-2xl bg-indigo-600/30 hover:bg-indigo-600/45 border border-indigo-400/40 text-center text-xs sm:text-sm font-bold text-white flex items-center justify-center gap-2 transition">
+              <span>🤳</span> <span>Analysera Selfie / Foto</span>
+              <input id="selfieInput" type="file" accept="image/*" class="hidden" />
+            </label>
+
+            <label class="cursor-pointer py-2.5 px-3 rounded-2xl bg-fuchsia-600/30 hover:bg-fuchsia-600/45 border border-fuchsia-400/40 text-center text-xs sm:text-sm font-bold text-white flex items-center justify-center gap-2 transition">
+              <span>👕</span> <span>Fota egna kläder</span>
+              <input id="clothesInput" type="file" accept="image/*" class="hidden" />
+            </label>
+          </div>
+
+          <!-- Resultat från bildanalys -->
+          <div id="photoAnalysisBox" class="hidden rounded-2xl bg-slate-950/80 border border-slate-800 p-3 flex items-center gap-3">
+            <img id="analyzedThumb" src="" alt="Analyserat foto" class="w-12 h-12 rounded-xl object-cover border border-slate-700" />
+            <div class="text-xs space-y-0.5">
+              <p id="analysisTitle" class="font-bold text-emerald-400">✓ Foto analyserat!</p>
+              <p id="analysisDesc" class="text-slate-300">Hårfärg och klädfärg har uppdaterats automatiskt.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Kort 2: Person & Ålder (Man, Kvinna, Barn m.m.) -->
+        <div class="bg-slate-900/90 border border-slate-800 rounded-3xl p-4 space-y-3">
+          <h2 class="font-playful text-base sm:text-lg text-sky-300 flex items-center gap-2">
+            <span>🧑</span> <span>1. Vem ska avataren föreställa?</span>
+          </h2>
+          <div id="personaGrid" class="grid grid-cols-2 sm:grid-cols-4 gap-2"></div>
+
+          <div class="pt-1">
+            <label class="block text-xs font-semibold text-slate-400 mb-1.5">Kroppsbyggnad & Längd</label>
+            <div id="buildGrid" class="grid grid-cols-3 gap-2"></div>
+          </div>
+        </div>
+
+        <!-- Kort 3: Ansikte, Hår & Detaljer -->
+        <div class="bg-slate-900/90 border border-slate-800 rounded-3xl p-4 space-y-3">
+          <h2 class="font-playful text-base sm:text-lg text-amber-300 flex items-center gap-2">
+            <span>💇</span> <span>2. Hår, Hudton & Ansikte</span>
+          </h2>
+
+          <div>
+            <label class="block text-xs font-semibold text-slate-400 mb-1.5">Hudton</label>
+            <div id="skinGrid" class="flex flex-wrap gap-2"></div>
+          </div>
+
+          <div>
+            <label class="block text-xs font-semibold text-slate-400 mb-1.5">Hårstil</label>
+            <div id="hairStyleGrid" class="grid grid-cols-2 sm:grid-cols-3 gap-2"></div>
+          </div>
+
+          <div>
+            <label class="block text-xs font-semibold text-slate-400 mb-1.5">Hårfärg</label>
+            <div id="hairColorGrid" class="flex flex-wrap gap-2"></div>
+          </div>
+
+          <div>
+            <label class="block text-xs font-semibold text-slate-400 mb-1.5">Ansiktsdetaljer & Uttryck</label>
+            <div id="faceDetailGrid" class="grid grid-cols-2 sm:grid-cols-3 gap-2"></div>
+          </div>
+        </div>
+
+        <!-- Kort 4: Kläder, Skor & Bakgrundsfärg (för automatisk friläggning) -->
+        <div class="bg-slate-900/90 border border-slate-800 rounded-3xl p-4 space-y-3">
+          <h2 class="font-playful text-base sm:text-lg text-fuchsia-300 flex items-center gap-2">
+            <span>👗</span> <span>3. Kläder & Studiobakgrund</span>
+          </h2>
+
+          <div>
+            <label class="block text-xs font-semibold text-slate-400 mb-1.5">Klädstil (Helkropp)</label>
+            <div id="outfitGrid" class="grid grid-cols-2 sm:grid-cols-3 gap-2"></div>
+          </div>
+
+          <div>
+            <label class="block text-xs font-semibold text-slate-400 mb-1.5">Skor</label>
+            <div id="shoesGrid" class="grid grid-cols-2 sm:grid-cols-4 gap-2"></div>
+          </div>
+
+          <div>
+            <label class="block text-xs font-semibold text-slate-400 mb-1">
+              Studiobakgrund (tas bort automatiskt när du trycker på "Använd som min Avatar")
+            </label>
+            <div id="bgGrid" class="grid grid-cols-2 sm:grid-cols-4 gap-2"></div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Odödlig Garderob -->
+    <section class="bg-slate-900/90 border border-slate-800 rounded-3xl p-4 sm:p-5 space-y-3">
+      <div class="flex items-center justify-between">
+        <h2 class="font-playful text-lg text-emerald-300 flex items-center gap-2">
+          <span>🪞</span> <span>Mina Sparade 3D-Avatarer (Garderoben)</span>
+        </h2>
+        <span id="wardrobeCount" class="text-xs text-slate-400 font-semibold">0 sparade</span>
+      </div>
+      <div id="wardrobeGrid" class="grid grid-cols-2 sm:grid-cols-4 md:grid-cols-5 gap-3">
+        <p class="text-xs text-slate-400 col-span-full">Inga sparade avatarer än. Skapa din första ovan!</p>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Toast-meddelande -->
+  <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 hidden px-4 py-2.5 rounded-2xl bg-slate-900 border border-sky-400/50 text-white text-xs sm:text-sm font-bold shadow-2xl"></div>
+
+  <!-- Firebase & App-logik -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+    import { getAuth, signInAnonymously } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+    import { getFirestore, doc, setDoc, getDoc, collection, addDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+    // Läs URL-parametrar & Trippel-Backup-nycklar
+    const params = new URLSearchParams(window.location.search);
+    const roomCode = params.get("room") || localStorage.getItem("family_room_code") || "cat-rocket-icecream";
+    const activeUser = params.get("user") || localStorage.getItem("family_active_user") || "Lilja";
+
+    localStorage.setItem("family_room_code", roomCode);
+    localStorage.setItem("family_active_user", activeUser);
+
+    // Uppdatera länkar så rum & användare följer med
+    document.getElementById("backChatBtn").href = `index.html?room=${encodeURIComponent(roomCode)}&user=${encodeURIComponent(activeUser)}`;
+    document.getElementById("backProfilBtn").href = `profil.html?room=${encodeURIComponent(roomCode)}&user=${encodeURIComponent(activeUser)}`;
+    document.getElementById("userBadge").textContent = `👤 ${activeUser}`;
+
+    // Firebase-initiering (samma konfiguration som chatten)
+    const firebaseConfig = typeof __firebase_config !== "undefined"
+      ? JSON.parse(__firebase_config)
+      : {
+          apiKey: "",
+          authDomain: "chatt-5a7e9.firebaseapp.com",
+          projectId: "chatt-5a7e9",
+          storageBucket: "chatt-5a7e9.firebasestorage.app",
+          messagingSenderId: "849558145172",
+          appId: "1:849558145172:web:d8958f3d44f08d6c1cb9ef"
+        };
+
+    const appId = typeof __app_id !== "undefined" ? __app_id : "blom-lilja-family";
+    let db = null;
+    try {
+      const fbApp = initializeApp(firebaseConfig);
+      const auth = getAuth(fbApp);
+      db = getFirestore(fbApp);
+      signInAnonymously(auth).catch(() => {});
+    } catch (e) {
+      console.warn("Kör lokalt läge:", e);
+    }
+
+    // IndexedDB Hjälpare (Odödligt lokalt minne)
+    function idbSet(key, val) {
+      return new Promise((resolve) => {
+        try {
+          const req = indexedDB.open("BlomLiljaImmortalDB", 2);
           req.onupgradeneeded = () => {
-            if (!req.result.objectStoreNames.contains(this.storeName)) {
-              req.result.createObjectStore(this.storeName);
+            if (!req.result.objectStoreNames.contains("kv")) {
+              req.result.createObjectStore("kv");
             }
           };
-          req.onsuccess = () => resolve(req.result);
-          req.onerror = () => reject(req.error);
-        });
-      },
-      async get(key, fallback = null) {
-        let fromLS = null;
-        try {
-          const raw = localStorage.getItem(key);
-          if (raw !== null) fromLS = JSON.parse(raw);
-        } catch (e) {}
-        try {
-          const db = await this.openDB();
-          const fromIDB = await new Promise((resolve) => {
-            const tx = db.transaction(this.storeName, 'readonly');
-            const req = tx.objectStore(this.storeName).get(key);
-            req.onsuccess = () => resolve(req.result);
-            req.onerror = () => resolve(undefined);
-          });
-          if (fromIDB !== undefined && fromIDB !== null) return fromIDB;
-        } catch (e) {}
-        return fromLS !== null ? fromLS : fallback;
-      },
-      async set(key, value) {
-        try { localStorage.setItem(key, JSON.stringify(value)); } catch (e) {}
-        try {
-          const db = await this.openDB();
-          const tx = db.transaction(this.storeName, 'readwrite');
-          tx.objectStore(this.storeName).put(value, key);
-        } catch (e) {}
-      }
-    };
+          req.onsuccess = () => {
+            const tx = req.result.transaction("kv", "readwrite");
+            tx.objectStore("kv").put(val, key);
+            tx.oncomplete = () => resolve(true);
+            tx.onerror = () => resolve(false);
+          };
+          req.onerror = () => resolve(false);
+        } catch {
+          resolve(false);
+        }
+      });
+    }
 
-    // =========================================================================
-    // 2. BARNVÄNLIGA VAL FÖR DISNEY / PIXAR 3D-KARAKTÄR
-    // =========================================================================
-    const AVATAR_OPTIONS = {
-      character: [
-        { id: 'girl7', label: 'Glad 7-årig tjej', emoji: '👧', prompt: 'cute 7 year old girl with big expressive eyes and warm smile' },
-        { id: 'fairy', label: 'Magisk Älva', emoji: '🧚‍♀️', prompt: 'cute 7 year old magical forest fairy girl with sparkling translucent wings' },
-        { id: 'hero', label: 'Superhjälte', emoji: '🦸‍♀️', prompt: 'brave 7 year old superhero kid with heroic cape and confident smile' },
-        { id: 'mermaid', label: 'Sjöjungfru', emoji: '🧜‍♀️', prompt: 'adorable 7 year old mermaid princess with shimmering pastel tail underwater' },
-        { id: 'boy', label: 'Äventyrskille', emoji: '👦', prompt: 'friendly adventurous boy with big expressive eyes and big smile' }
+    function idbGet(key) {
+      return new Promise((resolve) => {
+        try {
+          const req = indexedDB.open("BlomLiljaImmortalDB", 2);
+          req.onupgradeneeded = () => {
+            if (!req.result.objectStoreNames.contains("kv")) {
+              req.result.createObjectStore("kv");
+            }
+          };
+          req.onsuccess = () => {
+            const tx = req.result.transaction("kv", "readonly");
+            const getReq = tx.objectStore("kv").get(key);
+            getReq.onsuccess = () => resolve(getReq.result ?? null);
+            getReq.onerror = () => resolve(null);
+          };
+          req.onerror = () => resolve(null);
+        } catch {
+          resolve(null);
+        }
+      });
+    }
+
+    // Val-katalog (Barn, Man, Kvinna, Tonåring, Äldre m.m.)
+    const OPTIONS = {
+      persona: [
+        { id: "girl7", label: "👧 Flicka (7 år)", prompt: "cute 7 year old girl child" },
+        { id: "boy7", label: "👦 Pojke (7 år)", prompt: "cute 7 year old boy child" },
+        { id: "woman", label: "👩 Kvinna / Mamma", prompt: "friendly adult woman in her 30s" },
+        { id: "man", label: "👨 Man / Pappa", prompt: "friendly adult man in his 30s" },
+        { id: "teen_girl", label: "🧑 Tjej (Tonåring)", prompt: "stylish teenage girl" },
+        { id: "teen_boy", label: "🧑 Kille (Tonåring)", prompt: "cool teenage boy" },
+        { id: "grandma", label: "👵 Mormor / Farmor", prompt: "warm smiling grandmother in her 60s" },
+        { id: "grandpa", label: "👴 Morfar / Farfar", prompt: "warm smiling grandfather in his 60s" }
+      ],
+      build: [
+        { id: "normal", label: "Normal", prompt: "balanced natural proportions" },
+        { id: "slim", label: "Smal / Lång", prompt: "tall slender proportions" },
+        { id: "athletic", label: "Sportig / Stark", prompt: "athletic fit build" }
+      ],
+      skin: [
+        { id: "fair", label: "Ljus", color: "#fde2d2", prompt: "fair light skin tone" },
+        { id: "light_warm", label: "Varm ljus", color: "#f6cfa8", prompt: "warm light peach skin tone" },
+        { id: "olive", label: "Solbränd / Oliv", color: "#d8a373", prompt: "sun-kissed warm tan olive skin tone" },
+        { id: "brown", label: "Brun", color: "#9c643c", prompt: "rich medium brown skin tone" },
+        { id: "dark", label: "Mörkbrun", color: "#59351f", prompt: "deep dark brown skin tone" }
       ],
       hairStyle: [
-        { id: 'long_wavy', label: 'Långt vågigt', emoji: '💇‍♀️', prompt: 'long wavy flowing hair' },
-        { id: 'pigtails', label: 'Två tofsar', emoji: '🎀', prompt: 'cute twin pigtails with ribbons' },
-        { id: 'braids', label: 'Flätor', emoji: '🪢', prompt: 'two neat braided pigtails' },
-        { id: 'curly', label: 'Lockigt', emoji: '🌀', prompt: 'bouncy voluminous curly hair' },
-        { id: 'short', label: 'Kort & piggt', emoji: '✂️', prompt: 'short stylish tousled hair' }
+        { id: "long_wavy", label: "Långt vågigt", prompt: "long flowing wavy hair" },
+        { id: "ponytail", label: "Hästsvans", prompt: "high bouncy ponytail hairstyle" },
+        { id: "braids", label: "Flätor", prompt: "cute braided hair" },
+        { id: "short_modern", label: "Kort frisyr", prompt: "neat modern short hair" },
+        { id: "curly_afro", label: "Lockigt", prompt: "voluminous curly hair" },
+        { id: "cap_or_bald", label: "Keps / Snaggat", prompt: "very short buzzed hair" }
       ],
       hairColor: [
-        { id: 'blonde', label: 'Guldblont', emoji: '🌟', prompt: 'golden blonde hair' },
-        { id: 'brown', label: 'Chokladbrunt', emoji: '🍫', prompt: 'warm chestnut brown hair' },
-        { id: 'pink', label: 'Sockervaddsrosa', emoji: '🌸', prompt: 'pastel cotton candy pink hair' },
-        { id: 'rainbow', label: 'Regnbåge', emoji: '🌈', prompt: 'magical pastel rainbow streaked hair' },
-        { id: 'black', label: 'Korpsvart', emoji: '🖤', prompt: 'shiny jet black hair' }
+        { id: "blonde", label: "Blont", color: "#facc15", prompt: "golden blonde hair" },
+        { id: "light_brown", label: "Ljusbrunt", color: "#a16207", prompt: "light chestnut brown hair" },
+        { id: "dark_brown", label: "Mörkbrunt", color: "#451a03", prompt: "dark chocolate brown hair" },
+        { id: "black", label: "Svart", color: "#0f172a", prompt: "jet black hair" },
+        { id: "red", label: "Rött / Koppar", color: "#dc2626", prompt: "vibrant copper red hair" },
+        { id: "pink_pastel", label: "Pastellrosa", color: "#f472b6", prompt: "magical pastel pink hair" }
+      ],
+      faceDetail: [
+        { id: "big_smile", label: "😄 Stort leende", prompt: "bright joyful big smile, expressive sparkling eyes" },
+        { id: "glasses", label: "🤓 Glasögon", prompt: "wearing stylish glasses, warm smile" },
+        { id: "beard", label: "🧔 Skägg & Leende", prompt: "neat short beard and mustache, friendly smile" },
+        { id: "freckles", label: "✨ Fräknar", prompt: "cute freckles across cheeks, happy smile" },
+        { id: "wink", label: "😉 Blinkar busigt", prompt: "playful wink and cheerful grin" },
+        { id: "cool", label: "😎 Cool min", prompt: "confident friendly expression" }
       ],
       outfit: [
-        { id: 'princess', label: 'Glitterklänning', emoji: '👗', prompt: 'sparkling starlight princess dress with tulle' },
-        { id: 'hoodie', label: 'Mysig Hoodie', emoji: '🧥', prompt: 'colorful trendy hoodie with cute patches and sneakers' },
-        { id: 'astronaut', label: 'Rymddräkt', emoji: '👩‍🚀', prompt: 'cute futuristic pastel space explorer suit' },
-        { id: 'animal', label: 'Enhörningströja', emoji: '🦄', prompt: 'cozy pastel unicorn sweater and denim overalls' }
+        { id: "casual_hoodie", label: "👕 Hoodie & Jeans", prompt: "wearing a cozy stylish hoodie and fitted jeans" },
+        { id: "sparkle_dress", label: "👗 Glittrig Klänning", prompt: "wearing a magical shimmering Disney princess style dress" },
+        { id: "smart_shirt", label: "👔 Skjorta & Byxor", prompt: "wearing a crisp smart casual button-up shirt and chinos" },
+        { id: "sporty", label: "⚽ Träningskläder", prompt: "wearing modern colorful athletic sportswear tracksuit" },
+        { id: "superhero", label: "🦸 Superhjälte", prompt: "wearing a cool heroic costume with flowing cape" },
+        { id: "custom_color", label: "🎨 Egen fotofärg", prompt: "wearing stylish modern outfit in custom matching colors" }
       ],
-      accessory: [
-        { id: 'crown', label: 'Guldkrona', emoji: '👑', prompt: 'wearing a delicate golden tiara crown' },
-        { id: 'cat_ears', label: 'Kattöron', emoji: '🐱', prompt: 'wearing cute sparkling cat ears headband' },
-        { id: 'glasses', label: 'Stjärnglasögon', emoji: '👓', prompt: 'wearing stylish round star-rimmed glasses' },
-        { id: 'pet_kitten', label: 'Liten kattunge', emoji: '🐈', prompt: 'holding an adorable tiny fluffy kitten' },
-        { id: 'none', label: 'Inga tillbehör', emoji: '✨', prompt: '' }
+      shoes: [
+        { id: "sneakers", label: "👟 Sneakers", prompt: "clean modern sneakers" },
+        { id: "boots", label: "👢 Kängor", prompt: "stylish boots" },
+        { id: "sparkle_shoes", label: "👠 Finskor", prompt: "shiny magical dress shoes" },
+        { id: "sport_shoes", label: "🏃 Löparskor", prompt: "colorful athletic running shoes" }
       ],
-      background: [
-        { id: 'castle', label: 'Sagocastle', emoji: '🏰', prompt: 'magical pastel fairytale castle and glowing fireflies background' },
-        { id: 'space', label: 'Stjärnhimmel', emoji: '🌌', prompt: 'colorful dreamy galaxy stars and soft nebula background' },
-        { id: 'forest', label: 'Blomsteräng', emoji: '🌸', prompt: 'sunny enchanted flower meadow with butterflies background' },
-        { id: 'candy', label: 'Godisland', emoji: '🍭', prompt: 'whimsical pastel candy clouds and rainbow sky background' }
+      bg: [
+        { id: "green", label: "🟢 Studiogrön (Bäst för friläggning)", hex: "#00ff00", prompt: "solid pure bright chroma-key neon green background (#00FF00), completely flat single color background with zero shadows, zero floor lines, zero gradients" },
+        { id: "blue", label: "🔵 Studioblå", hex: "#0066ff", prompt: "solid pure bright chroma-key royal blue background (#0066FF), completely flat single color background with zero shadows, zero floor lines, zero gradients" },
+        { id: "pink", label: "🌸 Studiorosa", hex: "#ff66cc", prompt: "solid pure bright pastel pink studio background, completely flat single color background with zero shadows, zero floor lines" },
+        { id: "white", label: "⚪ Studiovit", hex: "#ffffff", prompt: "solid pure clean snow white studio background (#FFFFFF), completely flat single color background with zero shadows, zero floor lines" }
       ]
     };
 
-    // Färganalysator för "Fota dina egna kläder!" (100 % lokalt i webbläsaren utan kostnad)
-    function extractDominantColorName(file) {
-      return new Promise((resolve) => {
-        const reader = new FileReader();
-        reader.onload = (e) => {
-          const img = new Image();
-          img.onload = () => {
-            const canvas = document.createElement('canvas');
-            canvas.width = 40;
-            canvas.height = 40;
-            const ctx = canvas.getContext('2d');
-            ctx.drawImage(img, 0, 0, 40, 40);
-            const data = ctx.getImageData(10, 10, 20, 20).data;
+    // Förinställ standardperson baserat på inloggad användare
+    const lowerUser = activeUser.toLowerCase();
+    const defaultPersona = lowerUser.includes("blom") || lowerUser.includes("pappa")
+      ? "man"
+      : (lowerUser.includes("mamma") ? "woman" : "girl7");
+
+    const state = {
+      persona: defaultPersona,
+      build: "normal",
+      skin: "light_warm",
+      hairStyle: defaultPersona === "man" ? "short_modern" : "long_wavy",
+      hairColor: "light_brown",
+      faceDetail: defaultPersona === "man" ? "beard" : "big_smile",
+      outfit: defaultPersona === "girl7" ? "sparkle_dress" : "casual_hoodie",
+      shoes: "sneakers",
+      bg: "green",
+      customClothesColorName: "",
+      currentRawUrl: "",
+      currentTransparentDataUrl: ""
+    };
+
+    function showToast(msg) {
+      const t = document.getElementById("toast");
+      t.textContent = msg;
+      t.classList.remove("hidden");
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => t.classList.add("hidden"), 3200);
+    }
+
+    // Rendera valknappar
+    function renderOptions() {
+      const renderTextChips = (containerId, key, list) => {
+        const el = document.getElementById(containerId);
+        el.innerHTML = "";
+        list.forEach(item => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = `px-2.5 py-2 rounded-xl border border-slate-700 bg-slate-800/80 hover:bg-slate-700/80 text-xs font-semibold text-left transition ${state[key] === item.id ? "chip-active text-white" : "text-slate-300"}`;
+          btn.textContent = item.label;
+          btn.onclick = () => {
+            state[key] = item.id;
+            renderOptions();
+          };
+          el.appendChild(btn);
+        });
+      };
+
+      const renderColorDots = (containerId, key, list) => {
+        const el = document.getElementById(containerId);
+        el.innerHTML = "";
+        list.forEach(item => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = `px-3 py-1.5 rounded-full border border-slate-700 bg-slate-800/80 flex items-center gap-2 text-xs font-semibold transition ${state[key] === item.id ? "chip-active text-white" : "text-slate-300"}`;
+          btn.innerHTML = `<span class="w-4 h-4 rounded-full border border-white/40 inline-block" style="background:${item.color}"></span><span>${item.label}</span>`;
+          btn.onclick = () => {
+            state[key] = item.id;
+            renderOptions();
+          };
+          el.appendChild(btn);
+        });
+      };
+
+      renderTextChips("personaGrid", "persona", OPTIONS.persona);
+      renderTextChips("buildGrid", "build", OPTIONS.build);
+      renderColorDots("skinGrid", "skin", OPTIONS.skin);
+      renderTextChips("hairStyleGrid", "hairStyle", OPTIONS.hairStyle);
+      renderColorDots("hairColorGrid", "hairColor", OPTIONS.hairColor);
+      renderTextChips("faceDetailGrid", "faceDetail", OPTIONS.faceDetail);
+      renderTextChips("outfitGrid", "outfit", OPTIONS.outfit);
+      renderTextChips("shoesGrid", "shoes", OPTIONS.shoes);
+      renderTextChips("bgGrid", "bg", OPTIONS.bg);
+    }
+
+    // Färganalys i webbläsaren (Selfie & Klädfoto - helt gratis lokalt)
+    function analyzeImageColors(file, mode) {
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        const img = new Image();
+        img.onload = () => {
+          const canvas = document.createElement("canvas");
+          const ctx = canvas.getContext("2d");
+          canvas.width = 80;
+          canvas.height = 80;
+          ctx.drawImage(img, 0, 0, 80, 80);
+
+          // Läs övre delen (hår/ansikte) och nedre delen (kläder)
+          const topData = ctx.getImageData(20, 5, 40, 20).data;
+          const midData = ctx.getImageData(25, 25, 30, 25).data;
+          const botData = ctx.getImageData(20, 52, 40, 22).data;
+
+          const avgColor = (data) => {
             let r = 0, g = 0, b = 0, count = 0;
             for (let i = 0; i < data.length; i += 4) {
-              r += data[i];
-              g += data[i + 1];
-              b += data[i + 2];
-              count++;
+              r += data[i]; g += data[i + 1]; b += data[i + 2]; count++;
             }
-            r = Math.round(r / count);
-            g = Math.round(g / count);
-            b = Math.round(b / count);
-
-            let colorDesc = 'colorful patterned';
-            if (r > 200 && g > 200 && b > 200) colorDesc = 'bright white and pastel';
-            else if (r < 60 && g < 60 && b < 60) colorDesc = 'cool black and silver';
-            else if (r > g + 45 && r > b + 45) colorDesc = 'vibrant red and coral';
-            else if (r > 180 && b > 140 && g < 150) colorDesc = 'sparkling pink and magenta';
-            else if (b > r + 40 && b > g + 20) colorDesc = 'sky blue and ocean turquoise';
-            else if (g > r + 30 && g > b + 30) colorDesc = 'emerald green and mint';
-            else if (r > 180 && g > 160 && b < 110) colorDesc = 'sunny golden yellow';
-            else if (r > 120 && b > 140) colorDesc = 'magical lavender purple';
-
-            resolve({
-              colorPrompt: `${colorDesc} patterned outfit inspired by real photo`,
-              swatches: `rgb(${r},${g},${b})`
-            });
+            return { r: Math.round(r / count), g: Math.round(g / count), b: Math.round(b / count) };
           };
-          img.src = e.target.result;
-        };
-        reader.readAsDataURL(file);
-      });
-    }
 
-    // Komprimera bild så den lätt sparas i Firebase + IndexedDB + Chatten
-    function imageUrlToCompressedBase64(url, maxDim = 420) {
-      return new Promise((resolve, reject) => {
-        const img = new Image();
-        img.crossOrigin = 'anonymous';
-        img.onload = () => {
-          const canvas = document.createElement('canvas');
-          const scale = Math.min(1, maxDim / Math.max(img.width, img.height));
-          canvas.width = Math.round(img.width * scale);
-          canvas.height = Math.round(img.height * scale);
-          const ctx = canvas.getContext('2d');
-          ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
-          try {
-            resolve(canvas.toDataURL('image/jpeg', 0.82));
-          } catch (err) {
-            resolve(url);
-          }
-        };
-        img.onerror = reject;
-        img.src = url;
-      });
-    }
+          const hairRgb = avgColor(topData);
+          const skinRgb = avgColor(midData);
+          const clothRgb = avgColor(botData);
 
-    function AvatarStudioApp() {
-      const params = useMemo(() => new URLSearchParams(window.location.search), []);
-      const roomSlug = params.get('room') || localStorage.getItem('bl_active_room') || 'cat-rocket-icecream';
-      const activeUser = params.get('user') || localStorage.getItem('blom_lilja_active_user_v1') || 'lilja';
+          const describeColor = ({ r, g, b }) => {
+            if (r > 200 && g > 200 && b > 200) return "bright white";
+            if (r < 55 && g < 55 && b < 55) return "black";
+            if (r > g + 45 && r > b + 45) return r > 180 && b > 120 ? "pink" : "vibrant red";
+            if (b > r + 35 && b > g + 20) return "royal blue";
+            if (g > r + 30 && g > b + 30) return "emerald green";
+            if (r > 180 && g > 150 && b < 100) return "golden yellow";
+            if (r > 120 && b > 120 && g < 100) return "purple";
+            return "stylish modern";
+          };
 
-      const [selections, setSelections] = useState({
-        character: AVATAR_OPTIONS.character[0],
-        hairStyle: AVATAR_OPTIONS.hairStyle[0],
-        hairColor: AVATAR_OPTIONS.hairColor[0],
-        outfit: AVATAR_OPTIONS.outfit[0],
-        accessory: AVATAR_OPTIONS.accessory[0],
-        background: AVATAR_OPTIONS.background[0]
-      });
+          if (mode === "selfie") {
+            // Matcha hårfärg
+            const brightness = (hairRgb.r + hairRgb.g + hairRgb.b) / 3;
+            if (hairRgb.r > hairRgb.b + 40 && brightness > 130) state.hairColor = "blonde";
+            else if (hairRgb.r > hairRgb.g + 35 && hairRgb.r > hairRgb.b + 35) state.hairColor = "red";
+            else if (brightness < 65) state.hairColor = "black";
+            else if (brightness < 115) state.hairColor = "dark_brown";
+            else state.hairColor = "light_brown";
 
-      const [scannedCloth, setScannedCloth] = useState(null); // { colorPrompt, swatches }
-      const [generatedUrl, setGeneratedUrl] = useState('');
-      const [isGenerating, setIsGenerating] = useState(false);
-      const [wardrobe, setWardrobe] = useState([]);
-      const [toast, setToast] = useState('');
-      const [seedOffset, setSeedOffset] = useState(1);
+            // Matcha hudton
+            const skinBright = (skinRgb.r + skinRgb.g + skinRgb.b) / 3;
+            if (skinBright > 205) state.skin = "fair";
+            else if (skinBright > 175) state.skin = "light_warm";
+            else if (skinBright > 140) state.skin = "olive";
+            else if (skinBright > 100) state.skin = "brown";
+            else state.skin = "dark";
 
-      const fbDbRef = useRef(null);
-      const clothInputRef = useRef(null);
+            const detectedCloth = describeColor(clothRgb);
+            state.customClothesColorName = detectedCloth;
+            state.outfit = "custom_color";
 
-      const showToast = (msg) => {
-        setToast(msg);
-        setTimeout(() => setToast(''), 3000);
-      };
-
-      // Ladda sparad garderob & nuvarande avatar vid start
-      useEffect(() => {
-        (async () => {
-          const savedWardrobe = await ImmortalStore.get(`${STORAGE_KEY_WARDROBE}_${activeUser}`, []);
-          if (Array.isArray(savedWardrobe) && savedWardrobe.length > 0) {
-            setWardrobe(savedWardrobe);
-            setGeneratedUrl(savedWardrobe[0].imageData);
+            document.getElementById("analysisTitle").textContent = "✓ Selfie analyserad!";
+            document.getElementById("analysisDesc").textContent = `Hittade hårfärg, hudton och ${detectedCloth} klädfärg.`;
           } else {
-            const shared = await ImmortalStore.get(STORAGE_KEY_AVATARS, {});
-            if (shared && shared[activeUser]?.imageData) {
-              setGeneratedUrl(shared[activeUser].imageData);
-            }
+            const detectedCloth = describeColor(midData);
+            state.customClothesColorName = detectedCloth;
+            state.outfit = "custom_color";
+
+            document.getElementById("analysisTitle").textContent = "✓ Klädesplagg avläst!";
+            document.getElementById("analysisDesc").textContent = `Avataren kläs nu i dina ${detectedCloth}-färger!`;
           }
-        })();
 
-        // Koppla Firebase
-        if (window.firebase) {
-          try {
-            const fbApp = window.firebase.apps?.length
-              ? window.firebase.app()
-              : window.firebase.initializeApp(DEFAULT_FIREBASE_CONFIG);
-            fbApp.auth().signInAnonymously().catch(() => {});
-            fbDbRef.current = fbApp.firestore();
-          } catch (_) {}
-        }
-      }, [activeUser]);
-
-      // Bygg Disney/Pixar 3D-prompt från Liljas val
-      const fullPrompt = useMemo(() => {
-        const outfitDesc = scannedCloth ? scannedCloth.colorPrompt : selections.outfit.prompt;
-        const parts = [
-          'Disney Pixar 3D animation style character portrait',
-          selections.character.prompt,
-          selections.hairStyle.prompt,
-          selections.hairColor.prompt,
-          `wearing ${outfitDesc}`,
-          selections.accessory.prompt,
-          selections.background.prompt,
-          'cinematic soft studio lighting, 8k octane render, vibrant colors, adorable friendly expression'
-        ].filter(Boolean);
-        return parts.join(', ');
-      }, [selections, scannedCloth]);
-
-      // Generera 3D-bild gratis via Pollinations publika endpoint (ingen API-nyckel!)
-      const handleGenerateAvatar = () => {
-        setIsGenerating(true);
-        const seed = Math.floor(Math.random() * 900000) + seedOffset;
-        setSeedOffset(s => s + 1);
-        const encodedPrompt = encodeURIComponent(fullPrompt);
-        const url = `https://image.pollinations.ai/prompt/${encodedPrompt}?width=512&height=512&seed=${seed}&nologo=true&model=flux`;
-
-        const preload = new Image();
-        preload.crossOrigin = 'anonymous';
-        preload.onload = async () => {
-          let finalData = url;
-          try {
-            finalData = await imageUrlToCompressedBase64(url, 420);
-          } catch (_) {}
-          setGeneratedUrl(finalData);
-          setIsGenerating(false);
-
-          // Spara automatiskt i odödliga garderoben så hon aldrig tappar bort sin bild!
-          const newItem = {
-            id: 'av_' + Date.now(),
-            imageData: finalData,
-            prompt: fullPrompt,
-            createdAt: Date.now()
-          };
-          setWardrobe(prev => {
-            const next = [newItem, ...prev].slice(0, 20);
-            ImmortalStore.set(`${STORAGE_KEY_WARDROBE}_${activeUser}`, next);
-            return next;
-          });
-          showToast('✨ Ny 3D-Avatar skapad & sparad i garderoben!');
+          document.getElementById("analyzedThumb").src = ev.target.result;
+          document.getElementById("photoAnalysisBox").classList.remove("hidden");
+          renderOptions();
+          showToast("✨ Foto analyserat! Tryck på 'Skapa min 3D-Avatar!'");
         };
-        preload.onerror = () => {
-          setIsGenerating(false);
-          showToast('Oj, bildmagin tog en paus – tryck en gång till!');
-        };
-        preload.src = url;
+        img.src = ev.target.result;
       };
-
-      // Fota kläder -> analysera färger
-      const handleClothPhoto = async (e) => {
-        const file = e.target.files?.[0];
-        if (!file) return;
-        const result = await extractDominantColorName(file);
-        setScannedCloth(result);
-        showToast('👗 Färgerna från ditt plagg är inlästa! Tryck på Skapa 3D-Avatar!');
-        e.target.value = '';
-      };
-
-      // Sätt vald bild som aktiv profilbild i Chatten (index.html), Menyn (meny.html) & Profilen (profil.html)
-      const handleUseInChat = async (imgToUse = generatedUrl) => {
-        if (!imgToUse) return;
-        let compactImg = imgToUse;
-        if (imgToUse.startsWith('http')) {
-          try { compactImg = await imageUrlToCompressedBase64(imgToUse, 360); } catch (_) {}
-        }
-
-        // 1. Spara i Trippel-Backup för Chatten & Menyn
-        const currentShared = (await ImmortalStore.get(STORAGE_KEY_AVATARS, {})) || {};
-        const updatedShared = {
-          ...currentShared,
-          [activeUser]: { imageData: compactImg, updatedAt: Date.now() }
-        };
-        await ImmortalStore.set(STORAGE_KEY_AVATARS, updatedShared);
-
-        // 2. Spara även i Profil-navets store (profil.html)
-        const currentProfiles = (await ImmortalStore.get(`profiles_${roomSlug}`, {})) || {};
-        const updatedProfiles = {
-          ...currentProfiles,
-          [activeUser]: { ...(currentProfiles[activeUser] || {}), avatarUrl: compactImg, updatedAt: Date.now() }
-        };
-        await ImmortalStore.set(`profiles_${roomSlug}`, updatedProfiles);
-
-        // 3. Synka till Firebase så Pappa/Mamma ser nya avataren direkt i chatten!
-        if (fbDbRef.current) {
-          try {
-            const roomDoc = fbDbRef.current.collection('artifacts').doc(APP_ID_NS).collection('public').doc('data').collection('rooms').doc(roomSlug);
-            await roomDoc.set({ avatars: updatedShared }, { merge: true });
-            await roomDoc.collection('meta').doc('hubState').set({ profiles: updatedProfiles }, { merge: true });
-          } catch (err) {
-            console.warn('Molnsynk avatar:', err);
-          }
-        }
-
-        showToast('💖 Klar! Din nya avatar syns nu i chatten!');
-      };
-
-      // Skicka avataren + färdig Flow-prompt direkt till Pappa i chatten!
-      const handleSendToDadInChat = async () => {
-        if (!generatedUrl) return;
-        let compactImg = generatedUrl;
-        if (generatedUrl.startsWith('http')) {
-          try { compactImg = await imageUrlToCompressedBase64(generatedUrl, 450); } catch (_) {}
-        }
-
-        const msgId = 'msg_' + Date.now();
-        const imgMsg = {
-          id: msgId,
-          senderId: activeUser,
-          senderName: activeUser === 'blom' ? 'Blom' : 'Lilja',
-          type: 'image',
-          imageData: compactImg,
-          createdAt: Date.now()
-        };
-        const promptMsg = {
-          id: msgId + '_p',
-          senderId: activeUser,
-          senderName: activeUser === 'blom' ? 'Blom' : 'Lilja',
-          type: 'text',
-          text: `✨ Min nya 3D-Avatar! (Flow-prompt till Pappa):\n${fullPrompt}`,
-          createdAt: Date.now() + 10
-        };
-
-        // Spara lokalt
-        const oldMsgs = (await ImmortalStore.get(STORAGE_KEY_MSGS, [])) || [];
-        await ImmortalStore.set(STORAGE_KEY_MSGS, [...oldMsgs, imgMsg, promptMsg]);
-
-        // Skicka till Firebase
-        if (fbDbRef.current) {
-          try {
-            const msgsCol = fbDbRef.current.collection('artifacts').doc(APP_ID_NS).collection('public').doc('data').collection('rooms').doc(roomSlug).collection('messages');
-            await msgsCol.doc(imgMsg.id).set(imgMsg);
-            await msgsCol.doc(promptMsg.id).set(promptMsg);
-          } catch (_) {}
-        }
-
-        showToast('🚀 Skickat till chatten & Pappa!');
-      };
-
-      const navQuery = `?room=${encodeURIComponent(roomSlug)}&user=${encodeURIComponent(activeUser)}`;
-
-      return (
-        <div className="max-w-2xl mx-auto px-4 pt-4 pb-16">
-          {toast && (
-            <div className="fixed top-16 left-1/2 -translate-x-1/2 z-50 bg-slate-900/95 border border-pink-400 text-white px-4 py-2.5 rounded-full text-xs font-extrabold shadow-2xl text-center">
-              {toast}
-            </div>
-          )}
-
-          {/* Toppnavigering */}
-          <header className="flex items-center justify-between gap-2 mb-4 bg-slate-900/90 backdrop-blur-md border border-slate-800 rounded-2xl p-3 shadow-lg">
-            <a href={`meny.html${navQuery}`} className="px-3.5 py-2 rounded-xl bg-slate-800 text-white font-bold text-xs flex items-center gap-1.5">
-              <span>⬅️</span><span>Meny</span>
-            </a>
-            <span className="text-xs font-black uppercase tracking-wider text-pink-300">✨ 3D-Avatar Studio</span>
-            <a href={`index.html${navQuery}`} className="px-3.5 py-2 rounded-xl bg-cyan-500 text-slate-950 font-extrabold text-xs flex items-center gap-1.5">
-              <span>💬</span><span>Chatten</span>
-            </a>
-          </header>
-
-          {/* FÖRHANDSVISNING AV 3D-KARAKTÄREN */}
-          <section className="bg-slate-900/90 border-2 border-pink-500/40 rounded-3xl p-5 mb-5 flex flex-col items-center text-center shadow-2xl">
-            <div className="relative w-56 h-56 sm:w-64 sm:h-64 rounded-3xl p-1.5 bg-gradient-to-tr from-pink-500 via-amber-300 to-cyan-400 shadow-[0_0_35px_rgba(236,72,153,0.35)] mb-4 animate-magic">
-              {isGenerating ? (
-                <div className="w-full h-full rounded-[20px] bg-slate-950 flex flex-col items-center justify-center p-4">
-                  <div className="w-12 h-12 border-4 border-pink-400 border-t-transparent rounded-full animate-spin mb-3"></div>
-                  <span className="text-sm font-extrabold text-pink-300">Trollar fram din 3D-Avatar...</span>
-                  <span className="text-[11px] text-slate-400 mt-1">Det tar bara några sekunder!</span>
-                </div>
-              ) : generatedUrl ? (
-                <img src={generatedUrl} alt="Min 3D Avatar" className="w-full h-full object-cover rounded-[20px] bg-slate-950" />
-              ) : (
-                <div className="w-full h-full rounded-[20px] bg-slate-950 flex flex-col items-center justify-center p-4">
-                  <span className="text-6xl mb-2">🧚‍♀️</span>
-                  <span className="text-xs font-bold text-slate-300">Välj stil nedan och tryck på knappen!</span>
-                </div>
-              )}
-            </div>
-
-            {/* Huvudknapp: Skapa 3D-Avatar */}
-            <button
-              onClick={handleGenerateAvatar}
-              disabled={isGenerating}
-              className="w-full max-w-sm py-3.5 px-6 rounded-2xl bg-gradient-to-r from-pink-500 via-purple-500 to-cyan-500 hover:brightness-110 disabled:opacity-50 text-white font-black text-base shadow-xl flex items-center justify-center gap-2 active:scale-95 transition mb-3"
-            >
-              <span>🪄</span>
-              <span>{generatedUrl ? 'Skapa ny 3D-Avatar!' : 'Skapa min 3D-Avatar!'}</span>
-            </button>
-
-            {/* Knappar när en avatar finns klar */}
-            {generatedUrl && !isGenerating && (
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 w-full max-w-md">
-                <button
-                  onClick={() => handleUseInChat(generatedUrl)}
-                  className="py-3 px-4 rounded-2xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold text-xs sm:text-sm flex items-center justify-center gap-1.5 shadow-lg active:scale-95"
-                >
-                  <span>💖</span>
-                  <span>Använd i chatten</span>
-                </button>
-                <button
-                  onClick={handleSendToDadInChat}
-                  className="py-3 px-4 rounded-2xl bg-slate-800 hover:bg-slate-700 border border-amber-400/50 text-amber-200 font-extrabold text-xs sm:text-sm flex items-center justify-center gap-1.5 active:scale-95"
-                >
-                  <span>🚀</span>
-                  <span>Skicka till Pappa</span>
-                </button>
-              </div>
-            )}
-          </section>
-
-          {/* SPECIALFUNKTION: FOTA DINA EGNA KLÄDER! */}
-          <section className="bg-gradient-to-r from-amber-500/15 to-pink-500/15 border border-amber-400/40 rounded-3xl p-4 mb-5 flex items-center justify-between gap-3">
-            <div>
-              <div className="text-sm font-extrabold text-amber-200 flex items-center gap-1.5">
-                <span>📸</span><span>Fota dina egna kläder!</span>
-              </div>
-              <p className="text-xs text-slate-300 mt-0.5">
-                {scannedCloth
-                  ? 'Plagg inläst! Tryck på "Skapa ny 3D-Avatar" ovan!'
-                  : 'Ta ett foto på din tröja eller klänning så får avataren samma färger!'}
-              </p>
-            </div>
-            <div className="flex items-center gap-2 shrink-0">
-              {scannedCloth && (
-                <div className="flex items-center gap-1">
-                  <span className="w-6 h-6 rounded-full border-2 border-white" style={{ backgroundColor: scannedCloth.swatches }}></span>
-                  <button onClick={() => setScannedCloth(null)} className="text-xs text-slate-400 underline">Rensa</button>
-                </div>
-              )}
-              <button
-                onClick={() => clothInputRef.current?.click()}
-                className="px-4 py-2.5 rounded-2xl bg-amber-400 text-slate-950 font-extrabold text-xs shadow-md active:scale-95"
-              >
-                📷 Fota plagg
-              </button>
-              <input ref={clothInputRef} type="file" accept="image/*" capture="environment" onChange={handleClothPhoto} className="hidden" />
-            </div>
-          </section>
-
-          {/* DESIGNVAL (Stora bildknappar för en 7-åring) */}
-          <section className="space-y-4 mb-6">
-            {[
-              { key: 'character', title: '1. Välj Karaktär' },
-              { key: 'hairStyle', title: '2. Välj Frisyr' },
-              { key: 'hairColor', title: '3. Välj Hårfärg' },
-              { key: 'outfit', title: '4. Välj Kläder' },
-              { key: 'accessory', title: '5. Välj Tillbehör & Husdjur' },
-              { key: 'background', title: '6. Välj Magisk Plats' }
-            ].map((group) => (
-              <div key={group.key} className="bg-slate-900/80 border border-slate-800 rounded-3xl p-4">
-                <h3 className="text-xs font-extrabold uppercase tracking-wider text-cyan-300 mb-2.5">{group.title}</h3>
-                <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
-                  {AVATAR_OPTIONS[group.key].map((opt) => {
-                    const isSelected = selections[group.key]?.id === opt.id;
-                    return (
-                      <button
-                        key={opt.id}
-                        onClick={() => {
-                          if (group.key === 'outfit') setScannedCloth(null);
-                          setSelections(prev => ({ ...prev, [group.key]: opt }));
-                        }}
-                        className={`p-3 rounded-2xl border text-left flex items-center gap-2.5 transition active:scale-95 ${
-                          isSelected
-                            ? 'bg-pink-500/25 border-pink-400 text-white shadow-md'
-                            : 'bg-slate-950/70 border-slate-800 text-slate-300 hover:border-slate-600'
-                        }`}
-                      >
-                        <span className="text-2xl">{opt.emoji}</span>
-                        <span className="text-xs font-bold leading-tight">{opt.label}</span>
-                      </button>
-                    );
-                  })}
-                </div>
-              </div>
-            ))}
-          </section>
-
-          {/* ODÖDLIG KARAKTÄRSGARDEROB (Sparade figurer som aldrig försvinner) */}
-          {wardrobe.length > 0 && (
-            <section className="bg-slate-900/90 border border-slate-800 rounded-3xl p-4">
-              <h3 className="text-sm font-extrabold text-white mb-1 flex items-center gap-1.5">
-                <span>👗</span><span>Min Garderob ({wardrobe.length} sparade figurer)</span>
-              </h3>
-              <p className="text-xs text-slate-400 mb-3">Tryck på en figur för att välja den eller använda den i chatten!</p>
-              <div className="grid grid-cols-3 sm:grid-cols-4 gap-2.5">
-                {wardrobe.map((item) => (
-                  <div
-                    key={item.id}
-                    onClick={() => {
-                      setGeneratedUrl(item.imageData);
-                      handleUseInChat(item.imageData);
-                    }}
-                    className={`relative rounded-2xl overflow-hidden border-2 cursor-pointer transition active:scale-95 ${
-                      generatedUrl === item.imageData ? 'border-emerald-400 shadow-lg' : 'border-slate-700'
-                    }`}
-                  >
-                    <img src={item.imageData} alt="Sparad avatar" className="w-full h-24 object-cover bg-slate-950" />
-                    <div className="bg-slate-950/85 text-[10px] font-bold text-center py-1 text-emerald-300">
-                      Välj denna
-                    </div>
-                  </div>
-                ))}
-              </div>
-            </section>
-          )}
-        </div>
-      );
+      reader.readAsDataURL(file);
     }
 
-    const root = ReactDOM.createRoot(document.getElementById('root'));
-    root.render(<AvatarStudioApp />);
+    document.getElementById("selfieInput").addEventListener("change", (e) => {
+      if (e.target.files?.[0]) analyzeImageColors(e.target.files[0], "selfie");
+    });
+    document.getElementById("clothesInput").addEventListener("change", (e) => {
+      if (e.target.files?.[0]) analyzeImageColors(e.target.files[0], "clothes");
+    });
+
+    // Bygg noggrann helkropps-prompt i Disney/Pixar 3D-stil
+    function buildFullBodyPrompt() {
+      const getPrompt = (cat, id) => OPTIONS[cat].find(x => x.id === id)?.prompt || "";
+      const pPersona = getPrompt("persona", state.persona);
+      const pBuild = getPrompt("build", state.build);
+      const pSkin = getPrompt("skin", state.skin);
+      const pHairStyle = getPrompt("hairStyle", state.hairStyle);
+      const pHairColor = getPrompt("hairColor", state.hairColor);
+      const pFace = getPrompt("faceDetail", state.faceDetail);
+      let pOutfit = getPrompt("outfit", state.outfit);
+      if (state.outfit === "custom_color" && state.customClothesColorName) {
+        pOutfit = `wearing stylish modern ${state.customClothesColorName} clothes`;
+      }
+      const pShoes = getPrompt("shoes", state.shoes);
+      const pBg = getPrompt("bg", state.bg);
+
+      return `Disney Pixar 3D animated character design, FULL BODY SHOT FROM HEAD TO TOE including shoes, standing straight facing the camera in the center of the frame, filling 85 percent of vertical height, ${pPersona}, ${pBuild}, ${pSkin}, ${pHairStyle} with ${pHairColor}, ${pFace}, ${pOutfit}, ${pShoes}, ${pBg}, crisp clean edges, vibrant studio lighting, 3D render`;
+    }
+
+    // Automatisk bakgrundsborttagning (Chroma-key / Hörnsampling -> Transparent PNG)
+    function removeSolidBackgroundFromImage(imgElement) {
+      return new Promise((resolve) => {
+        try {
+          const canvas = document.createElement("canvas");
+          const maxW = 540;
+          const scale = Math.min(1, maxW / (imgElement.naturalWidth || 540));
+          canvas.width = Math.round((imgElement.naturalWidth || 540) * scale);
+          canvas.height = Math.round((imgElement.naturalHeight || 720) * scale);
+
+          const ctx = canvas.getContext("2d");
+          ctx.drawImage(imgElement, 0, 0, canvas.width, canvas.height);
+
+          const imgData = ctx.getImageData(0, 0, canvas.width, canvas.height);
+          const data = imgData.data;
+          const w = canvas.width;
+          const h = canvas.height;
+
+          // Sampla bakgrundsfärgen från övre vänstra & övre högra hörnet
+          const idxTL = (4 * w + 4) * 4;
+          const idxTR = (4 * w + (w - 5)) * 4;
+          const bgR = Math.round((data[idxTL] + data[idxTR]) / 2);
+          const bgG = Math.round((data[idxTL + 1] + data[idxTR + 1]) / 2);
+          const bgB = Math.round((data[idxTL + 2] + data[idxTR + 2]) / 2);
+
+          // Flood-fill från alla 4 ytterkanter så att t.ex. gröna ögon/tröja inuti figuren INTE raderas!
+          const visited = new Uint8Array(w * h);
+          const stack = [];
+
+          for (let x = 0; x < w; x++) {
+            stack.push(x, 0);
+            stack.push(x, h - 1);
+          }
+          for (let y = 0; y < h; y++) {
+            stack.push(0, y);
+            stack.push(w - 1, y);
+          }
+
+          const tolerance = 78;
+
+          while (stack.length > 0) {
+            const y = stack.pop();
+            const x = stack.pop();
+            if (x < 0 || x >= w || y < 0 || y >= h) continue;
+            const pos = y * w + x;
+            if (visited[pos]) continue;
+            visited[pos] = 1;
+
+            const i = pos * 4;
+            const dr = data[i] - bgR;
+            const dg = data[i + 1] - bgG;
+            const db = data[i + 2] - bgB;
+            const dist = Math.sqrt(dr * dr + dg * dg + db * db);
+
+            if (dist < tolerance) {
+              // Gör pixeln genomskinlig (med mjuk kantutjämning nära gränsen)
+              if (dist > tolerance - 18) {
+                data[i + 3] = Math.round(((dist - (tolerance - 18)) / 18) * 255);
+              } else {
+                data[i + 3] = 0;
+              }
+              stack.push(x + 1, y, x - 1, y, x, y + 1, x, y - 1);
+            }
+          }
+
+          ctx.putImageData(imgData, 0, 0);
+          resolve(canvas.toDataURL("image/png"));
+        } catch (err) {
+          console.warn("Kunde inte frilägga CORS-bild, sparar original:", err);
+          resolve(null);
+        }
+      });
+    }
+
+    // Generera 3D-avatar via gratis bild-AI med CORS-stöd för automatisk friläggning
+    document.getElementById("generateBtn").addEventListener("click", () => {
+      const prompt = buildFullBodyPrompt();
+      const seed = Math.floor(Math.random() * 999999);
+      const url = `https://image.pollinations.ai/prompt/${encodeURIComponent(prompt)}?width=576&height=768&seed=${seed}&nologo=true&model=flux`;
+
+      const loading = document.getElementById("loadingOverlay");
+      const preview = document.getElementById("avatarPreviewImg");
+      const emptyStage = document.getElementById("emptyStage");
+      const badge = document.getElementById("transparentBadge");
+
+      loading.classList.remove("hidden");
+      badge.classList.add("hidden");
+
+      const loaderImg = new Image();
+      loaderImg.crossOrigin = "anonymous";
+      loaderImg.onload = async () => {
+        state.currentRawUrl = url;
+        // Kör automatisk bakgrundsborttagning direkt så förhandsvisningen visar den frilagda figuren!
+        const cleanPng = await removeSolidBackgroundFromImage(loaderImg);
+        if (cleanPng) {
+          state.currentTransparentDataUrl = cleanPng;
+          preview.src = cleanPng;
+          badge.classList.remove("hidden");
+        } else {
+          state.currentTransparentDataUrl = url;
+          preview.src = url;
+        }
+
+        loading.classList.add("hidden");
+        emptyStage.classList.add("hidden");
+        preview.classList.remove("hidden");
+
+        document.getElementById("useAvatarBtn").disabled = false;
+        document.getElementById("sendToChatBtn").disabled = false;
+        document.getElementById("downloadPngBtn").disabled = false;
+        showToast("✨ Din helkropps-avatar är klar!");
+      };
+      loaderImg.onerror = () => {
+        loading.classList.add("hidden");
+        showToast("⚠️ Kunde inte nå bildservern just nu, prova att trycka en gång till!");
+      };
+      loaderImg.src = url;
+    });
+
+    // Spara avataren till Trippel-Backup + Firebase (så den syns i chatten & profilen)
+    async function saveActiveAvatar() {
+      const finalImg = state.currentTransparentDataUrl || state.currentRawUrl;
+      if (!finalImg) return;
+
+      // Skapa en komprimerad kopia för snabb chattvisning (max 240px bred PNG med transparens)
+      const makeCompactPng = (src) => new Promise((resolve) => {
+        const img = new Image();
+        img.crossOrigin = "anonymous";
+        img.onload = () => {
+          const c = document.createElement("canvas");
+          const w = 240;
+          const h = Math.round((img.height / img.width) * w) || 320;
+          c.width = w;
+          c.height = h;
+          c.getContext("2d").drawImage(img, 0, 0, w, h);
+          resolve(c.toDataURL("image/png"));
+        };
+        img.onerror = () => resolve(src);
+        img.src = src;
+      });
+
+      const compactAvatar = await makeCompactPng(finalImg);
+
+      // 1. Spara i localStorage & IndexedDB (Odödligt lokalt minne)
+      const profileKey = `avatar_${roomCode}_${activeUser}`;
+      localStorage.setItem(profileKey, compactAvatar);
+      await idbSet(profileKey, compactAvatar);
+
+      // Spara även i garderoben
+      const wardrobeKey = `wardrobe_${roomCode}_${activeUser}`;
+      const existingWardrobe = (await idbGet(wardrobeKey)) || JSON.parse(localStorage.getItem(wardrobeKey) || "[]");
+      const newWardrobe = [{ id: Date.now(), img: compactAvatar, createdAt: new Date().toLocaleDateString("sv-SE") }, ...existingWardrobe].slice(0, 15);
+      localStorage.setItem(wardrobeKey, JSON.stringify(newWardrobe));
+      await idbSet(wardrobeKey, newWardrobe);
+
+      // 2. Spara i Firebase så alla familjemedlemmar ser nya avataren i chatten
+      if (db) {
+        try {
+          const profRef = doc(db, "artifacts", appId, "public", "data", "rooms", roomCode, "profiles", activeUser);
+          await setDoc(profRef, {
+            name: activeUser,
+            avatarUrl: compactAvatar,
+            updatedAt: Date.now()
+          }, { merge: true });
+        } catch (e) {
+          console.warn("Molnsynk väntar:", e);
+        }
+      }
+
+      renderWardrobe(newWardrobe);
+      showToast(`✅ Sparad! Din frilagda avatar syns nu i chatten & profilen för ${activeUser}!`);
+    }
+
+    document.getElementById("useAvatarBtn").addEventListener("click", saveActiveAvatar);
+
+    // Skicka avataren rakt ut i chatten så alla kan se den!
+    document.getElementById("sendToChatBtn").addEventListener("click", async () => {
+      const finalImg = state.currentTransparentDataUrl || state.currentRawUrl;
+      if (!finalImg || !db) {
+        showToast("Spara avataren först så kan du visa den i chatten!");
+        return;
+      }
+      try {
+        const msgsRef = collection(db, "artifacts", appId, "public", "data", "rooms", roomCode, "messages");
+        await addDoc(msgsRef, {
+          sender: activeUser,
+          text: `✨ Kolla min nya 3D-avatar!`,
+          imageUrl: finalImg,
+          channelId: "general",
+          timestamp: serverTimestamp(),
+          localTime: new Date().toLocaleTimeString("sv-SE", { hour: "2-digit", minute: "2-digit" })
+        });
+        showToast("🚀 Skickad till chatten!");
+      } catch (e) {
+        showToast("⚠️ Kunde inte skicka just nu.");
+      }
+    });
+
+    // Ladda ner frilagd PNG till enheten
+    document.getElementById("downloadPngBtn").addEventListener("click", () => {
+      const finalImg = state.currentTransparentDataUrl || state.currentRawUrl;
+      if (!finalImg) return;
+      const a = document.createElement("a");
+      a.href = finalImg;
+      a.download = `${activeUser}_3D_avatar.png`;
+      a.click();
+    });
+
+    // Rendera garderob
+    function renderWardrobe(list) {
+      const grid = document.getElementById("wardrobeGrid");
+      const count = document.getElementById("wardrobeCount");
+      count.textContent = `${list.length} sparade`;
+      if (!list.length) return;
+
+      grid.innerHTML = "";
+      list.forEach(item => {
+        const card = document.createElement("div");
+        card.className = "rounded-2xl checkerboard border border-slate-700 p-2 flex flex-col items-center gap-2";
+        card.innerHTML = `
+          <img src="${item.img}" alt="Sparad avatar" class="w-full aspect-[3/4] object-contain" />
+          <button class="w-full py-1.5 px-2 rounded-xl bg-sky-500 hover:bg-sky-400 text-slate-950 text-[11px] font-bold transition">
+            Välj denna
+          </button>
+        `;
+        card.querySelector("button").onclick = async () => {
+          state.currentTransparentDataUrl = item.img;
+          const preview = document.getElementById("avatarPreviewImg");
+          preview.src = item.img;
+          preview.classList.remove("hidden");
+          document.getElementById("emptyStage").classList.add("hidden");
+          document.getElementById("transparentBadge").classList.remove("hidden");
+          document.getElementById("useAvatarBtn").disabled = false;
+          document.getElementById("sendToChatBtn").disabled = false;
+          document.getElementById("downloadPngBtn").disabled = false;
+          await saveActiveAvatar();
+        };
+        grid.appendChild(card);
+      });
+    }
+
+    // Ladda befintlig avatar & garderob vid start
+    (async () => {
+      renderOptions();
+      const profileKey = `avatar_${roomCode}_${activeUser}`;
+      const savedAvatar = (await idbGet(profileKey)) || localStorage.getItem(profileKey);
+      if (savedAvatar) {
+        state.currentTransparentDataUrl = savedAvatar;
+        const preview = document.getElementById("avatarPreviewImg");
+        preview.src = savedAvatar;
+        preview.classList.remove("hidden");
+        document.getElementById("emptyStage").classList.add("hidden");
+        document.getElementById("transparentBadge").classList.remove("hidden");
+        document.getElementById("useAvatarBtn").disabled = false;
+        document.getElementById("sendToChatBtn").disabled = false;
+        document.getElementById("downloadPngBtn").disabled = false;
+      }
+
+      const wardrobeKey = `wardrobe_${roomCode}_${activeUser}`;
+      const wardrobe = (await idbGet(wardrobeKey)) || JSON.parse(localStorage.getItem(wardrobeKey) || "[]");
+      renderWardrobe(wardrobe);
+    })();
   </script>
 </body>
 </html>
