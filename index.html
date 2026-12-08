@@ -22,7 +22,7 @@
 
   <style>
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
-    html, body, #root { height: 100%; margin: 0; padding: 0; background-color: #0a0f1a; overflow: hidden; }
+    html, body, #root { height: 100%; width: 100%; max-width: 100vw; margin: 0; padding: 0; background-color: #0a0f1a; overflow: hidden; }
     body { padding-top: env(safe-area-inset-top); padding-bottom: env(safe-area-inset-bottom); }
     .no-scrollbar::-webkit-scrollbar { display: none; }
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
@@ -169,16 +169,13 @@
     const Sun = (p) => <Icon {...p}><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/></Icon>;
     const Crown = (p) => <Icon {...p}><path d="m2 4 3 12h14l3-12-6 7-4-7-4 7-6-7zm3 16h14"/></Icon>;
     const Rainbow = (p) => <Icon {...p}><path d="M22 17a10 10 0 0 0-20 0"/><path d="M6 17a6 6 0 0 1 12 0"/><path d="M10 17a2 2 0 0 1 4 0"/></Icon>;
-    const KeyRound = (p) => <Icon {...p}><path d="M2 18v3c0 .6.4 1 1 1h4v-3h3v-3h2l1.4-1.4a6.5 6.5 0 1 0-4-4Z"/><circle cx="16.5" cy="7.5" r=".5" fill="currentColor"/></Icon>;
     const Lock = (p) => <Icon {...p}><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></Icon>;
-    const Unlock = (p) => <Icon {...p}><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 9.9-1"/></Icon>;
     const Music = (p) => <Icon {...p}><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></Icon>;
     const Youtube = (p) => <Icon {...p}><path d="M2.5 17a24.12 24.12 0 0 1 0-10 2 2 0 0 1 1.4-1.4 49.56 49.56 0 0 1 16.2 0A2 2 0 0 1 21.5 7a24.12 24.12 0 0 1 0 10 2 2 0 0 1-1.4 1.4 49.55 49.55 0 0 1-16.2 0A2 2 0 0 1 2.5 17"/><path d="m10 15 5-3-5-3z"/></Icon>;
     const ExternalLink = (p) => <Icon {...p}><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></Icon>;
     const Eraser = (p) => <Icon {...p}><path d="m7 21-4.3-4.3c-1-1-1-2.5 0-3.4l9.6-9.6c1-1 2.5-1 3.4 0l5.6 5.6c1 1 1 2.5 0 3.4L13 21"/><path d="M22 21H7"/><path d="m5 11 9 9"/></Icon>;
     const RotateCcw = (p) => <Icon {...p}><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></Icon>;
     const RefreshCw = (p) => <Icon {...p}><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/></Icon>;
-    const Share2 = (p) => <Icon {...p}><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></Icon>;
     const Menu = (p) => <Icon {...p}><line x1="4" y1="6" x2="20" y2="6"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="18" x2="20" y2="18"/></Icon>;
     const Bookmark = (p) => <Icon {...p}><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"/></Icon>;
     const Download = (p) => <Icon {...p}><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></Icon>;
@@ -384,7 +381,6 @@
       return { type: "link", url };
     };
 
-    // Gör alla länkar i vanlig chatt-text klickbara så de öppnas i nytt fönster/flik
     const renderTextWithClickableLinks = (text) => {
       if (!text) return null;
       const urlRegex = /((?:https?:\/\/|www\.)[^\s]+)/gi;
@@ -505,7 +501,7 @@
     };
 
     // =========================================================================
-    // SÄKERHETS- & VIP-PORTAL (Låst startsida för obehöriga, 1-klick VIP för Lilja, PIN för Blom)
+    // SÄKERHETS- & VIP-PORTAL
     // =========================================================================
     const SecurityGateModal = ({
       isOpen,
@@ -514,13 +510,11 @@
       adminPin,
       defaultIcons
     }) => {
-      const [mode, setMode] = useState("choose"); // "choose" | "pin" | "guest"
+      const [mode, setMode] = useState("choose");
       const [selectedAdminUser, setSelectedAdminUser] = useState(null);
       const [pinInput, setPinInput] = useState("");
       const [pinError, setPinError] = useState("");
-      const [guestIcons, setGuestIcons] = useState(defaultIcons || ["cat", "rocket", "icecream"]);
-      const [guestSlot, setGuestSlot] = useState(0);
-      const [guestError, setGuestError] = useState("");
+      const [guestIcons] = useState(defaultIcons || ["cat", "rocket", "icecream"]);
 
       if (!isOpen) return null;
 
@@ -538,16 +532,6 @@
           setPinError("Fel PIN-kod, försök igen!");
           setTimeout(() => setPinInput(""), 400);
         }
-      };
-
-      const handleGuestUnlock = () => {
-        const code = guestIcons.join("-");
-        onUnlock({
-          roomCode: code,
-          userId: "lilja",
-          lockedChild: false,
-          requireChildPin: false
-        });
       };
 
       return (
@@ -682,7 +666,6 @@
 
       if (!isOpen) return null;
 
-      const roomCodeString = roomIcons.join("-");
       const qrApiUrl = `https://api.qrserver.com/v1/create-qr-code/?size=240x240&margin=10&data=${encodeURIComponent(inviteUrl)}`;
       const inviteUserObj = users.find((u) => u.id === selectedInviteUserId) || users[0];
 
@@ -742,7 +725,6 @@
               </button>
             </div>
 
-            {/* 1. VIP QR-KOD */}
             <div className="bg-gradient-to-br from-rose-950/40 to-indigo-950/40 rounded-2xl p-4 border border-rose-500/30 space-y-3">
               <div className="flex items-center justify-between">
                 <span className="text-xs font-bold uppercase tracking-wider text-rose-300">1. Skanna QR-kod en gång för att koppla telefon</span>
@@ -774,7 +756,6 @@
               </div>
             </div>
 
-            {/* 2. ADMIN PIN-KOD */}
             {activeUser?.role === "admin" && (
               <div className="bg-slate-800/60 rounded-2xl p-3.5 border border-slate-700/70 space-y-2">
                 <div className="text-xs font-bold uppercase tracking-wider text-amber-300">2. Din Admin PIN-kod (Blom)</div>
@@ -804,7 +785,6 @@
               </div>
             )}
 
-            {/* 3. FAMILJEMEDLEMMAR & BEHÖRIGHETER */}
             <div className="bg-slate-800/60 rounded-2xl p-4 border border-slate-700/70 space-y-3">
               <div className="text-xs font-bold uppercase tracking-wider text-cyan-300">3. Familjemedlemmar & Behörigheter</div>
               <div className="space-y-2.5">
@@ -875,7 +855,6 @@
               </form>
             </div>
 
-            {/* 4. RUMSKOD */}
             <div className="bg-slate-800/60 rounded-2xl p-3.5 border border-slate-700/70 space-y-2.5">
               <div className="flex items-center justify-between">
                 <span className="text-xs font-bold uppercase tracking-wider text-slate-400">4. Hemligt 3-ikoners Rumslås</span>
@@ -909,14 +888,13 @@
               </div>
             </div>
 
-            {/* 5. INSTALLERA SOM APP PÅ MOBIL / IPAD */}
             <div className="bg-slate-800/60 rounded-2xl p-3.5 border border-cyan-500/30 space-y-2">
               <div className="text-xs font-bold uppercase tracking-wider text-cyan-300 flex items-center gap-1.5">
                 <Smartphone size={14} /> 5. Installera som app på hemskärmen
               </div>
               <p className="text-[11px] text-slate-300 leading-relaxed">
-                • <strong>iPhone / iPad (Safari):</strong> Tryck på <strong>Dela-knappen</strong> (fyrkant med pil uppåt) och välj <strong>"Lägg till på hemskärmen"</strong>.<br />
-                • <strong>Android (Chrome):</strong> Tryck på de <strong>tre prickarna</strong> uppe till höger och välj <strong>"Installera app"</strong> eller <strong>"Lägg till på startskärmen"</strong>.<br />
+                • <strong>iPhone / iPad (Safari):</strong> Tryck på <strong>Dela-knappen</strong> och välj <strong>"Lägg till på hemskärmen"</strong>.<br />
+                • <strong>Android (Chrome):</strong> Tryck på de <strong>tre prickarna</strong> uppe till höger och välj <strong>"Installera app"</strong>.<br />
                 • <strong>Utan installation:</strong> Alla länkar som skickas i chatten öppnas automatiskt i ett nytt webbläsarfönster!
               </p>
             </div>
@@ -1155,7 +1133,7 @@
     // =========================================================================
     function App() {
       const [fbReady, setFbReady] = useState(Boolean(window.__FB_SDK__));
-      const [firebaseConfig, setFirebaseConfig] = useState(() => {
+      const [firebaseConfig] = useState(() => {
         try {
           const saved = localStorage.getItem(STORAGE_KEY_FB);
           return saved ? JSON.parse(saved) : DEFAULT_FIREBASE_CONFIG;
@@ -1208,7 +1186,6 @@
       const isChildMode = activeUser?.role === "child" || deviceLock?.lockedChild;
       const perms = activeUser?.permissions || { chat: true, draw: true, voice: true, pranks: true, calls: true, saveLinks: true, menu: true };
 
-      // Ladda sparad enhetsnyckel från IndexedDB om localStorage skulle ha rensats
       useEffect(() => {
         ImmortalStore.get("device_lock", null).then((savedLock) => {
           if (savedLock && !deviceLock) {
@@ -1236,7 +1213,6 @@
         ImmortalStore.set("device_lock", null);
       };
 
-      // Chatt, sparade länkar & UI-state
       const [messages, setMessages] = useState([]);
       const [savedLinks, setSavedLinks] = useState([]);
       const [inputText, setInputText] = useState("");
@@ -1249,14 +1225,12 @@
       const [playingAudioId, setPlayingAudioId] = useState(null);
       const [activeVideoEmbed, setActiveVideoEmbed] = useState(null);
 
-      // Röstinspelning
       const [isRecording, setIsRecording] = useState(false);
       const [recordingSec, setRecordingSec] = useState(0);
       const mediaRecorderRef = useRef(null);
       const audioChunksRef = useRef([]);
       const recTimerRef = useRef(null);
 
-      // WebRTC Samtal
       const [callState, setCallState] = useState({
         status: "idle", isVideo: false, callerName: "", activeFilter: "none",
         localStream: null, remoteStream: null, isMuted: false, isCameraOff: false,
@@ -1299,7 +1273,6 @@
         return () => window.removeEventListener("fb-sdk-ready", onReady);
       }, []);
 
-      // Ladda lokal Trippel-Backup först
       useEffect(() => {
         let active = true;
         (async () => {
@@ -1318,7 +1291,6 @@
         return () => { active = false; };
       }, [roomCode]);
 
-      // Initiera Firebase
       useEffect(() => {
         if (!fbReady || !firebaseConfig) return;
         const sdk = window.__FB_SDK__;
@@ -1335,7 +1307,6 @@
         } catch (err) { setCloudStatus("error"); }
       }, [fbReady, firebaseConfig]);
 
-      // Synka Firebase + Självläkande Krock-skydd
       useEffect(() => {
         if (cloudStatus !== "online" || !dbInstance || !authUser || !window.__FB_SDK__) return;
         const sdk = window.__FB_SDK__;
@@ -1420,7 +1391,6 @@
           ImmortalStore.set(`profiles_${roomCode}`, pMap);
         });
 
-        // Lyssna även på 3D-avatarer sparade från avatar.html på rumsdokumentet
         const roomDocRef = sdk.doc(dbInstance, ...roomPath);
         const unsubRoomAvatars = sdk.onSnapshot(roomDocRef, (snap) => {
           if (snap.exists() && snap.data().avatars) {
@@ -1735,7 +1705,6 @@
 
       const otherUser = familyUsers.find((u) => u.id !== activeUser.id) || familyUsers[0];
 
-      // Visa låst säkerhetsportal om enheten inte har giltig nyckel
       if (!deviceLock) {
         return (
           <SecurityGateModal
@@ -1749,42 +1718,41 @@
       }
 
       return (
-        <div className="h-[100dvh] w-full flex flex-col bg-[#0a0f1a] text-slate-100 overflow-hidden relative">
+        <div className="h-[100dvh] w-full max-w-full flex flex-col bg-[#0a0f1a] text-slate-100 overflow-hidden relative">
           <ConfettiOverlay active={confettiActive} />
           <DiscoOverlay active={discoActive} />
 
           {/* MOBILANPASSAD TOPPRAD MED BLÄDDRINGSPILAR (< / >) */}
-          <header className="shrink-0 bg-slate-900/95 backdrop-blur-md border-b border-slate-800 px-1.5 py-2 flex items-center gap-1 z-20">
+          <header className="shrink-0 w-full bg-slate-900/95 backdrop-blur-md border-b border-slate-800 px-1 py-1.5 flex items-center gap-1 z-20">
             <button
-              onClick={() => scrollHeaderBy(-160)}
+              onClick={() => scrollHeaderBy(-140)}
               aria-label="Scrolla vänster"
               className="shrink-0 p-1.5 rounded-xl bg-slate-800/80 hover:bg-slate-700 text-slate-300 border border-slate-700/80"
             >
-              <ChevronLeft size={16} />
+              <ChevronLeft size={15} />
             </button>
 
             <div
               ref={headerScrollRef}
-              className="flex-1 flex items-center gap-2 overflow-x-auto no-scrollbar scroll-smooth py-0.5 px-1"
+              className="flex-1 min-w-0 flex items-center gap-1.5 overflow-x-auto no-scrollbar scroll-smooth py-0.5 px-0.5"
             >
               {perms.menu !== false && (
                 <button
                   onClick={openMenuHub}
-                  className="shrink-0 flex items-center gap-2 px-3 py-1.5 rounded-2xl bg-gradient-to-r from-cyan-600/30 to-indigo-600/30 hover:from-cyan-500/40 hover:to-indigo-500/40 border border-cyan-400/50 text-cyan-100 font-extrabold text-xs shadow-sm transition active:scale-95"
+                  className="shrink-0 flex items-center gap-1.5 px-2.5 py-1.5 rounded-2xl bg-gradient-to-r from-cyan-600/30 to-indigo-600/30 hover:from-cyan-500/40 hover:to-indigo-500/40 border border-cyan-400/50 text-cyan-100 font-extrabold text-xs shadow-sm transition active:scale-95"
                 >
-                  <Menu size={16} className="text-cyan-300" />
+                  <Menu size={15} className="text-cyan-300" />
                   <span>Meny</span>
                   {savedLinks.length > 0 && (
-                    <span className="px-1.5 py-0.5 rounded-full bg-rose-500 text-white text-[10px] font-black">
+                    <span className="px-1.5 py-0.2 rounded-full bg-rose-500 text-white text-[10px] font-black">
                       {savedLinks.length}
                     </span>
                   )}
                 </button>
               )}
 
-              {/* Om enheten är låst till Lilja visas endast hennes profil, annars kan vuxna byta */}
               {deviceLock?.lockedChild ? (
-                <div className="shrink-0 flex items-center gap-2 bg-slate-950 px-2.5 py-1 rounded-2xl border border-rose-500/40">
+                <div className="shrink-0 flex items-center gap-1.5 bg-slate-950 px-2 py-1 rounded-2xl border border-rose-500/40">
                   <AvatarBadge userObj={activeUser} profileData={profilesMap[activeUser.id]} sharedAvatarData={sharedAvatarsMap[activeUser.id]} sizeClass="w-6 h-6" textClass="text-xs" />
                   <span className="text-xs font-extrabold text-rose-200">{activeUser.name}</span>
                 </div>
@@ -1797,7 +1765,7 @@
                       <button
                         key={u.id}
                         onClick={() => setActiveUserId(u.id)}
-                        className={`flex items-center gap-1.5 px-2.5 py-1 rounded-xl text-xs font-extrabold transition ${
+                        className={`flex items-center gap-1 px-2 py-1 rounded-xl text-xs font-extrabold transition ${
                           isAct ? `${theme.bg} text-slate-950 shadow-md` : "text-slate-400 hover:text-white"
                         }`}
                       >
@@ -1813,16 +1781,16 @@
                 <>
                   <button
                     onClick={() => startCall(false)}
-                    className="shrink-0 flex items-center gap-1.5 px-3 py-1.5 rounded-2xl bg-emerald-500/20 hover:bg-emerald-500/30 border border-emerald-400/50 text-emerald-200 text-xs font-bold transition active:scale-95"
+                    className="shrink-0 flex items-center gap-1 px-2.5 py-1.5 rounded-2xl bg-emerald-500/20 hover:bg-emerald-500/30 border border-emerald-400/50 text-emerald-200 text-xs font-bold transition active:scale-95"
                   >
-                    <Phone size={15} />
+                    <Phone size={14} />
                     <span>Ring</span>
                   </button>
                   <button
                     onClick={() => startCall(true)}
-                    className="shrink-0 flex items-center gap-1.5 px-3 py-1.5 rounded-2xl bg-cyan-500/20 hover:bg-cyan-500/30 border border-cyan-400/50 text-cyan-200 text-xs font-bold transition active:scale-95"
+                    className="shrink-0 flex items-center gap-1 px-2.5 py-1.5 rounded-2xl bg-cyan-500/20 hover:bg-cyan-500/30 border border-cyan-400/50 text-cyan-200 text-xs font-bold transition active:scale-95"
                   >
-                    <Video size={15} />
+                    <Video size={14} />
                     <span>Video</span>
                   </button>
                 </>
@@ -1832,30 +1800,30 @@
                 <>
                   <button
                     onClick={() => setShowAdminModal(true)}
-                    className="shrink-0 flex items-center gap-1.5 px-3 py-1.5 rounded-2xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 text-xs font-bold transition"
+                    className="shrink-0 flex items-center gap-1 px-2.5 py-1.5 rounded-2xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 text-xs font-bold transition"
                   >
-                    <QrCode size={15} className="text-cyan-300" />
-                    <span>Admin & Bjud in</span>
+                    <QrCode size={14} className="text-cyan-300" />
+                    <span>Admin</span>
                   </button>
                   <button
                     onClick={clearChat}
-                    className="shrink-0 p-2 rounded-2xl bg-slate-800 hover:bg-rose-950/60 border border-slate-700 text-slate-400 hover:text-rose-300 transition"
+                    className="shrink-0 p-1.5 rounded-2xl bg-slate-800 hover:bg-rose-950/60 border border-slate-700 text-slate-400 hover:text-rose-300 transition"
                     title="Rensa chatt"
                   >
-                    <Trash2 size={15} />
+                    <Trash2 size={14} />
                   </button>
                   <button
                     onClick={handleLockDevice}
-                    className="shrink-0 p-2 rounded-2xl bg-slate-800 hover:bg-amber-950/60 border border-slate-700 text-amber-300 transition"
+                    className="shrink-0 p-1.5 rounded-2xl bg-slate-800 hover:bg-amber-950/60 border border-slate-700 text-amber-300 transition"
                     title="Lås skärmen"
                   >
-                    <Lock size={15} />
+                    <Lock size={14} />
                   </button>
                 </>
               )}
 
               <div
-                className="shrink-0 flex items-center gap-1.5 px-2.5 py-1.5 rounded-2xl bg-slate-800/80 border border-slate-700 text-[11px] font-bold text-slate-300"
+                className="shrink-0 flex items-center gap-1 px-2 py-1.5 rounded-2xl bg-slate-800/80 border border-slate-700 text-[10px] font-bold text-slate-300"
                 title={cloudStatus === "online" ? "Molnsynk + Lokal Backup Aktiv" : "Lokal Backup Aktiv"}
               >
                 <span className={`w-2 h-2 rounded-full ${cloudStatus === "online" ? "bg-emerald-400" : "bg-amber-400"}`} />
@@ -1864,18 +1832,18 @@
             </div>
 
             <button
-              onClick={() => scrollHeaderBy(160)}
+              onClick={() => scrollHeaderBy(140)}
               aria-label="Scrolla höger"
               className="shrink-0 p-1.5 rounded-xl bg-slate-800/80 hover:bg-slate-700 text-slate-300 border border-slate-700/80"
             >
-              <ChevronRight size={16} />
+              <ChevronRight size={15} />
             </button>
           </header>
 
           {/* CHATTFLÖDE */}
-          <main className="flex-1 overflow-y-auto px-3 sm:px-6 py-4 space-y-3">
+          <main className="flex-1 min-h-0 overflow-y-auto px-2.5 sm:px-6 py-3 space-y-3">
             {messages.length === 0 ? (
-              <div className="h-full flex flex-col items-center justify-center text-center max-w-sm mx-auto space-y-4">
+              <div className="h-full flex flex-col items-center justify-center text-center max-w-sm mx-auto space-y-3 px-2">
                 <AvatarBadge userObj={activeUser} profileData={profilesMap[activeUser.id]} sharedAvatarData={sharedAvatarsMap[activeUser.id]} sizeClass="w-20 h-20" textClass="text-4xl" />
                 <div className="space-y-1">
                   <h2 className="text-xl font-extrabold text-white">Hej {activeUser.name}!</h2>
@@ -1898,7 +1866,7 @@
                   <div key={msg.id} className={`flex items-end gap-2 ${isMine ? "justify-end" : "justify-start"}`}>
                     {!isMine && <AvatarBadge userObj={senderObj} profileData={senderProfile} sharedAvatarData={senderAvatarData} sizeClass="w-8 h-8" textClass="text-sm" />}
                     <div
-                      className={`max-w-[82%] sm:max-w-[68%] rounded-3xl px-4 py-3 shadow-lg border bg-gradient-to-br ${theme.bubble} ${
+                      className={`max-w-[80%] sm:max-w-[68%] rounded-3xl px-3.5 py-2.5 shadow-lg border bg-gradient-to-br ${theme.bubble} ${
                         isMine ? "rounded-br-md" : "rounded-bl-md"
                       }`}
                     >
@@ -1936,13 +1904,13 @@
                                 </button>
                               )}
                               <div className="p-2 flex flex-wrap items-center justify-between gap-2 bg-slate-900">
-                                <div className="flex items-center gap-2">
+                                <div className="flex items-center gap-1.5">
                                   <span className="text-[11px] text-rose-300 font-bold flex items-center gap-1"><Youtube size={14} /> YouTube</span>
                                   <a
                                     href={parsedMedia.url}
                                     target="_blank"
                                     rel="noopener noreferrer"
-                                    className="px-2.5 py-1 rounded-xl bg-slate-800 hover:bg-slate-700 text-cyan-300 text-[11px] font-bold flex items-center gap-1"
+                                    className="px-2 py-1 rounded-xl bg-slate-800 hover:bg-slate-700 text-cyan-300 text-[11px] font-bold flex items-center gap-1"
                                   >
                                     <ExternalLink size={12} /> Ny flik
                                   </a>
@@ -1950,7 +1918,7 @@
                                 {perms.saveLinks !== false && (
                                   <button
                                     onClick={() => handleSaveLink(parsedMedia, msg.text)}
-                                    className={`px-3 py-1 rounded-xl text-xs font-extrabold flex items-center gap-1 transition ${
+                                    className={`px-2.5 py-1 rounded-xl text-xs font-extrabold flex items-center gap-1 transition ${
                                       isAlreadySaved ? "bg-emerald-500/20 text-emerald-300 border border-emerald-400/40" : "bg-amber-400 hover:bg-amber-300 text-slate-950"
                                     }`}
                                   >
@@ -1971,12 +1939,12 @@
                                   rel="noopener noreferrer"
                                   className="px-2.5 py-1 rounded-xl bg-slate-800 hover:bg-slate-700 text-cyan-300 text-[11px] font-bold flex items-center gap-1"
                                 >
-                                  <ExternalLink size={12} /> Öppna i ny flik
+                                  <ExternalLink size={12} /> Ny flik
                                 </a>
                                 {perms.saveLinks !== false && (
                                   <button
                                     onClick={() => handleSaveLink(parsedMedia, "Spotify-låt")}
-                                    className={`px-3 py-1 rounded-xl text-xs font-extrabold flex items-center gap-1 ${
+                                    className={`px-2.5 py-1 rounded-xl text-xs font-extrabold flex items-center gap-1 ${
                                       isAlreadySaved ? "bg-emerald-500/20 text-emerald-300" : "bg-amber-400 text-slate-950"
                                     }`}
                                   >
@@ -1988,19 +1956,19 @@
                           )}
 
                           {parsedMedia && parsedMedia.type === "link" && (
-                            <div className="flex flex-wrap items-center gap-2 pt-1">
+                            <div className="flex flex-wrap items-center gap-1.5 pt-1">
                               <a
                                 href={parsedMedia.url}
                                 target="_blank"
                                 rel="noopener noreferrer"
-                                className="px-3.5 py-1.5 rounded-xl bg-cyan-500/20 hover:bg-cyan-500/30 border border-cyan-400/50 text-cyan-200 text-xs font-extrabold flex items-center gap-1.5 transition"
+                                className="px-3 py-1.5 rounded-xl bg-cyan-500/20 hover:bg-cyan-500/30 border border-cyan-400/50 text-cyan-200 text-xs font-extrabold flex items-center gap-1.5 transition"
                               >
-                                <ExternalLink size={14} /> Öppna i nytt fönster
+                                <ExternalLink size={13} /> Öppna länk
                               </a>
                               {perms.saveLinks !== false && (
                                 <button
                                   onClick={() => handleSaveLink(parsedMedia, msg.text)}
-                                  className={`px-3 py-1.5 rounded-xl text-xs font-extrabold flex items-center gap-1 ${
+                                  className={`px-2.5 py-1.5 rounded-xl text-xs font-extrabold flex items-center gap-1 ${
                                     isAlreadySaved ? "bg-emerald-500/20 text-emerald-300" : "bg-amber-400 text-slate-950"
                                   }`}
                                 >
@@ -2014,7 +1982,7 @@
 
                       {(msg.type === "image" || msg.type === "drawing" || msg.type === "photo") && (
                         <div className="space-y-2 mt-1">
-                          <img src={msg.imageUrl || msg.imageData} alt="Bild" className="rounded-2xl max-h-72 w-auto object-contain border border-white/10" />
+                          <img src={msg.imageUrl || msg.imageData} alt="Bild" className="rounded-2xl max-h-64 w-auto object-contain border border-white/10" />
                           <div className="flex justify-end">
                             <a
                               href={msg.imageUrl || msg.imageData}
@@ -2071,7 +2039,7 @@
 
           {/* STICKER-RAD */}
           {showStickers && (
-            <div className="shrink-0 bg-slate-900 border-t border-slate-800 px-3 py-2 flex items-center gap-2 overflow-x-auto no-scrollbar">
+            <div className="shrink-0 w-full bg-slate-900 border-t border-slate-800 px-3 py-2 flex items-center gap-2 overflow-x-auto no-scrollbar">
               {QUICK_STICKERS.map((st) => (
                 <button
                   key={st}
@@ -2084,49 +2052,77 @@
             </div>
           )}
 
-          {/* INMATNINGSFÄLT */}
-          <footer className="shrink-0 bg-slate-900/95 backdrop-blur-md border-t border-slate-800 p-2 sm:p-3">
-            <div className="max-w-3xl mx-auto flex items-center gap-1.5 sm:gap-2">
+          {/* MOBILANPASSAD BOTTENPANEL (Två kompakta rader så allt alltid ryms på skärmen) */}
+          <footer className="shrink-0 w-full bg-slate-900/95 backdrop-blur-md border-t border-slate-800 px-2 pt-1.5 pb-2 space-y-1.5">
+            {/* Rad 1: Verktygsknappar som alltid får plats */}
+            <div className="max-w-3xl mx-auto flex items-center gap-1.5 overflow-x-auto no-scrollbar">
               <input ref={fileInputRef} type="file" accept="image/*" onChange={handleImageUpload} className="hidden" />
-              <button onClick={() => fileInputRef.current?.click()} className="p-2.5 rounded-2xl bg-slate-800 hover:bg-slate-700 text-cyan-300 border border-slate-700 shrink-0" title="Skicka bild">
-                <ImageIcon size={20} />
+              <button
+                onClick={() => fileInputRef.current?.click()}
+                className="flex-1 min-w-0 py-1.5 px-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-cyan-300 border border-slate-700 flex items-center justify-center gap-1.5 text-xs font-bold active:scale-95"
+              >
+                <ImageIcon size={16} className="shrink-0" />
+                <span className="truncate">Bild</span>
               </button>
               {perms.draw !== false && (
-                <button onClick={() => setShowDrawModal(true)} className="p-2.5 rounded-2xl bg-slate-800 hover:bg-slate-700 text-amber-300 border border-slate-700 shrink-0" title="Rita">
-                  <Palette size={20} />
+                <button
+                  onClick={() => setShowDrawModal(true)}
+                  className="flex-1 min-w-0 py-1.5 px-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-amber-300 border border-slate-700 flex items-center justify-center gap-1.5 text-xs font-bold active:scale-95"
+                >
+                  <Palette size={16} className="shrink-0" />
+                  <span className="truncate">Rita</span>
                 </button>
               )}
               {perms.pranks !== false && (
-                <button onClick={() => setShowPrankModal(true)} className="p-2.5 rounded-2xl bg-slate-800 hover:bg-slate-700 text-purple-300 border border-slate-700 shrink-0" title="Spex & Ljud">
-                  <Sparkles size={20} />
+                <button
+                  onClick={() => setShowPrankModal(true)}
+                  className="flex-1 min-w-0 py-1.5 px-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-purple-300 border border-slate-700 flex items-center justify-center gap-1.5 text-xs font-bold active:scale-95"
+                >
+                  <Sparkles size={16} className="shrink-0" />
+                  <span className="truncate">Spex</span>
                 </button>
               )}
+              <button
+                type="button"
+                onClick={() => setShowStickers((s) => !s)}
+                className={`py-1.5 px-2.5 rounded-xl border text-xs font-bold flex items-center justify-center gap-1 shrink-0 active:scale-95 ${
+                  showStickers ? "bg-amber-400 text-slate-950 border-amber-300" : "bg-slate-800 text-slate-200 border-slate-700"
+                }`}
+              >
+                <span>😊</span>
+              </button>
+            </div>
 
-              <form onSubmit={handleSendText} className="flex-1 flex items-center bg-slate-950 border border-slate-700 rounded-2xl px-3 py-1.5 gap-1.5">
-                <button type="button" onClick={() => setShowStickers((s) => !s)} className="text-lg shrink-0">😊</button>
+            {/* Rad 2: Själva chattrutan + Skicka/Röst-knapp låst inom skärmbredden */}
+            <div className="max-w-3xl mx-auto flex items-center gap-1.5 w-full">
+              <form onSubmit={handleSendText} className="flex-1 min-w-0 flex items-center bg-slate-950 border border-slate-700 focus-within:border-cyan-400 rounded-2xl px-3 py-2">
                 <input
                   type="text"
                   value={inputText}
                   onChange={(e) => setInputText(e.target.value)}
-                  placeholder={isRecording ? `Spelar in röst... ${recordingSec}s` : "Skriv eller klistra in länk..."}
+                  placeholder={isRecording ? `Spelar in... ${recordingSec}s` : "Skriv ett meddelande..."}
                   disabled={isRecording}
-                  className="bg-transparent flex-1 text-sm sm:text-base text-white placeholder-slate-500 outline-none min-w-0"
+                  className="bg-transparent w-full min-w-0 text-sm sm:text-base text-white placeholder-slate-500 outline-none"
                 />
               </form>
 
               {inputText.trim() ? (
-                <button onClick={handleSendText} className="p-3 rounded-2xl bg-gradient-to-r from-cyan-500 to-blue-600 text-slate-950 font-bold shadow-lg shrink-0 active:scale-95">
-                  <Send size={20} />
+                <button
+                  onClick={handleSendText}
+                  aria-label="Skicka"
+                  className="shrink-0 w-11 h-11 rounded-2xl bg-gradient-to-r from-cyan-500 to-blue-600 text-slate-950 font-bold shadow-lg flex items-center justify-center active:scale-95"
+                >
+                  <Send size={19} />
                 </button>
               ) : perms.voice !== false ? (
                 <button
                   onClick={isRecording ? stopRecording : startRecording}
-                  className={`p-3 rounded-2xl font-bold shadow-lg shrink-0 transition ${
+                  aria-label="Spela in röst"
+                  className={`shrink-0 w-11 h-11 rounded-2xl font-bold shadow-lg flex items-center justify-center transition ${
                     isRecording ? "bg-rose-600 text-white animate-pulse" : "bg-slate-800 hover:bg-slate-700 text-rose-300 border border-slate-700"
                   }`}
-                  title={isRecording ? "Stoppa & skicka" : "Spela in röst"}
                 >
-                  {isRecording ? <Square size={20} /> : <Mic size={20} />}
+                  {isRecording ? <Square size={19} /> : <Mic size={19} />}
                 </button>
               ) : null}
             </div>
