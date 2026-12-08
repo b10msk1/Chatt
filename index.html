@@ -184,6 +184,72 @@
     const Smartphone = (p) => <Icon {...p}><rect width="14" height="20" x="5" y="2" rx="2" ry="2"/><path d="M12 18h.01"/></Icon>;
     const ChevronLeft = (p) => <Icon {...p}><polyline points="15 18 9 12 15 6"/></Icon>;
     const ChevronRight = (p) => <Icon {...p}><polyline points="9 18 15 12 9 6"/></Icon>;
+    const Bell = (p) => <Icon {...p}><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></Icon>;
+    const BellRing = (p) => <Icon {...p}><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/><path d="M4 2C2.8 3.7 2 5.7 2 8"/><path d="M22 8c0-2.3-.8-4.3-2-6"/></Icon>;
+
+    // =========================================================================
+    // MOBILNOTISER, VIBRATION & INBYGGD SERVICE WORKER (PWA)
+    // =========================================================================
+    let swRegistration = null;
+
+    const registerInlineServiceWorker = async () => {
+      if (!("serviceWorker" in navigator)) return null;
+      try {
+        const swCode = `
+          self.addEventListener('install', (e) => { self.skipWaiting(); });
+          self.addEventListener('activate', (e) => { e.waitUntil(self.clients.claim()); });
+          self.addEventListener('notificationclick', (event) => {
+            event.notification.close();
+            event.waitUntil(
+              self.clients.matchAll({ type: 'window', includeUncontrolled: true }).then((clientList) => {
+                for (const client of clientList) {
+                  if ('focus' in client) return client.focus();
+                }
+                if (self.clients.openWindow) return self.clients.openWindow('./');
+              })
+            );
+          });
+        `;
+        const blob = new Blob([swCode], { type: "application/javascript" });
+        const swUrl = URL.createObjectURL(blob);
+        swRegistration = await navigator.serviceWorker.register(swUrl);
+        return swRegistration;
+      } catch (e) {
+        return null;
+      }
+    };
+
+    const triggerDeviceNotification = async ({ title, body, tag, isCall = false }) => {
+      try {
+        if (navigator.vibrate) {
+          navigator.vibrate(isCall ? [400, 200, 400, 200, 500] : [180, 90, 180]);
+        }
+      } catch (e) {}
+
+      if (!("Notification" in window) || Notification.permission !== "granted") return;
+
+      const iconSvg = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='120' fill='%230ea5e9'/%3E%3Cpath d='M256 410s-132-84-132-182c0-48 38-86 84-86 28 0 48 16 48 16s20-16 48-16c46 0 84 38 84 86 0 98-132 182-132 182z' fill='%23ffffff'/%3E%3C/svg%3E";
+      const options = {
+        body,
+        icon: iconSvg,
+        badge: iconSvg,
+        tag: tag || "blom-lilja-msg",
+        renotify: true,
+        requireInteraction: isCall,
+        vibrate: isCall ? [400, 200, 400, 200, 500] : [180, 90, 180]
+      };
+
+      try {
+        if (swRegistration && swRegistration.showNotification) {
+          await swRegistration.showNotification(title, options);
+        } else {
+          const n = new Notification(title, options);
+          n.onclick = () => { window.focus(); n.close(); };
+        }
+      } catch (e) {
+        try { new Notification(title, options); } catch (err) {}
+      }
+    };
 
     // =========================================================================
     // KONSTANTER & PROFIL-INSTÄLLNINGAR
@@ -1224,6 +1290,10 @@
       const [discoActive, setDiscoActive] = useState(false);
       const [playingAudioId, setPlayingAudioId] = useState(null);
       const [activeVideoEmbed, setActiveVideoEmbed] = useState(null);
+      const [notifPermission, setNotifPermission] = useState(() =>
+        typeof Notification !== "undefined" ? Notification.permission : "unsupported"
+      );
+      const [wakeLockActive, setWakeLockActive] = useState(false);
 
       const [isRecording, setIsRecording] = useState(false);
       const [recordingSec, setRecordingSec] = useState(0);
@@ -1238,14 +1308,66 @@
       const pcRef = useRef(null);
       const processedCandidatesRef = useRef(new Set());
       const ringIntervalRef = useRef(null);
+      const wakeLockRef = useRef(null);
 
       const chatEndRef = useRef(null);
       const fileInputRef = useRef(null);
       const headerScrollRef = useRef(null);
       const lastNotifiedMsgIdRef = useRef(null);
+      const lastNotifiedCallIdRef = useRef(null);
 
       const scrollHeaderBy = (offset) => {
         if (headerScrollRef.current) headerScrollRef.current.scrollBy({ left: offset, behavior: "smooth" });
+      };
+
+      // Registrera bakgrunds-Service Worker & håll skärm vaken under aktiv chatt
+      useEffect(() => {
+        registerInlineServiceWorker();
+
+        const requestWakeLock = async () => {
+          try {
+            if ("wakeLock" in navigator && document.visibilityState === "visible") {
+              wakeLockRef.current = await navigator.wakeLock.request("screen");
+              setWakeLockActive(true);
+            }
+          } catch (e) {
+            setWakeLockActive(false);
+          }
+        };
+        requestWakeLock();
+        const onVis = () => {
+          if (document.visibilityState === "visible") {
+            requestWakeLock();
+            if (navigator.clearAppBadge) navigator.clearAppBadge().catch(() => {});
+          }
+        };
+        document.addEventListener("visibilitychange", onVis);
+        return () => {
+          document.removeEventListener("visibilitychange", onVis);
+          if (wakeLockRef.current) wakeLockRef.current.release().catch(() => {});
+        };
+      }, []);
+
+      const handleEnableNotifications = async () => {
+        playSynthEffect("notify");
+        await registerInlineServiceWorker();
+        if (!("Notification" in window)) {
+          alert("Denna webbläsare stöder tyvärr inte systemnotiser, men ljudsignalen i appen är nu aktiverad!");
+          return;
+        }
+        try {
+          const res = await Notification.requestPermission();
+          setNotifPermission(res);
+          if (res === "granted") {
+            triggerDeviceNotification({
+              title: "Blom & Liljas Familjechatt 💖",
+              body: "Notiser och ringsignal är nu påslagna!",
+              tag: "test-notif"
+            });
+          } else if (res === "denied") {
+            alert("Notiser är blockerade i webbläsaren. Gå till telefonens Inställningar -> Appar -> Aviseringar och slå på Tillåt.");
+          }
+        } catch (e) {}
       };
 
       useEffect(() => {
@@ -1336,6 +1458,19 @@
           if (newest && newest.senderId !== activeUserId && lastNotifiedMsgIdRef.current && lastNotifiedMsgIdRef.current !== newest.id) {
             playSynthEffect("notify");
             if (navigator.setAppBadge) navigator.setAppBadge(1).catch(() => {});
+
+            const previewText =
+              newest.type === "text" ? newest.text :
+              newest.type === "audio" ? "🎤 Skickade ett röstmeddelande!" :
+              newest.type === "prank" ? `${newest.prankEmoji || "🎉"} Skickade ett bus: ${newest.prankLabel}!` :
+              "🖼️ Skickade en bild!";
+
+            triggerDeviceNotification({
+              title: `Nytt från ${newest.senderName || "Familjen"} 💬`,
+              body: previewText,
+              tag: `msg-${newest.id}`,
+              isCall: false
+            });
           }
           if (newest) lastNotifiedMsgIdRef.current = newest.id;
         }, () => setCloudStatus("error"));
@@ -1412,6 +1547,16 @@
           const data = snap.data();
           if (data.activeFilter) setCallState((prev) => ({ ...prev, activeFilter: data.activeFilter }));
           if (data.status === "ringing" && data.callerId !== activeUserId) {
+            const callKey = `${data.callerId}_${data.offer?.sdp?.slice(0, 20) || "ring"}`;
+            if (lastNotifiedCallIdRef.current !== callKey) {
+              lastNotifiedCallIdRef.current = callKey;
+              triggerDeviceNotification({
+                title: `📞 ${data.callerName || "Familjen"} ringer!`,
+                body: data.isVideo ? "Tryck här för att svara på videosamtalet!" : "Tryck här för att svara på samtalet!",
+                tag: "incoming-call",
+                isCall: true
+              });
+            }
             setCallState((prev) => prev.status === "idle" ? { ...prev, status: "incoming", isVideo: Boolean(data.isVideo), callerName: data.callerName || "Familjen" } : prev);
           }
           if (data.status === "connected" && data.answer && pcRef.current && !pcRef.current.currentRemoteDescription) {
@@ -1794,6 +1939,27 @@
                     <span>Video</span>
                   </button>
                 </>
+              )}
+
+              {/* Tydlig Notis-knapp (visas för både Lilja och Blom tills notiser är tillåtna) */}
+              {notifPermission !== "granted" ? (
+                <button
+                  onClick={handleEnableNotifications}
+                  className="shrink-0 flex items-center gap-1 px-2.5 py-1.5 rounded-2xl bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs font-black shadow-md animate-pulse transition active:scale-95"
+                  title="Slå på mobilnotiser & ringsignal"
+                >
+                  <BellRing size={14} />
+                  <span>Slå på pling</span>
+                </button>
+              ) : (
+                <button
+                  onClick={handleEnableNotifications}
+                  className="shrink-0 flex items-center gap-1 px-2 py-1.5 rounded-2xl bg-emerald-500/15 border border-emerald-400/40 text-emerald-300 text-[11px] font-bold"
+                  title="Mobilnotiser & ljud är aktiva (tryck för att testa)"
+                >
+                  <Bell size={13} />
+                  <span>Pling på</span>
+                </button>
               )}
 
               {!isChildMode && (
