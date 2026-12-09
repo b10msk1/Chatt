@@ -174,6 +174,8 @@
     const Mic = (p) => <Icon {...p}><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="22"/></Icon>;
     const Square = (p) => <Icon {...p}><rect width="18" height="18" x="3" y="3" rx="2"/></Icon>;
     const ImageIcon = (p) => <Icon {...p}><rect width="18" height="18" x="3" y="3" rx="2" ry="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/></Icon>;
+    const Camera = (p) => <Icon {...p}><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/></Icon>;
+    const Wand2 = (p) => <Icon {...p}><path d="m21.64 3.64-1.28-1.28a1.21 1.21 0 0 0-1.72 0L2.36 18.64a1.21 1.21 0 0 0 0 1.72l1.28 1.28a1.21 1.21 0 0 0 1.72 0L21.64 5.36a1.21 1.21 0 0 0 0-1.72Z"/><path d="m14 7 3 3"/><path d="M5 6v4"/><path d="M19 14v4"/><path d="M10 2v2"/><path d="M7 8H3"/><path d="M21 16h-4"/><path d="M11 3H9"/></Icon>;
     const Palette = (p) => <Icon {...p}><circle cx="13.5" cy="6.5" r=".5" fill="currentColor"/><circle cx="17.5" cy="10.5" r=".5" fill="currentColor"/><circle cx="8.5" cy="7.5" r=".5" fill="currentColor"/><circle cx="6.5" cy="12.5" r=".5" fill="currentColor"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"/></Icon>;
     const Sparkles = (p) => <Icon {...p}><path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z"/></Icon>;
     const Phone = (p) => <Icon {...p}><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></Icon>;
@@ -201,15 +203,12 @@
     const Music = (p) => <Icon {...p}><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></Icon>;
     const Youtube = (p) => <Icon {...p}><path d="M2.5 17a24.12 24.12 0 0 1 0-10 2 2 0 0 1 1.4-1.4 49.56 49.56 0 0 1 16.2 0A2 2 0 0 1 21.5 7a24.12 24.12 0 0 1 0 10 2 2 0 0 1-1.4 1.4 49.55 49.55 0 0 1-16.2 0A2 2 0 0 1 2.5 17"/><path d="m10 15 5-3-5-3z"/></Icon>;
     const ExternalLink = (p) => <Icon {...p}><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></Icon>;
-    const Eraser = (p) => <Icon {...p}><path d="m7 21-4.3-4.3c-1-1-1-2.5 0-3.4l9.6-9.6c1-1 2.5-1 3.4 0l5.6 5.6c1 1 1 2.5 0 3.4L13 21"/><path d="M22 21H7"/><path d="m5 11 9 9"/></Icon>;
     const RotateCcw = (p) => <Icon {...p}><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></Icon>;
-    const RefreshCw = (p) => <Icon {...p}><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/></Icon>;
+    const Undo2 = (p) => <Icon {...p}><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 5.5 5.5v0a5.5 5.5 0 0 1-5.5 5.5H11"/></Icon>;
     const Menu = (p) => <Icon {...p}><line x1="4" y1="6" x2="20" y2="6"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="18" x2="20" y2="18"/></Icon>;
     const Bookmark = (p) => <Icon {...p}><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"/></Icon>;
     const Download = (p) => <Icon {...p}><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></Icon>;
-    const UserPlus = (p) => <Icon {...p}><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><line x1="19" y1="8" x2="19" y2="14"/><line x1="22" y1="11" x2="16" y2="11"/></Icon>;
     const Shield = (p) => <Icon {...p}><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></Icon>;
-    const Smartphone = (p) => <Icon {...p}><rect width="14" height="20" x="5" y="2" rx="2" ry="2"/><path d="M12 18h.01"/></Icon>;
     const ChevronLeft = (p) => <Icon {...p}><polyline points="15 18 9 12 15 6"/></Icon>;
     const ChevronRight = (p) => <Icon {...p}><polyline points="9 18 15 12 9 6"/></Icon>;
     const Bell = (p) => <Icon {...p}><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></Icon>;
@@ -294,6 +293,20 @@
       { id: "rainbow", label: "Regnbåge", Icon: Rainbow, color: "text-emerald-300", bg: "bg-emerald-500/20 border-emerald-400/50" },
     ];
 
+    const SV_TO_EN_ICON = {
+      katt: "cat", hund: "dog", raket: "rocket", glass: "icecream",
+      stjarna: "star", hjarta: "heart", sol: "sun", krona: "crown", regnbage: "rainbow"
+    };
+
+    const parseEmojiCode = (raw) => {
+      if (!raw) return null;
+      const parts = String(raw).toLowerCase().split("-").filter(Boolean);
+      const validIds = ICON_LOCK_OPTIONS.map((o) => o.id);
+      const mapped = parts.map((p) => SV_TO_EN_ICON[p] || (validIds.includes(p) ? p : null)).filter(Boolean);
+      if (mapped.length < 3) return null;
+      return mapped.slice(0, 3);
+    };
+
     const DEFAULT_USERS = [
       {
         id: "blom", name: "Blom", role: "admin", theme: "cyan", fallbackEmoji: "😎",
@@ -323,7 +336,20 @@
       { id: "magic", label: "Trollspö", emoji: "🪄", color: "from-yellow-400 to-amber-600", desc: "Magiskt glitter!" },
     ];
 
-    const DRAW_COLORS = ["#ffffff", "#38bdf8", "#fb7185", "#facc15", "#4ade80", "#c084fc", "#fb923c", "#0f172a"];
+    const DRAW_COLORS = [
+      "#ffffff", "#0f172a", "#38bdf8", "#fb7185", "#facc15",
+      "#4ade80", "#c084fc", "#fb923c", "#f43f5e", "#2dd4bf", "#a855f7", "#94a3b8"
+    ];
+
+    const DRAW_BG_PRESETS = [
+      { id: "night", label: "Natt", color: "#1e293b" },
+      { id: "paper", label: "Papper", color: "#ffffff" },
+      { id: "sky", label: "Himmel", color: "#bae6fd" },
+      { id: "pink", label: "Rosa", color: "#fbcfe8" },
+      { id: "mint", label: "Mint", color: "#bbf7d0" },
+    ];
+
+    const DRAW_STAMPS = ["💖", "⭐", "🦄", "🌈", "👑", "🌸", "🐶", "🐱", "🚀", "🦋", "🍓", "✨"];
 
     const RTC_CONFIG = {
       iceServers: [
@@ -333,104 +359,111 @@
     };
 
     // =========================================================================
-    // LJUDMOTOR
+    // HJÄLPFUNKTIONER: LJUD, BILDKOMPRIMERING, LÄNKAR & AUDIO MIME
     // =========================================================================
-    const playSynthEffect = (effectId) => {
+    const playSynthEffect = (type) => {
       try {
         const AudioCtx = window.AudioContext || window.webkitAudioContext;
         if (!AudioCtx) return;
         const ctx = new AudioCtx();
-        if (ctx.state === "suspended") ctx.resume();
         const now = ctx.currentTime;
 
-        if (effectId === "fart") {
+        if (type === "fart") {
           const osc = ctx.createOscillator();
           const gain = ctx.createGain();
           osc.type = "sawtooth";
-          osc.frequency.setValueAtTime(145, now);
-          osc.frequency.exponentialRampToValueAtTime(52, now + 0.55);
-          gain.gain.setValueAtTime(0.35, now);
+          osc.frequency.setValueAtTime(140, now);
+          osc.frequency.exponentialRampToValueAtTime(48, now + 0.55);
+          gain.gain.setValueAtTime(0.32, now);
           gain.gain.exponentialRampToValueAtTime(0.01, now + 0.6);
-          osc.connect(gain); gain.connect(ctx.destination);
-          osc.start(now); osc.stop(now + 0.62);
-        } else if (effectId === "airhorn") {
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(now);
+          osc.stop(now + 0.62);
+        } else if (type === "airhorn") {
           [380, 475, 570].forEach((freq) => {
             const osc = ctx.createOscillator();
             const gain = ctx.createGain();
             osc.type = "sawtooth";
             osc.frequency.setValueAtTime(freq, now);
             gain.gain.setValueAtTime(0.18, now);
-            gain.gain.exponentialRampToValueAtTime(0.01, now + 0.7);
-            osc.connect(gain); gain.connect(ctx.destination);
-            osc.start(now); osc.stop(now + 0.72);
+            gain.gain.exponentialRampToValueAtTime(0.01, now + 0.55);
+            osc.connect(gain);
+            gain.connect(ctx.destination);
+            osc.start(now);
+            osc.stop(now + 0.58);
           });
-        } else if (effectId === "boing") {
+        } else if (type === "boing") {
           const osc = ctx.createOscillator();
           const gain = ctx.createGain();
           osc.type = "sine";
-          osc.frequency.setValueAtTime(160, now);
-          osc.frequency.exponentialRampToValueAtTime(620, now + 0.22);
-          osc.frequency.exponentialRampToValueAtTime(210, now + 0.45);
-          osc.frequency.exponentialRampToValueAtTime(480, now + 0.65);
-          gain.gain.setValueAtTime(0.3, now);
-          gain.gain.exponentialRampToValueAtTime(0.01, now + 0.7);
-          osc.connect(gain); gain.connect(ctx.destination);
-          osc.start(now); osc.stop(now + 0.72);
-        } else if (effectId === "confetti" || effectId === "magic" || effectId === "disco") {
+          osc.frequency.setValueAtTime(180, now);
+          osc.frequency.exponentialRampToValueAtTime(620, now + 0.18);
+          osc.frequency.exponentialRampToValueAtTime(220, now + 0.45);
+          gain.gain.setValueAtTime(0.28, now);
+          gain.gain.exponentialRampToValueAtTime(0.01, now + 0.48);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(now);
+          osc.stop(now + 0.5);
+        } else if (type === "confetti" || type === "magic") {
           [523.25, 659.25, 783.99, 1046.5].forEach((freq, i) => {
             const osc = ctx.createOscillator();
             const gain = ctx.createGain();
             osc.type = "triangle";
-            osc.frequency.setValueAtTime(freq, now + i * 0.08);
-            gain.gain.setValueAtTime(0.22, now + i * 0.08);
-            gain.gain.exponentialRampToValueAtTime(0.01, now + i * 0.08 + 0.45);
-            osc.connect(gain); gain.connect(ctx.destination);
-            osc.start(now + i * 0.08); osc.stop(now + i * 0.08 + 0.5);
+            osc.frequency.setValueAtTime(freq, now + i * 0.1);
+            gain.gain.setValueAtTime(0.25, now + i * 0.1);
+            gain.gain.exponentialRampToValueAtTime(0.01, now + i * 0.1 + 0.35);
+            osc.connect(gain);
+            gain.connect(ctx.destination);
+            osc.start(now + i * 0.1);
+            osc.stop(now + i * 0.1 + 0.38);
           });
-        } else if (effectId === "ring") {
-          [587.33, 880].forEach((freq, idx) => {
+        } else if (type === "disco") {
+          [261.63, 329.63, 392.0, 523.25, 392.0, 523.25].forEach((freq, i) => {
+            const osc = ctx.createOscillator();
+            const gain = ctx.createGain();
+            osc.type = "square";
+            osc.frequency.setValueAtTime(freq, now + i * 0.14);
+            gain.gain.setValueAtTime(0.14, now + i * 0.14);
+            gain.gain.exponentialRampToValueAtTime(0.01, now + i * 0.14 + 0.12);
+            osc.connect(gain);
+            gain.connect(ctx.destination);
+            osc.start(now + i * 0.14);
+            osc.stop(now + i * 0.14 + 0.13);
+          });
+        } else if (type === "ring") {
+          [587.33, 880, 1174.66, 880].forEach((freq, i) => {
             const osc = ctx.createOscillator();
             const gain = ctx.createGain();
             osc.type = "sine";
-            osc.frequency.setValueAtTime(freq, now + idx * 0.16);
-            gain.gain.setValueAtTime(0.2, now + idx * 0.16);
-            gain.gain.exponentialRampToValueAtTime(0.01, now + idx * 0.16 + 0.35);
-            osc.connect(gain); gain.connect(ctx.destination);
-            osc.start(now + idx * 0.16); osc.stop(now + idx * 0.16 + 0.38);
+            osc.frequency.setValueAtTime(freq, now + i * 0.12);
+            gain.gain.setValueAtTime(0.22, now + i * 0.12);
+            gain.gain.exponentialRampToValueAtTime(0.005, now + i * 0.12 + 0.24);
+            osc.connect(gain);
+            gain.connect(ctx.destination);
+            osc.start(now + i * 0.12);
+            osc.stop(now + i * 0.12 + 0.25);
           });
-        } else if (effectId === "notify") {
-          [660, 880].forEach((freq, idx) => {
+        } else {
+          // "notify" pling
+          [659.25, 987.77].forEach((freq, i) => {
             const osc = ctx.createOscillator();
             const gain = ctx.createGain();
             osc.type = "sine";
-            osc.frequency.setValueAtTime(freq, now + idx * 0.1);
-            gain.gain.setValueAtTime(0.16, now + idx * 0.1);
-            gain.gain.exponentialRampToValueAtTime(0.005, now + idx * 0.1 + 0.25);
-            osc.connect(gain); gain.connect(ctx.destination);
-            osc.start(now + idx * 0.1); osc.stop(now + idx * 0.1 + 0.28);
+            osc.frequency.setValueAtTime(freq, now + i * 0.11);
+            gain.gain.setValueAtTime(0.2, now + i * 0.11);
+            gain.gain.exponentialRampToValueAtTime(0.005, now + i * 0.11 + 0.28);
+            osc.connect(gain);
+            gain.connect(ctx.destination);
+            osc.start(now + i * 0.11);
+            osc.stop(now + i * 0.11 + 0.3);
           });
         }
       } catch (e) {}
     };
 
-    const parseEmojiCode = (codeStr) => {
-      if (!codeStr) return null;
-      const parts = codeStr.toLowerCase().trim().split("-").filter(Boolean);
-      if (parts.length !== 3) return null;
-      if (!parts.every((p) => ICON_LOCK_OPTIONS.some((opt) => opt.id === p))) return null;
-      return parts;
-    };
-
-    const generateRandomEmojiCode = () => {
-      const picks = [];
-      for (let i = 0; i < 3; i++) {
-        const rand = ICON_LOCK_OPTIONS[Math.floor(Math.random() * ICON_LOCK_OPTIONS.length)];
-        picks.push(rand.id);
-      }
-      return picks;
-    };
-
-    const compressImageFile = (file, maxWidth = 800, quality = 0.72) => {
+    const compressImageFile = (file, maxWidth = 780, quality = 0.72) => {
       return new Promise((resolve, reject) => {
         const reader = new FileReader();
         reader.onload = (ev) => {
@@ -454,96 +487,97 @@
 
     const parseMediaLink = (text) => {
       if (!text) return null;
-      const urlMatch = text.match(/((?:https?:\/\/|www\.)[^\s]+)/i);
+      const urlMatch = text.match(/(https?:\/\/[^\s]+)/i);
       if (!urlMatch) return null;
-      let url = urlMatch[0].replace(/[.,!?;:)\]]+$/, "");
-      if (!/^https?:\/\//i.test(url)) url = "https://" + url;
+      const url = urlMatch[1];
 
       const ytMatch = url.match(/(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/)|youtu\.be\/)([a-zA-Z0-9_-]{11})/);
-      if (ytMatch) {
+      if (ytMatch && ytMatch[1]) {
         return {
           type: "youtube",
-          videoId: ytMatch[1],
           url,
+          videoId: ytMatch[1],
           thumbnail: `https://img.youtube.com/vi/${ytMatch[1]}/hqdefault.jpg`
         };
       }
-      if (url.includes("open.spotify.com")) {
-        const spotifyEmbed = url.replace("open.spotify.com/", "open.spotify.com/embed/");
-        return { type: "spotify", url, embedUrl: spotifyEmbed };
+
+      const spMatch = url.match(/open\.spotify\.com\/(track|album|playlist)\/([a-zA-Z0-9]+)/);
+      if (spMatch) {
+        return {
+          type: "spotify",
+          url,
+          embedUrl: `https://open.spotify.com/embed/${spMatch[1]}/${spMatch[2]}`
+        };
       }
+
       return { type: "link", url };
     };
 
     const renderTextWithClickableLinks = (text) => {
       if (!text) return null;
-      const urlRegex = /((?:https?:\/\/|www\.)[^\s]+)/gi;
-      const parts = text.split(urlRegex);
-      return parts.map((part, idx) => {
-        if (/^(?:https?:\/\/|www\.)/i.test(part)) {
-          const cleanPart = part.replace(/[.,!?;:)\]]+$/, "");
-          const trailing = part.slice(cleanPart.length);
-          const href = /^https?:\/\//i.test(cleanPart) ? cleanPart : `https://${cleanPart}`;
-          return (
-            <React.Fragment key={idx}>
-              <a
-                href={href}
-                target="_blank"
-                rel="noopener noreferrer"
-                onClick={(e) => e.stopPropagation()}
-                className="inline-flex items-center gap-1 underline decoration-cyan-400 decoration-2 underline-offset-2 text-cyan-200 hover:text-white font-bold break-all"
-              >
-                <span>{cleanPart}</span>
-                <ExternalLink size={13} className="inline shrink-0 text-cyan-300" />
-              </a>
-              {trailing}
-            </React.Fragment>
-          );
-        }
-        return <React.Fragment key={idx}>{part}</React.Fragment>;
-      });
+      const parts = text.split(/(https?:\/\/[^\s]+)/gi);
+      return parts.map((part, i) =>
+        /^https?:\/\//i.test(part) ? (
+          <a key={i} href={part} target="_blank" rel="noopener noreferrer" className="underline text-cyan-300 break-all">
+            {part}
+          </a>
+        ) : (
+          <React.Fragment key={i}>{part}</React.Fragment>
+        )
+      );
     };
 
     const getBestAudioMimeType = () => {
       if (typeof MediaRecorder === "undefined") return "";
-      const types = ["audio/mp4", "audio/webm;codecs=opus", "audio/webm", "audio/ogg"];
-      for (const t of types) {
-        if (MediaRecorder.isTypeSupported(t)) return t;
-      }
-      return "";
+      const types = ["audio/webm;codecs=opus", "audio/webm", "audio/mp4", "audio/ogg"];
+      return types.find((t) => MediaRecorder.isTypeSupported(t)) || "";
     };
 
     // =========================================================================
-    // VISUELLA ÖVERLAGRINGAR
+    // VISUELLA OVERLAY-KOMPONENTER (Konfetti, Disco, Video-filter, Avatar)
     // =========================================================================
     const ConfettiOverlay = ({ active }) => {
       if (!active) return null;
-      const colors = ["#38bdf8", "#fb7185", "#facc15", "#4ade80", "#c084fc", "#fb923c"];
+      const pieces = Array.from({ length: 42 }, (_, i) => ({
+        id: i,
+        left: `${(i * 2.4) % 100}%`,
+        delay: `${(i % 7) * 0.12}s`,
+        color: ["#38bdf8", "#fb7185", "#facc15", "#4ade80", "#c084fc", "#fb923c"][i % 6],
+        emoji: ["🎉", "✨", "💖", "⭐", "🦄", "🌈"][i % 6]
+      }));
       return (
-        <div className="fixed inset-0 pointer-events-none z-50 overflow-hidden">
-          {Array.from({ length: 42 }).map((_, i) => (
+        <div className="pointer-events-none fixed inset-0 z-50 overflow-hidden">
+          {pieces.map((p) => (
             <div
-              key={i}
-              className="confetti-piece absolute rounded-sm"
-              style={{
-                left: `${(i * 2.4) % 100}%`,
-                top: `-20px`,
-                width: `${8 + (i % 8)}px`,
-                height: `${12 + (i % 10)}px`,
-                backgroundColor: colors[i % colors.length],
-                animationDelay: `${(i % 12) * 0.08}s`,
-              }}
-            />
+              key={p.id}
+              style={{ left: p.left, animationDelay: p.delay, color: p.color }}
+              className="confetti-piece absolute -top-6 text-2xl font-black select-none"
+            >
+              {p.emoji}
+            </div>
           ))}
         </div>
       );
     };
 
     const DiscoOverlay = ({ active }) => {
+      const [step, setStep] = useState(0);
+      const grads = [
+        "from-fuchsia-600/35 via-cyan-500/25 to-amber-500/35",
+        "from-emerald-500/35 via-purple-600/25 to-rose-500/35",
+        "from-cyan-500/35 via-amber-400/25 to-indigo-600/35"
+      ];
+      useEffect(() => {
+        if (!active) return;
+        const iv = setInterval(() => setStep((s) => (s + 1) % grads.length), 300);
+        return () => clearInterval(iv);
+      }, [active]);
       if (!active) return null;
       return (
-        <div className="fixed inset-0 pointer-events-none z-40 animate-pulse bg-gradient-to-tr from-fuchsia-600/25 via-cyan-500/20 to-amber-400/25 flex items-center justify-center">
-          <div className="text-7xl animate-bounce drop-shadow-2xl">🪩</div>
+        <div className={`pointer-events-none fixed inset-0 z-50 bg-gradient-to-br ${grads[step]} flex items-start justify-center pt-16`}>
+          <div className="px-5 py-2.5 rounded-full bg-slate-950/90 border-2 border-fuchsia-400 text-white font-black text-sm tracking-widest shadow-2xl animate-bounce">
+            🪩 DISCO PARTY! 🪩
+          </div>
         </div>
       );
     };
@@ -551,446 +585,275 @@
     const VideoFilterOverlay = ({ filterId }) => {
       if (!filterId || filterId === "none") return null;
       if (filterId === "crown") {
-        return <div className="absolute top-4 left-1/2 -translate-x-1/2 pointer-events-none text-6xl sm:text-7xl drop-shadow-[0_6px_16px_rgba(250,204,21,0.7)] animate-bounce">👑</div>;
+        return (
+          <div className="pointer-events-none absolute top-4 inset-x-0 flex justify-center text-6xl sm:text-7xl drop-shadow-2xl animate-bounce">
+            👑
+          </div>
+        );
       }
       if (filterId === "cat") {
         return (
-          <div className="absolute inset-0 pointer-events-none flex flex-col items-center justify-between py-6">
-            <div className="flex gap-16 text-5xl sm:text-6xl drop-shadow-lg"><span>🐱</span><span>🐱</span></div>
-            <div className="text-4xl bg-pink-500/30 px-4 py-1 rounded-full backdrop-blur-sm border border-pink-300/40">🐾 Mjau! 🐾</div>
+          <div className="pointer-events-none absolute inset-0 flex flex-col items-center justify-between py-6">
+            <div className="text-6xl sm:text-7xl drop-shadow-2xl">🐱</div>
+            <div className="text-4xl drop-shadow-xl">🐾💖🐾</div>
           </div>
         );
       }
       if (filterId === "hearts") {
         return (
-          <div className="absolute inset-0 pointer-events-none overflow-hidden flex items-center justify-around">
-            <span className="text-5xl animate-bounce">💖</span>
-            <span className="text-6xl animate-pulse">💕</span>
-            <span className="text-5xl animate-bounce">💗</span>
+          <div className="pointer-events-none absolute inset-3 rounded-3xl border-4 border-rose-400/80 flex items-start justify-between p-3 text-4xl">
+            <span className="animate-pulse">💖</span>
+            <span className="animate-bounce">💕</span>
+            <span className="animate-pulse">💖</span>
           </div>
         );
       }
       if (filterId === "space") {
         return (
-          <div className="absolute inset-0 pointer-events-none border-[10px] border-cyan-400/50 rounded-3xl shadow-[inset_0_0_50px_rgba(56,189,248,0.45)] flex items-end justify-center pb-4">
-            <span className="text-3xl bg-slate-900/70 px-3 py-1 rounded-full border border-cyan-400/40">🚀 Rymdfarare 👨‍🚀</span>
+          <div className="pointer-events-none absolute inset-3 rounded-3xl border-4 border-dashed border-cyan-400/80 flex items-end justify-between p-3 text-4xl">
+            <span className="animate-bounce">🚀</span>
+            <span className="text-xs font-black bg-slate-950/80 text-cyan-300 px-3 py-1 rounded-full border border-cyan-400/50">RYMDÄVENTYR</span>
+            <span className="animate-pulse">🪐</span>
           </div>
         );
       }
       return null;
     };
 
-    const AvatarBadge = ({ userObj, profileData, sharedAvatarData, sizeClass = "w-10 h-10", textClass = "text-lg" }) => {
+    const AvatarBadge = ({ userObj, profileData, sharedAvatarData, sizeClass = "w-8 h-8", textClass = "text-sm" }) => {
+      const imgUrl = sharedAvatarData?.imageData || profileData?.avatarUrl || null;
       const theme = THEME_STYLES[userObj?.theme] || THEME_STYLES.cyan;
-      const avatarUrl = sharedAvatarData?.imageData || profileData?.avatarUrl;
+      if (imgUrl) {
+        return (
+          <img
+            src={imgUrl}
+            alt={userObj?.name || "Avatar"}
+            className={`${sizeClass} rounded-full object-cover border ${theme.ring} bg-slate-900 shrink-0`}
+          />
+        );
+      }
       return (
-        <div className={`${sizeClass} rounded-full overflow-hidden flex items-center justify-center font-bold border-2 ${theme.ring} bg-slate-800 shrink-0 shadow-md`}>
-          {avatarUrl ? (
-            <img src={avatarUrl} alt={userObj?.name || "Avatar"} className="w-full h-full object-cover" />
-          ) : (
-            <span className={textClass}>{userObj?.fallbackEmoji || "🌟"}</span>
-          )}
+        <div className={`${sizeClass} rounded-full bg-slate-800 border ${theme.ring} flex items-center justify-center ${textClass} shrink-0`}>
+          {userObj?.fallbackEmoji || "😊"}
         </div>
       );
     };
 
     // =========================================================================
-    // SÄKERHETS- & VIP-PORTAL
+    // SÄKERHETSLÅS & ADMIN-MODAL
     // =========================================================================
-    const SecurityGateModal = ({
-      isOpen,
-      onUnlock,
-      users,
-      adminPin,
-      defaultIcons
-    }) => {
-      const [mode, setMode] = useState("choose");
-      const [selectedAdminUser, setSelectedAdminUser] = useState(null);
+    const SecurityGateModal = ({ isOpen, onUnlock, users, adminPin, defaultIcons }) => {
+      const [selectedIcons, setSelectedIcons] = useState(defaultIcons || ["cat", "rocket", "icecream"]);
+      const [chosenUser, setChosenUser] = useState("lilja");
       const [pinInput, setPinInput] = useState("");
-      const [pinError, setPinError] = useState("");
-      const [guestIcons] = useState(defaultIcons || ["cat", "rocket", "icecream"]);
+      const [error, setError] = useState("");
 
       if (!isOpen) return null;
 
-      const handlePinDigit = (d) => {
-        setPinError("");
-        const next = (pinInput + d).slice(0, 6);
-        setPinInput(next);
-        if (next === adminPin) {
-          onUnlock({
-            roomCode: guestIcons.join("-"),
-            userId: selectedAdminUser.id,
-            lockedChild: false
-          });
-        } else if (next.length >= adminPin.length) {
-          setPinError("Fel PIN-kod, försök igen!");
-          setTimeout(() => setPinInput(""), 400);
+      const cycleIcon = (idx) => {
+        const curIdx = ICON_LOCK_OPTIONS.findIndex((o) => o.id === selectedIcons[idx]);
+        const next = ICON_LOCK_OPTIONS[(curIdx + 1) % ICON_LOCK_OPTIONS.length];
+        const copy = [...selectedIcons];
+        copy[idx] = next.id;
+        setSelectedIcons(copy);
+      };
+
+      const handleEnter = (e) => {
+        e.preventDefault();
+        if (chosenUser === "blom" && pinInput.trim() && pinInput.trim() !== adminPin) {
+          setError("Fel vuxen-PIN! Prova igen.");
+          return;
         }
+        onUnlock({
+          roomCode: selectedIcons.join("-"),
+          userId: chosenUser,
+          lockedChild: chosenUser === "lilja"
+        });
       };
 
       return (
-        <div className="fixed inset-0 z-50 bg-[#070b14] flex items-center justify-center p-4">
-          <div className="bg-slate-900 border-2 border-cyan-500/40 rounded-3xl max-w-md w-full p-6 shadow-2xl space-y-5 relative overflow-hidden">
-            <div className="text-center space-y-2">
-              <div className="w-16 h-16 mx-auto rounded-2xl bg-gradient-to-br from-cyan-500 to-indigo-600 flex items-center justify-center shadow-lg shadow-cyan-500/25">
-                <Shield size={32} className="text-white" />
-              </div>
-              <h1 className="text-2xl font-extrabold text-white">Blom & Liljas Familjeportal</h1>
-              <p className="text-xs text-slate-400">
-                Privat familjechatt. Välj hur du vill låsa upp enheten:
-              </p>
+        <div className="fixed inset-0 z-50 bg-[#0a0f1a] flex items-center justify-center p-4 overflow-y-auto">
+          <form onSubmit={handleEnter} className="w-full max-w-md bg-slate-900 border border-slate-700 rounded-3xl p-6 shadow-2xl space-y-5 my-auto">
+            <div className="text-center space-y-1">
+              <div className="text-4xl">🔐💖</div>
+              <h1 className="text-2xl font-black text-white">Blom & Liljas Chatt</h1>
+              <p className="text-xs text-slate-400">Välj vem du är och kontrollera era 3 hemliga ikoner</p>
             </div>
 
-            {mode === "choose" && (
-              <div className="space-y-3">
-                <div className="bg-slate-800/70 border border-slate-700 rounded-2xl p-4 space-y-2.5">
-                  <div className="text-xs font-bold uppercase tracking-wider text-cyan-300 flex items-center gap-1.5">
-                    <Lock size={14} /> Förälder / Admin (PIN-kod)
-                  </div>
-                  <div className="grid grid-cols-1 gap-2">
-                    {users.filter((u) => u.role !== "child").map((u) => (
-                      <button
-                        key={u.id}
-                        onClick={() => { setSelectedAdminUser(u); setPinInput(""); setPinError(""); setMode("pin"); }}
-                        className="w-full py-3 px-4 rounded-xl bg-gradient-to-r from-cyan-600/30 to-indigo-600/30 hover:from-cyan-600/50 hover:to-indigo-600/50 border border-cyan-400/40 text-white font-bold flex items-center justify-between transition"
-                      >
-                        <span className="flex items-center gap-2.5">
-                          <span className="text-xl">{u.fallbackEmoji || "😎"}</span>
-                          <span>Logga in som {u.name}</span>
-                        </span>
-                        <span className="text-xs bg-cyan-500/20 text-cyan-200 px-2.5 py-1 rounded-full">PIN</span>
-                      </button>
-                    ))}
-                  </div>
-                </div>
+            <div className="grid grid-cols-2 gap-3">
+              {users.map((u) => (
+                <button
+                  key={u.id}
+                  type="button"
+                  onClick={() => { setChosenUser(u.id); setError(""); }}
+                  className={`p-4 rounded-2xl border-2 flex flex-col items-center gap-1.5 transition ${
+                    chosenUser === u.id
+                      ? "bg-cyan-500/20 border-cyan-400 text-white shadow-lg"
+                      : "bg-slate-950 border-slate-800 text-slate-400"
+                  }`}
+                >
+                  <span className="text-3xl">{u.fallbackEmoji || "😊"}</span>
+                  <span className="font-extrabold text-sm">{u.name}</span>
+                </button>
+              ))}
+            </div>
 
-                <div className="bg-rose-950/20 border border-rose-500/30 rounded-2xl p-4 space-y-2">
-                  <div className="text-xs font-bold uppercase tracking-wider text-rose-300 flex items-center gap-1.5">
-                    <QrCode size={14} /> Koppla Liljas telefon
-                  </div>
-                  <p className="text-xs text-slate-300 leading-relaxed">
-                    Logga in som <strong>Blom</strong> på din telefon först och tryck på <strong>Admin & Bjud in</strong> för att visa QR-koden. Skanna QR-koden med Liljas telefon en enda gång – sen är hennes telefon automatiskt inloggad för alltid utan lösenord!
-                  </p>
-                </div>
+            <div className="space-y-2">
+              <div className="text-xs font-bold uppercase tracking-wider text-slate-400 text-center">
+                Hemlig Emoji-nyckel (tryck för att byta)
               </div>
-            )}
-
-            {mode === "pin" && selectedAdminUser && (
-              <div className="space-y-4">
-                <div className="flex items-center justify-between">
-                  <button onClick={() => setMode("choose")} className="text-xs text-slate-400 hover:text-white flex items-center gap-1">
-                    <ChevronLeft size={16} /> Tillbaka
-                  </button>
-                  <span className="text-sm font-bold text-cyan-300">PIN för {selectedAdminUser.name}</span>
-                </div>
-
-                <div className="flex justify-center gap-3 py-2">
-                  {Array.from({ length: adminPin.length }).map((_, idx) => (
-                    <div
+              <div className="grid grid-cols-3 gap-2.5">
+                {selectedIcons.map((iconId, idx) => {
+                  const opt = ICON_LOCK_OPTIONS.find((o) => o.id === iconId) || ICON_LOCK_OPTIONS[0];
+                  const IconComp = opt.Icon;
+                  return (
+                    <button
                       key={idx}
-                      className={`w-11 h-12 rounded-xl border-2 flex items-center justify-center text-xl font-black ${
-                        pinInput[idx] ? "border-cyan-400 bg-cyan-500/20 text-white" : "border-slate-700 bg-slate-800/60 text-slate-600"
-                      }`}
+                      type="button"
+                      onClick={() => cycleIcon(idx)}
+                      className={`p-3 rounded-2xl border ${opt.bg} ${opt.color} flex flex-col items-center gap-1 active:scale-95 transition`}
                     >
-                      {pinInput[idx] ? "●" : ""}
-                    </div>
-                  ))}
-                </div>
+                      <IconComp size={28} />
+                      <span className="text-[11px] font-bold text-white">{opt.label}</span>
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
 
-                {pinError && <p className="text-center text-xs text-rose-400 font-bold">{pinError}</p>}
-
-                <div className="grid grid-cols-3 gap-2">
-                  {["1","2","3","4","5","6","7","8","9","","0","⌫"].map((key, i) => {
-                    if (!key) return <div key={i} />;
-                    return (
-                      <button
-                        key={i}
-                        onClick={() => key === "⌫" ? setPinInput((p) => p.slice(0, -1)) : handlePinDigit(key)}
-                        className="py-3.5 rounded-xl bg-slate-800 hover:bg-slate-700 active:scale-95 text-white font-bold text-lg border border-slate-700 transition"
-                      >
-                        {key}
-                      </button>
-                    );
-                  })}
-                </div>
-                <p className="text-[11px] text-center text-slate-500">
-                  Standard-PIN första gången är <strong>1234</strong> (du kan byta den inne i Admin-panelen).
-                </p>
+            {chosenUser === "blom" && (
+              <div className="space-y-1">
+                <label className="text-xs font-bold text-slate-400">Vuxen-PIN (standard: 1234)</label>
+                <input
+                  type="password"
+                  inputMode="numeric"
+                  value={pinInput}
+                  onChange={(e) => { setPinInput(e.target.value); setError(""); }}
+                  placeholder="1234"
+                  className="w-full bg-slate-950 border border-slate-700 rounded-2xl px-4 py-2.5 text-center text-white font-bold outline-none focus:border-cyan-400"
+                />
               </div>
             )}
-          </div>
+
+            {error && <p className="text-xs text-rose-400 text-center font-bold">{error}</p>}
+
+            <button
+              type="submit"
+              className="w-full py-3.5 rounded-2xl bg-gradient-to-r from-cyan-500 to-rose-500 text-slate-950 font-black text-base shadow-lg active:scale-98"
+            >
+              Öppna chatten! 🚀
+            </button>
+          </form>
         </div>
       );
     };
 
-    // =========================================================================
-    // ADMIN & FAMILJEHANTERARE + VIP QR-KOD
-    // =========================================================================
-    const FamilyAdminModal = ({
-      isOpen,
-      onClose,
-      roomIcons,
-      onChangeRoomIcons,
-      users,
-      onSaveUsers,
-      activeUser,
-      adminPin,
-      onUpdateAdminPin
-    }) => {
-      const [activeSlot, setActiveSlot] = useState(0);
+    const FamilyAdminModal = ({ isOpen, onClose, roomIcons, onChangeRoomIcons, users, onSaveUsers, adminPin, onUpdateAdminPin }) => {
       const [copied, setCopied] = useState(false);
-      const [selectedInviteUserId, setSelectedInviteUserId] = useState("lilja");
-      const [newName, setNewName] = useState("");
-      const [newRole, setNewRole] = useState("adult");
-      const [newTheme, setNewTheme] = useState("purple");
-      const [newPinValue, setNewPinValue] = useState(adminPin || "1234");
-      const [pinSaved, setPinSaved] = useState(false);
-
-      const inviteUrl = useMemo(() => {
-        try {
-          const url = new URL(window.location.href.split("?")[0]);
-          url.searchParams.set("room", (roomIcons || ["cat", "rocket", "icecream"]).join("-"));
-          url.searchParams.set("vip", "1");
-          url.searchParams.set("user", selectedInviteUserId || "lilja");
-          return url.toString();
-        } catch (e) {
-          return window.location.href.split("?")[0];
-        }
-      }, [roomIcons, selectedInviteUserId]);
+      const [newPin, setNewPin] = useState(adminPin || "1234");
+      const [baseUrl, setBaseUrl] = useState(() => {
+        const href = window.location.href || "";
+        if (href.startsWith("http")) return `${window.location.origin}${window.location.pathname}`;
+        return "https://b10msk1.github.io/Chatt/index.html";
+      });
 
       if (!isOpen) return null;
 
-      const qrApiUrl = `https://api.qrserver.com/v1/create-qr-code/?size=240x240&margin=10&data=${encodeURIComponent(inviteUrl)}`;
-      const inviteUserObj = users.find((u) => u.id === selectedInviteUserId) || users[0];
+      const roomCode = roomIcons.join("-");
+      const inviteUrl = (() => {
+        try {
+          const u = new URL(baseUrl);
+          u.searchParams.set("room", roomCode);
+          u.searchParams.set("user", "lilja");
+          u.searchParams.set("vip", "1");
+          return u.toString();
+        } catch {
+          return `https://b10msk1.github.io/Chatt/index.html?room=${roomCode}&user=lilja&vip=1`;
+        }
+      })();
 
-      const handlePickIcon = (iconId) => {
-        const updated = [...roomIcons];
-        updated[activeSlot] = iconId;
-        onChangeRoomIcons(updated);
-        setActiveSlot((prev) => (prev + 1) % 3);
+      const qrUrl = `https://api.qrserver.com/v1/create-qr-code/?size=220x220&margin=10&data=${encodeURIComponent(inviteUrl)}`;
+
+      const handleCopy = async () => {
+        try {
+          await navigator.clipboard.writeText(inviteUrl);
+          setCopied(true);
+          setTimeout(() => setCopied(false), 2500);
+        } catch {}
       };
 
-      const handleCopy = () => {
-        navigator.clipboard?.writeText(inviteUrl);
-        setCopied(true);
-        setTimeout(() => setCopied(false), 2500);
-      };
-
-      const handleAddUser = (e) => {
-        e.preventDefault();
-        if (!newName.trim()) return;
-        const id = newName.trim().toLowerCase().replace(/[^a-z0-9]/g, "") + "_" + Date.now().toString().slice(-3);
-        const created = {
-          id,
-          name: newName.trim(),
-          role: newRole,
-          theme: newTheme,
-          fallbackEmoji: newRole === "child" ? "🌈" : "🌟",
-          permissions: { chat: true, draw: true, voice: true, pranks: true, calls: true, saveLinks: true, menu: true }
-        };
-        onSaveUsers([...users, created]);
-        setNewName("");
-        setSelectedInviteUserId(id);
-      };
-
-      const handleTogglePerm = (userId, permKey) => {
-        const updated = users.map((u) => {
-          if (u.id !== userId) return u;
-          return { ...u, permissions: { ...(u.permissions || {}), [permKey]: !(u.permissions?.[permKey] ?? true) } };
-        });
-        onSaveUsers(updated);
-      };
-
-      const handleDeleteUser = (userId) => {
-        if (userId === "blom" || userId === "lilja") return;
-        onSaveUsers(users.filter((u) => u.id !== userId));
+      const cycleRoomIcon = (idx) => {
+        const cur = ICON_LOCK_OPTIONS.findIndex((o) => o.id === roomIcons[idx]);
+        const next = ICON_LOCK_OPTIONS[(cur + 1) % ICON_LOCK_OPTIONS.length];
+        const copy = [...roomIcons];
+        copy[idx] = next.id;
+        onChangeRoomIcons(copy);
       };
 
       return (
-        <div className="fixed inset-0 z-50 bg-slate-950/90 backdrop-blur-md flex items-center justify-center p-3 overflow-y-auto">
-          <div className="bg-slate-900 border border-slate-700/80 rounded-3xl max-w-lg w-full p-5 shadow-2xl space-y-4 my-auto max-h-[92vh] overflow-y-auto">
-            <div className="flex items-center justify-between">
-              <div className="flex items-center gap-2 text-cyan-300 font-bold text-lg">
-                <Shield size={20} />
-                <span>Familj, Lås & VIP-inbjudan</span>
-              </div>
-              <button onClick={onClose} className="p-2 rounded-full bg-slate-800 hover:bg-slate-700 text-slate-300">
-                <X size={20} />
+        <div className="fixed inset-0 z-50 bg-slate-950/90 backdrop-blur-md flex items-center justify-center p-4 overflow-y-auto">
+          <div className="w-full max-w-md bg-slate-900 border border-slate-700 rounded-3xl p-5 shadow-2xl space-y-4 my-auto">
+            <div className="flex items-center justify-between border-b border-slate-800 pb-3">
+              <h2 className="text-lg font-black text-cyan-300 flex items-center gap-2">
+                <Shield size={20} /> Bjud in Lilja & Admin
+              </h2>
+              <button onClick={onClose} className="p-2 rounded-full bg-slate-800 text-slate-300">
+                <X size={18} />
               </button>
             </div>
 
-            <div className="bg-gradient-to-br from-rose-950/40 to-indigo-950/40 rounded-2xl p-4 border border-rose-500/30 space-y-3">
-              <div className="flex items-center justify-between">
-                <span className="text-xs font-bold uppercase tracking-wider text-rose-300">1. Skanna QR-kod en gång för att koppla telefon</span>
-                <select
-                  value={selectedInviteUserId}
-                  onChange={(e) => setSelectedInviteUserId(e.target.value)}
-                  className="bg-slate-800 border border-slate-600 rounded-xl px-2.5 py-1 text-xs font-bold text-white"
-                >
-                  {users.map((u) => <option key={u.id} value={u.id}>VIP för: {u.name}</option>)}
-                </select>
+            <div className="flex flex-col items-center gap-3 bg-slate-950 p-4 rounded-2xl border border-slate-800">
+              <div className="bg-white p-2.5 rounded-2xl">
+                <img src={qrUrl} alt="QR-kod till Lilja" className="w-40 h-40 block" />
               </div>
-              <p className="text-[11px] text-slate-300 leading-relaxed">
-                När <strong>{inviteUserObj?.name}</strong> skannar denna kod sparas behörigheten permanent i telefonen. Hon behöver <strong>aldrig</strong> skanna igen eller skriva något lösenord!
+              <p className="text-xs text-slate-300 text-center">
+                Skanna med Liljas kamera för direkt VIP-inloggning!
               </p>
-              <div className="flex flex-col sm:flex-row items-center gap-4">
-                <div className="bg-white p-2.5 rounded-2xl shadow-lg shrink-0">
-                  <img src={qrApiUrl} alt="VIP QR-kod" className="w-36 h-36 block" />
-                </div>
-                <div className="flex-1 space-y-2 w-full">
-                  <div className="text-xs text-slate-300 font-semibold">VIP-länk för {inviteUserObj?.name}:</div>
-                  <div className="flex items-center gap-1.5 bg-slate-950 border border-slate-700 rounded-xl p-2">
-                    <input type="text" readOnly value={inviteUrl} className="bg-transparent text-[11px] text-slate-300 flex-1 outline-none truncate" />
-                    <button onClick={handleCopy} className="px-2.5 py-1.5 rounded-lg bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-bold text-xs flex items-center gap-1 shrink-0">
-                      {copied ? <Check size={14} /> : <Copy size={14} />}
-                      {copied ? "Kopierad" : "Kopiera"}
-                    </button>
-                  </div>
-                </div>
-              </div>
+              <button
+                type="button"
+                onClick={handleCopy}
+                className="w-full py-2.5 px-4 rounded-xl bg-cyan-500 text-slate-950 font-extrabold text-xs flex items-center justify-center gap-2"
+              >
+                {copied ? <><Check size={16} /> Länk kopierad!</> : <><Copy size={16} /> Kopiera VIP-länk till Lilja</>}
+              </button>
             </div>
 
-            {activeUser?.role === "admin" && (
-              <div className="bg-slate-800/60 rounded-2xl p-3.5 border border-slate-700/70 space-y-2">
-                <div className="text-xs font-bold uppercase tracking-wider text-amber-300">2. Din Admin PIN-kod (Blom)</div>
-                <div className="flex items-center gap-2">
-                  <input
-                    type="text"
-                    inputMode="numeric"
-                    maxLength={6}
-                    value={newPinValue}
-                    onChange={(e) => setNewPinValue(e.target.value.replace(/\D/g, ""))}
-                    placeholder="4-6 siffror"
-                    className="bg-slate-900 border border-slate-600 rounded-xl px-3 py-2 text-sm text-white font-bold w-36 outline-none focus:border-amber-400"
-                  />
-                  <button
-                    onClick={() => {
-                      if (newPinValue.length >= 4) {
-                        onUpdateAdminPin(newPinValue);
-                        setPinSaved(true);
-                        setTimeout(() => setPinSaved(false), 2000);
-                      }
-                    }}
-                    className="px-4 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-xs"
-                  >
-                    {pinSaved ? "Sparad! ✓" : "Spara ny PIN"}
-                  </button>
-                </div>
-              </div>
-            )}
-
-            <div className="bg-slate-800/60 rounded-2xl p-4 border border-slate-700/70 space-y-3">
-              <div className="text-xs font-bold uppercase tracking-wider text-cyan-300">3. Familjemedlemmar & Behörigheter</div>
-              <div className="space-y-2.5">
-                {users.map((u) => (
-                  <div key={u.id} className="bg-slate-900/90 border border-slate-700/80 rounded-xl p-3 space-y-2">
-                    <div className="flex items-center justify-between">
-                      <div className="flex items-center gap-2">
-                        <span className="text-lg">{u.fallbackEmoji || "🌟"}</span>
-                        <span className="font-bold text-white text-sm">{u.name}</span>
-                        <span className="text-[10px] px-2 py-0.5 rounded-full bg-slate-800 text-slate-300 border border-slate-600">
-                          {u.role === "admin" ? "Admin" : u.role === "child" ? "Barn (Enkel vy)" : "Vuxen"}
-                        </span>
-                      </div>
-                      {u.id !== "blom" && u.id !== "lilja" && (
-                        <button onClick={() => handleDeleteUser(u.id)} className="text-rose-400 hover:text-rose-300 p-1">
-                          <Trash2 size={14} />
-                        </button>
-                      )}
-                    </div>
-                    <div className="flex flex-wrap gap-1.5">
-                      {[
-                        { k: "calls", l: "Samtal" },
-                        { k: "draw", l: "Rita" },
-                        { k: "voice", l: "Röst" },
-                        { k: "pranks", l: "Spex" },
-                        { k: "saveLinks", l: "Spara länkar" },
-                        { k: "menu", l: "Meny/Avatar" }
-                      ].map((p) => {
-                        const enabled = u.permissions?.[p.k] ?? true;
-                        return (
-                          <button
-                            key={p.k}
-                            onClick={() => handleTogglePerm(u.id, p.k)}
-                            className={`text-[11px] px-2 py-1 rounded-lg border font-semibold transition ${
-                              enabled ? "bg-emerald-500/20 border-emerald-400/50 text-emerald-200" : "bg-slate-800 border-slate-700 text-slate-500"
-                            }`}
-                          >
-                            {enabled ? "✓ " : "✕ "}{p.l}
-                          </button>
-                        );
-                      })}
-                    </div>
-                  </div>
-                ))}
-              </div>
-
-              <form onSubmit={handleAddUser} className="pt-2 border-t border-slate-700/70 flex flex-wrap gap-2">
-                <input
-                  type="text"
-                  value={newName}
-                  onChange={(e) => setNewName(e.target.value)}
-                  placeholder="Nytt namn (t.ex. Mamma)..."
-                  className="flex-1 min-w-[130px] bg-slate-900 border border-slate-600 rounded-xl px-3 py-2 text-xs text-white outline-none focus:border-cyan-400"
-                />
-                <select value={newRole} onChange={(e) => setNewRole(e.target.value)} className="bg-slate-900 border border-slate-600 rounded-xl px-2.5 py-2 text-xs text-white">
-                  <option value="adult">Vuxen</option>
-                  <option value="child">Barn</option>
-                </select>
-                <select value={newTheme} onChange={(e) => setNewTheme(e.target.value)} className="bg-slate-900 border border-slate-600 rounded-xl px-2.5 py-2 text-xs text-white">
-                  <option value="purple">Lila</option>
-                  <option value="emerald">Grön</option>
-                  <option value="rose">Rosa</option>
-                  <option value="cyan">Blå</option>
-                </select>
-                <button type="submit" className="px-3.5 py-2 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-bold text-xs flex items-center gap-1">
-                  <UserPlus size={14} /> Lägg till
-                </button>
-              </form>
-            </div>
-
-            <div className="bg-slate-800/60 rounded-2xl p-3.5 border border-slate-700/70 space-y-2.5">
-              <div className="flex items-center justify-between">
-                <span className="text-xs font-bold uppercase tracking-wider text-slate-400">4. Hemligt 3-ikoners Rumslås</span>
-                <button onClick={() => onChangeRoomIcons(generateRandomEmojiCode())} className="text-xs text-cyan-300 hover:text-cyan-200 flex items-center gap-1 font-semibold">
-                  <RefreshCw size={12} /> Slumpa ny
-                </button>
-              </div>
+            <div className="space-y-1.5">
+              <span className="text-xs font-bold text-slate-400">Rummets 3 hemliga ikoner:</span>
               <div className="grid grid-cols-3 gap-2">
-                {roomIcons.map((iconId, idx) => {
-                  const opt = ICON_LOCK_OPTIONS.find((o) => o.id === iconId) || ICON_LOCK_OPTIONS[0];
-                  const IconComp = opt.Icon;
-                  const isSelected = activeSlot === idx;
-                  return (
-                    <button key={idx} onClick={() => setActiveSlot(idx)} className={`flex flex-col items-center justify-center p-2.5 rounded-xl border-2 transition ${isSelected ? "border-cyan-400 bg-cyan-500/15" : "border-slate-700 bg-slate-900/80"}`}>
-                      <IconComp size={24} className={opt.color} />
-                      <span className="text-[11px] mt-1 font-semibold text-slate-200">{opt.label}</span>
-                    </button>
-                  );
-                })}
-              </div>
-              <div className="grid grid-cols-3 sm:grid-cols-5 gap-1.5">
-                {ICON_LOCK_OPTIONS.map((opt) => {
+                {roomIcons.map((icId, idx) => {
+                  const opt = ICON_LOCK_OPTIONS.find((o) => o.id === icId) || ICON_LOCK_OPTIONS[0];
                   const IconComp = opt.Icon;
                   return (
-                    <button key={opt.id} onClick={() => handlePickIcon(opt.id)} className="flex items-center gap-1.5 p-2 rounded-xl bg-slate-900 hover:bg-slate-700 border border-slate-700/80 text-xs text-slate-200">
-                      <IconComp size={15} className={opt.color} />
-                      <span className="truncate">{opt.label}</span>
+                    <button
+                      key={idx}
+                      type="button"
+                      onClick={() => cycleRoomIcon(idx)}
+                      className={`p-2.5 rounded-xl border ${opt.bg} ${opt.color} flex flex-col items-center gap-1 text-xs font-bold`}
+                    >
+                      <IconComp size={20} />
+                      <span className="text-white text-[11px]">{opt.label}</span>
                     </button>
                   );
                 })}
               </div>
             </div>
 
-            <div className="bg-slate-800/60 rounded-2xl p-3.5 border border-cyan-500/30 space-y-2">
-              <div className="text-xs font-bold uppercase tracking-wider text-cyan-300 flex items-center gap-1.5">
-                <Smartphone size={14} /> 5. Installera som app på hemskärmen
-              </div>
-              <p className="text-[11px] text-slate-300 leading-relaxed">
-                • <strong>iPhone / iPad (Safari):</strong> Tryck på <strong>Dela-knappen</strong> och välj <strong>"Lägg till på hemskärmen"</strong>.<br />
-                • <strong>Android (Chrome):</strong> Tryck på de <strong>tre prickarna</strong> uppe till höger och välj <strong>"Installera app"</strong>.<br />
-                • <strong>Utan installation:</strong> Alla länkar som skickas i chatten öppnas automatiskt i ett nytt webbläsarfönster!
-              </p>
+            <div className="flex items-center gap-2 pt-1">
+              <input
+                type="text"
+                value={newPin}
+                onChange={(e) => setNewPin(e.target.value)}
+                className="flex-1 bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-xs text-white"
+                placeholder="Ny Admin-PIN"
+              />
+              <button
+                type="button"
+                onClick={() => onUpdateAdminPin(newPin)}
+                className="px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-bold text-amber-300 border border-slate-700"
+              >
+                Spara PIN
+              </button>
             </div>
           </div>
         </div>
@@ -998,24 +861,63 @@
     };
 
     // =========================================================================
-    // RITPLATTA
+    // KREATIV RITSTUDIO (Ångra, Regnbåge, Neon, Fyll, Stämplar & Rita på foto)
     // =========================================================================
     const DrawingCanvasModal = ({ isOpen, onClose, onSendDrawing }) => {
       const canvasRef = useRef(null);
+      const photoBgInputRef = useRef(null);
       const [isDrawing, setIsDrawing] = useState(false);
+      const [tool, setTool] = useState("pen");
       const [color, setColor] = useState("#38bdf8");
-      const [brushSize, setBrushSize] = useState(6);
+      const [brushSize, setBrushSize] = useState(8);
+      const [selectedStamp, setSelectedStamp] = useState("💖");
+      const [bgColor, setBgColor] = useState("#1e293b");
+      const [history, setHistory] = useState([]);
+      const hueRef = useRef(0);
 
-      useEffect(() => {
-        if (!isOpen) return;
+      const saveSnapshot = useCallback(() => {
         const canvas = canvasRef.current;
         if (!canvas) return;
         const ctx = canvas.getContext("2d");
-        ctx.fillStyle = "#1e293b";
+        const snap = ctx.getImageData(0, 0, canvas.width, canvas.height);
+        setHistory((prev) => [...prev.slice(-14), snap]);
+      }, []);
+
+      const fillCanvasWithBg = useCallback((hex) => {
+        const canvas = canvasRef.current;
+        if (!canvas) return;
+        const ctx = canvas.getContext("2d");
+        ctx.save();
+        ctx.shadowBlur = 0;
+        ctx.fillStyle = hex;
         ctx.fillRect(0, 0, canvas.width, canvas.height);
-      }, [isOpen]);
+        ctx.restore();
+        setBgColor(hex);
+        saveSnapshot();
+      }, [saveSnapshot]);
+
+      useEffect(() => {
+        if (!isOpen) return;
+        setHistory([]);
+        setTool("pen");
+        setTimeout(() => {
+          fillCanvasWithBg("#1e293b");
+        }, 20);
+      }, [isOpen, fillCanvasWithBg]);
 
       if (!isOpen) return null;
+
+      const handleUndo = () => {
+        if (history.length <= 1) return;
+        const canvas = canvasRef.current;
+        const ctx = canvas.getContext("2d");
+        const nextHistory = history.slice(0, -1);
+        const lastSnap = nextHistory[nextHistory.length - 1];
+        if (lastSnap) {
+          ctx.putImageData(lastSnap, 0, 0);
+          setHistory(nextHistory);
+        }
+      };
 
       const getPos = (e) => {
         const canvas = canvasRef.current;
@@ -1028,16 +930,113 @@
         };
       };
 
+      const floodFillAt = (startX, startY, fillHex) => {
+        const canvas = canvasRef.current;
+        const ctx = canvas.getContext("2d");
+        const w = canvas.width;
+        const h = canvas.height;
+        const sx = Math.max(0, Math.min(w - 1, Math.floor(startX)));
+        const sy = Math.max(0, Math.min(h - 1, Math.floor(startY)));
+
+        const imgData = ctx.getImageData(0, 0, w, h);
+        const data = imgData.data;
+
+        const hexClean = fillHex.replace("#", "");
+        const fr = parseInt(hexClean.substring(0, 2), 16);
+        const fg = parseInt(hexClean.substring(2, 4), 16);
+        const fb = parseInt(hexClean.substring(4, 6), 16);
+
+        const startIdx = (sy * w + sx) * 4;
+        const sr = data[startIdx];
+        const sg = data[startIdx + 1];
+        const sb = data[startIdx + 2];
+
+        if (Math.abs(sr - fr) < 10 && Math.abs(sg - fg) < 10 && Math.abs(sb - fb) < 10) return;
+
+        const tolerance = 45;
+        const matchesStart = (idx) =>
+          Math.abs(data[idx] - sr) <= tolerance &&
+          Math.abs(data[idx + 1] - sg) <= tolerance &&
+          Math.abs(data[idx + 2] - sb) <= tolerance;
+
+        const visited = new Uint8Array(w * h);
+        const stack = [[sx, sy]];
+
+        while (stack.length > 0) {
+          const [cx, cy] = stack.pop();
+          const p = cy * w + cx;
+          if (visited[p]) continue;
+          const idx = p * 4;
+          if (!matchesStart(idx)) continue;
+
+          visited[p] = 1;
+          data[idx] = fr;
+          data[idx + 1] = fg;
+          data[idx + 2] = fb;
+          data[idx + 3] = 255;
+
+          if (cx > 0) stack.push([cx - 1, cy]);
+          if (cx < w - 1) stack.push([cx + 1, cy]);
+          if (cy > 0) stack.push([cx, cy - 1]);
+          if (cy < h - 1) stack.push([cx, cy + 1]);
+        }
+
+        ctx.putImageData(imgData, 0, 0);
+        saveSnapshot();
+      };
+
+      const stampAt = (x, y) => {
+        const canvas = canvasRef.current;
+        const ctx = canvas.getContext("2d");
+        ctx.save();
+        ctx.shadowBlur = 0;
+        const fontSize = brushSize === 4 ? 36 : brushSize === 10 ? 54 : 76;
+        ctx.font = `${fontSize}px serif`;
+        ctx.textAlign = "center";
+        ctx.textBaseline = "middle";
+        ctx.fillText(selectedStamp, x, y);
+        ctx.restore();
+        saveSnapshot();
+      };
+
       const startDraw = (e) => {
         e.preventDefault();
         const { x, y } = getPos(e);
+
+        if (tool === "fill") {
+          floodFillAt(x, y, color);
+          return;
+        }
+        if (tool === "stamp") {
+          stampAt(x, y);
+          return;
+        }
+
         const ctx = canvasRef.current.getContext("2d");
         ctx.beginPath();
         ctx.moveTo(x, y);
         ctx.lineCap = "round";
         ctx.lineJoin = "round";
-        ctx.strokeStyle = color;
-        ctx.lineWidth = brushSize;
+        ctx.lineWidth = tool === "eraser" ? brushSize * 2.2 : brushSize;
+
+        if (tool === "eraser") {
+          ctx.shadowBlur = 0;
+          ctx.strokeStyle = bgColor;
+        } else if (tool === "neon") {
+          ctx.strokeStyle = "#ffffff";
+          ctx.shadowColor = color;
+          ctx.shadowBlur = 18;
+        } else if (tool === "rainbow") {
+          ctx.shadowBlur = 4;
+          ctx.shadowColor = `hsl(${hueRef.current}, 100%, 60%)`;
+          ctx.strokeStyle = `hsl(${hueRef.current}, 100%, 60%)`;
+        } else {
+          ctx.shadowBlur = 0;
+          ctx.strokeStyle = color;
+        }
+
+        ctx.lineTo(x + 0.1, y + 0.1);
+        ctx.stroke();
         setIsDrawing(true);
       };
 
@@ -1046,60 +1045,229 @@
         e.preventDefault();
         const { x, y } = getPos(e);
         const ctx = canvasRef.current.getContext("2d");
+
+        if (tool === "rainbow") {
+          hueRef.current = (hueRef.current + 6) % 360;
+          const nextCol = `hsl(${hueRef.current}, 100%, 60%)`;
+          ctx.beginPath();
+          ctx.moveTo(x, y);
+          ctx.strokeStyle = nextCol;
+          ctx.shadowColor = nextCol;
+        }
+
         ctx.lineTo(x, y);
         ctx.stroke();
       };
 
-      const endDraw = () => { if (isDrawing) setIsDrawing(false); };
+      const endDraw = () => {
+        if (isDrawing) {
+          setIsDrawing(false);
+          const ctx = canvasRef.current?.getContext("2d");
+          if (ctx) ctx.shadowBlur = 0;
+          saveSnapshot();
+        }
+      };
 
-      const clearBoard = () => {
-        const canvas = canvasRef.current;
-        const ctx = canvas.getContext("2d");
-        ctx.fillStyle = "#1e293b";
-        ctx.fillRect(0, 0, canvas.width, canvas.height);
+      const handleLoadPhotoToCanvas = (e) => {
+        const file = e.target.files?.[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = (ev) => {
+          const img = new Image();
+          img.onload = () => {
+            const canvas = canvasRef.current;
+            const ctx = canvas.getContext("2d");
+            ctx.save();
+            ctx.shadowBlur = 0;
+            ctx.fillStyle = "#0f172a";
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+            const scale = Math.min(canvas.width / img.width, canvas.height / img.height);
+            const dw = img.width * scale;
+            const dh = img.height * scale;
+            const dx = (canvas.width - dw) / 2;
+            const dy = (canvas.height - dh) / 2;
+            ctx.drawImage(img, dx, dy, dw, dh);
+            ctx.restore();
+            saveSnapshot();
+            setTool("pen");
+          };
+          img.src = ev.target.result;
+        };
+        reader.readAsDataURL(file);
+        e.target.value = "";
       };
 
       const handleSend = () => {
-        const dataUrl = canvasRef.current.toDataURL("image/jpeg", 0.82);
+        const dataUrl = canvasRef.current.toDataURL("image/jpeg", 0.86);
         onSendDrawing(dataUrl);
         onClose();
       };
 
       return (
-        <div className="fixed inset-0 z-50 bg-slate-950/90 backdrop-blur-md flex items-center justify-center p-3">
-          <div className="bg-slate-900 border border-slate-700 rounded-3xl max-w-lg w-full p-4 shadow-2xl space-y-3">
-            <div className="flex items-center justify-between">
-              <span className="font-bold text-lg text-amber-300 flex items-center gap-2"><Palette size={20} /> Rita en teckning</span>
-              <button onClick={onClose} className="p-2 rounded-full bg-slate-800 hover:bg-slate-700 text-slate-300"><X size={20} /></button>
+        <div className="fixed inset-0 z-50 bg-slate-950/95 backdrop-blur-md flex items-center justify-center p-2 sm:p-3 overflow-y-auto">
+          <div className="bg-slate-900 border border-slate-700 rounded-3xl max-w-xl w-full p-3 sm:p-4 shadow-2xl space-y-2.5 my-auto">
+            <div className="flex items-center justify-between gap-2">
+              <span className="font-extrabold text-base sm:text-lg text-amber-300 flex items-center gap-1.5">
+                <Palette size={20} /> Ritstudio
+              </span>
+              <div className="flex items-center gap-1.5">
+                <button
+                  type="button"
+                  onClick={handleUndo}
+                  disabled={history.length <= 1}
+                  className="px-2.5 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 disabled:opacity-40 text-cyan-300 border border-slate-700 text-xs font-bold flex items-center gap-1"
+                >
+                  <Undo2 size={15} /> Ångra
+                </button>
+                <button
+                  type="button"
+                  onClick={() => fillCanvasWithBg(bgColor)}
+                  className="px-2.5 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-rose-300 border border-slate-700 text-xs font-bold flex items-center gap-1"
+                >
+                  <RotateCcw size={14} /> Rensa
+                </button>
+                <button
+                  type="button"
+                  onClick={onClose}
+                  className="p-2 rounded-full bg-slate-800 hover:bg-slate-700 text-slate-300"
+                >
+                  <X size={18} />
+                </button>
+              </div>
             </div>
-            <div className="rounded-2xl overflow-hidden border-2 border-slate-700 touch-none bg-slate-800">
+
+            <div className="rounded-2xl overflow-hidden border-2 border-slate-700 touch-none bg-slate-800 relative">
               <canvas
-                ref={canvasRef} width={600} height={420}
-                onMouseDown={startDraw} onMouseMove={moveDraw} onMouseUp={endDraw} onMouseLeave={endDraw}
-                onTouchStart={startDraw} onTouchMove={moveDraw} onTouchEnd={endDraw}
-                className="w-full h-64 sm:h-72 block cursor-crosshair"
+                ref={canvasRef}
+                width={640}
+                height={460}
+                onMouseDown={startDraw}
+                onMouseMove={moveDraw}
+                onMouseUp={endDraw}
+                onMouseLeave={endDraw}
+                onTouchStart={startDraw}
+                onTouchMove={moveDraw}
+                onTouchEnd={endDraw}
+                className="w-full h-60 sm:h-72 block cursor-crosshair"
               />
             </div>
-            <div className="flex flex-wrap items-center justify-between gap-2">
-              <div className="flex items-center gap-1.5">
-                {DRAW_COLORS.map((c) => (
+
+            <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5">
+              <input ref={photoBgInputRef} type="file" accept="image/*" onChange={handleLoadPhotoToCanvas} className="hidden" />
+              {[
+                { id: "pen", label: "Pensel", emoji: "🖌️" },
+                { id: "rainbow", label: "Regnbåge", emoji: "🌈" },
+                { id: "neon", label: "Neon", emoji: "✨" },
+                { id: "fill", label: "Fyll", emoji: "🪣" },
+                { id: "stamp", label: "Stämpel", emoji: "🦄" },
+                { id: "eraser", label: "Sudd", emoji: "🧽" },
+              ].map((t) => (
+                <button
+                  key={t.id}
+                  type="button"
+                  onClick={() => setTool(t.id)}
+                  className={`shrink-0 px-2.5 py-1.5 rounded-xl text-xs font-extrabold border flex items-center gap-1 transition ${
+                    tool === t.id
+                      ? "bg-cyan-500 text-slate-950 border-cyan-300 shadow-md"
+                      : "bg-slate-800 text-slate-200 border-slate-700 hover:bg-slate-700"
+                  }`}
+                >
+                  <span>{t.emoji}</span>
+                  <span>{t.label}</span>
+                </button>
+              ))}
+              <button
+                type="button"
+                onClick={() => photoBgInputRef.current?.click()}
+                className="shrink-0 px-2.5 py-1.5 rounded-xl text-xs font-extrabold border bg-indigo-500/20 border-indigo-400/50 text-indigo-200 hover:bg-indigo-500/30 flex items-center gap-1"
+              >
+                <ImageIcon size={14} />
+                <span>Rita på foto</span>
+              </button>
+            </div>
+
+            {tool === "stamp" && (
+              <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar bg-slate-950/80 p-1.5 rounded-2xl border border-slate-800">
+                {DRAW_STAMPS.map((st) => (
                   <button
-                    key={c} onClick={() => setColor(c)}
-                    className={`w-7 h-7 rounded-full border-2 transition ${color === c ? "scale-125 border-white shadow-md" : "border-slate-600"}`}
-                    style={{ backgroundColor: c }}
+                    key={st}
+                    type="button"
+                    onClick={() => setSelectedStamp(st)}
+                    className={`text-2xl p-1.5 rounded-xl shrink-0 transition ${
+                      selectedStamp === st ? "bg-cyan-500/30 scale-110 ring-2 ring-cyan-400" : "opacity-80 hover:opacity-100"
+                    }`}
+                  >
+                    {st}
+                  </button>
+                ))}
+              </div>
+            )}
+
+            <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar py-0.5">
+              {DRAW_COLORS.map((c) => (
+                <button
+                  key={c}
+                  type="button"
+                  onClick={() => {
+                    setColor(c);
+                    if (tool === "eraser" || tool === "stamp") setTool("pen");
+                  }}
+                  className={`w-7 h-7 rounded-full border-2 shrink-0 transition ${
+                    color === c && tool !== "eraser" && tool !== "rainbow"
+                      ? "scale-125 border-white shadow-md"
+                      : "border-slate-600"
+                  }`}
+                  style={{ backgroundColor: c }}
+                />
+              ))}
+            </div>
+
+            <div className="flex flex-wrap items-center justify-between gap-2 pt-0.5">
+              <div className="flex items-center gap-1.5">
+                <span className="text-[11px] font-bold text-slate-400">Storlek:</span>
+                {[
+                  { sz: 4, label: "S" },
+                  { sz: 10, label: "M" },
+                  { sz: 18, label: "L" },
+                ].map((b) => (
+                  <button
+                    key={b.sz}
+                    type="button"
+                    onClick={() => setBrushSize(b.sz)}
+                    className={`w-8 h-8 rounded-xl text-xs font-extrabold border flex items-center justify-center ${
+                      brushSize === b.sz
+                        ? "bg-amber-400 text-slate-950 border-amber-300"
+                        : "bg-slate-800 text-slate-300 border-slate-700"
+                    }`}
+                  >
+                    {b.label}
+                  </button>
+                ))}
+              </div>
+
+              <div className="flex items-center gap-1.5">
+                <span className="text-[11px] font-bold text-slate-400">Papper:</span>
+                {DRAW_BG_PRESETS.map((bg) => (
+                  <button
+                    key={bg.id}
+                    type="button"
+                    onClick={() => fillCanvasWithBg(bg.color)}
+                    title={bg.label}
+                    className={`w-6 h-6 rounded-lg border transition ${
+                      bgColor === bg.color ? "ring-2 ring-cyan-400 border-white scale-110" : "border-slate-600"
+                    }`}
+                    style={{ backgroundColor: bg.color }}
                   />
                 ))}
               </div>
-              <div className="flex items-center gap-1.5">
-                {[4, 8, 16].map((sz) => (
-                  <button key={sz} onClick={() => setBrushSize(sz)} className={`px-2.5 py-1 rounded-lg text-xs font-bold border ${brushSize === sz ? "bg-cyan-500 text-slate-950 border-cyan-300" : "bg-slate-800 text-slate-300 border-slate-700"}`}>{sz}px</button>
-                ))}
-                <button onClick={() => setColor("#1e293b")} className="p-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300"><Eraser size={16} /></button>
-                <button onClick={clearBoard} className="p-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-rose-300"><RotateCcw size={16} /></button>
-              </div>
             </div>
-            <button onClick={handleSend} className="w-full py-3 rounded-2xl bg-gradient-to-r from-amber-400 to-rose-500 hover:from-amber-300 hover:to-rose-400 text-slate-950 font-extrabold text-base flex items-center justify-center gap-2 shadow-lg">
-              <Send size={18} /> Skicka teckning i chatten!
+
+            <button
+              type="button"
+              onClick={handleSend}
+              className="w-full py-3 rounded-2xl bg-gradient-to-r from-amber-400 to-rose-500 hover:from-amber-300 hover:to-rose-400 text-slate-950 font-extrabold text-base flex items-center justify-center gap-2 shadow-lg active:scale-98"
+            >
+              <Send size={18} /> Skicka konstverket i chatten!
             </button>
           </div>
         </div>
@@ -1247,7 +1415,7 @@
           const urlUser = params.get("user");
           const isVip = params.get("vip") === "1";
 
-          if (urlRoom && (isVip || urlUser === "lilja")) {
+          if (urlRoom && (isVip || urlUser === "lilja" || urlUser === "blom")) {
             const targetUser = urlUser || "lilja";
             const unlocked = {
               roomCode: urlRoom.join("-"),
@@ -1257,8 +1425,6 @@
             localStorage.setItem(STORAGE_KEY_DEVICE_LOCK, JSON.stringify(unlocked));
             CookieBridge.set("bl_vip_lock", unlocked);
 
-            // Behåll VIP-parametrarna i URL:en så att "Lägg till på hemskärmen"
-            // ALLTID sparar den kompletta autoinloggningslänken!
             const keepUrl = new URL(window.location.href);
             keepUrl.searchParams.set("room", unlocked.roomCode);
             keepUrl.searchParams.set("vip", "1");
@@ -1344,7 +1510,6 @@
       const [notifPermission, setNotifPermission] = useState(() =>
         typeof Notification !== "undefined" ? Notification.permission : "unsupported"
       );
-      const [wakeLockActive, setWakeLockActive] = useState(false);
 
       const [isRecording, setIsRecording] = useState(false);
       const [recordingSec, setRecordingSec] = useState(0);
@@ -1363,6 +1528,7 @@
 
       const chatEndRef = useRef(null);
       const fileInputRef = useRef(null);
+      const cameraInputRef = useRef(null);
       const headerScrollRef = useRef(null);
       const lastNotifiedMsgIdRef = useRef(null);
       const lastNotifiedCallIdRef = useRef(null);
@@ -1371,7 +1537,6 @@
         if (headerScrollRef.current) headerScrollRef.current.scrollBy({ left: offset, behavior: "smooth" });
       };
 
-      // Registrera bakgrunds-Service Worker & håll skärm vaken under aktiv chatt
       useEffect(() => {
         registerInlineServiceWorker();
 
@@ -1379,11 +1544,8 @@
           try {
             if ("wakeLock" in navigator && document.visibilityState === "visible") {
               wakeLockRef.current = await navigator.wakeLock.request("screen");
-              setWakeLockActive(true);
             }
-          } catch (e) {
-            setWakeLockActive(false);
-          }
+          } catch (e) {}
         };
         requestWakeLock();
         const onVis = () => {
@@ -1402,10 +1564,7 @@
       const handleEnableNotifications = async () => {
         playSynthEffect("notify");
         await registerInlineServiceWorker();
-        if (!("Notification" in window)) {
-          alert("Denna webbläsare stöder tyvärr inte systemnotiser, men ljudsignalen i appen är nu aktiverad!");
-          return;
-        }
+        if (!("Notification" in window)) return;
         try {
           const res = await Notification.requestPermission();
           setNotifPermission(res);
@@ -1415,8 +1574,6 @@
               body: "Notiser och ringsignal är nu påslagna!",
               tag: "test-notif"
             });
-          } else if (res === "denied") {
-            alert("Notiser är blockerade i webbläsaren. Gå till telefonens Inställningar -> Appar -> Aviseringar och slå på Tillåt.");
           }
         } catch (e) {}
       };
@@ -1740,7 +1897,7 @@
           setIsRecording(true);
           setRecordingSec(0);
           recTimerRef.current = setInterval(() => setRecordingSec((s) => s + 1), 1000);
-        } catch (err) { alert("Kunde inte starta mikrofonen."); }
+        } catch (err) {}
       };
 
       const stopRecording = () => {
@@ -1770,10 +1927,7 @@
       };
 
       const startCall = async (withVideo) => {
-        if (cloudStatus !== "online" || !dbInstance || !window.__FB_SDK__) {
-          alert("Samtal kräver molnkoppling (grön prick på molnet).");
-          return;
-        }
+        if (cloudStatus !== "online" || !dbInstance || !window.__FB_SDK__) return;
         const sdk = window.__FB_SDK__;
         let stream = null;
         let actualVideo = withVideo;
@@ -1782,8 +1936,8 @@
         } catch (err) {
           if (withVideo) {
             try { stream = await navigator.mediaDevices.getUserMedia({ audio: true, video: false }); actualVideo = false; }
-            catch (e2) { alert("Kunde inte komma åt mikrofonen."); return; }
-          } else { alert("Kunde inte komma åt mikrofonen."); return; }
+            catch (e2) { return; }
+          } else { return; }
         }
 
         const pc = new RTCPeerConnection(RTC_CONFIG);
@@ -1826,7 +1980,7 @@
         try { stream = await navigator.mediaDevices.getUserMedia({ audio: true, video: actualVideo ? { facingMode: "user" } : false }); }
         catch (err) {
           try { stream = await navigator.mediaDevices.getUserMedia({ audio: true, video: false }); actualVideo = false; }
-          catch (e2) { alert("Behöver mikrofon för att svara!"); return; }
+          catch (e2) { return; }
         }
 
         const pc = new RTCPeerConnection(RTC_CONFIG);
@@ -1882,7 +2036,6 @@
       };
 
       const clearChat = async () => {
-        if (!window.confirm("Vill du rensa alla meddelanden i chatten?")) return;
         setMessages([]);
         await ImmortalStore.set(`msgs_${roomCode}`, []);
         if (cloudStatus === "online" && dbInstance && window.__FB_SDK__) {
@@ -1894,6 +2047,13 @@
 
       const openMenuHub = () => {
         const url = new URL("meny.html", window.location.href);
+        url.searchParams.set("room", roomCode);
+        url.searchParams.set("user", activeUser.id);
+        window.location.href = url.toString();
+      };
+
+      const openAiStudio = () => {
+        const url = new URL("bildstudio.html", window.location.href);
         url.searchParams.set("room", roomCode);
         url.searchParams.set("user", activeUser.id);
         window.location.href = url.toString();
@@ -1992,7 +2152,6 @@
                 </>
               )}
 
-              {/* Tydlig Notis-knapp (visas för både Lilja och Blom tills notiser är tillåtna) */}
               {notifPermission !== "granted" ? (
                 <button
                   onClick={handleEnableNotifications}
@@ -2006,7 +2165,7 @@
                 <button
                   onClick={handleEnableNotifications}
                   className="shrink-0 flex items-center gap-1 px-2 py-1.5 rounded-2xl bg-emerald-500/15 border border-emerald-400/40 text-emerald-300 text-[11px] font-bold"
-                  title="Mobilnotiser & ljud är aktiva (tryck för att testa)"
+                  title="Mobilnotiser & ljud är aktiva"
                 >
                   <Bell size={13} />
                   <span>Pling på</span>
@@ -2041,7 +2200,6 @@
 
               <div
                 className="shrink-0 flex items-center gap-1 px-2 py-1.5 rounded-2xl bg-slate-800/80 border border-slate-700 text-[10px] font-bold text-slate-300"
-                title={cloudStatus === "online" ? "Molnsynk + Lokal Backup Aktiv" : "Lokal Backup Aktiv"}
               >
                 <span className={`w-2 h-2 rounded-full ${cloudStatus === "online" ? "bg-emerald-400" : "bg-amber-400"}`} />
                 <span>{cloudStatus === "online" ? "Online" : "Lokal"}</span>
@@ -2065,7 +2223,7 @@
                 <div className="space-y-1">
                   <h2 className="text-xl font-extrabold text-white">Hej {activeUser.name}!</h2>
                   <p className="text-xs text-slate-400 leading-relaxed">
-                    Skicka ett meddelande, rita en teckning, spela in din röst eller ring på Wi-Fi. Tryck på <strong>Meny</strong> uppe till vänster för att skapa din egen 3D-avatar eller se sparade klipp!
+                    Skicka ett meddelande, ta ett foto, måla med AI, rita en teckning eller ring på Wi-Fi. Tryck på <strong>Meny</strong> uppe till vänster för att skapa din 3D-avatar!
                   </p>
                 </div>
               </div>
@@ -2269,40 +2427,57 @@
             </div>
           )}
 
-          {/* MOBILANPASSAD BOTTENPANEL (Två kompakta rader så allt alltid ryms på skärmen) */}
+          {/* MOBILANPASSAD BOTTENPANEL */}
           <footer className="shrink-0 w-full bg-slate-900/95 backdrop-blur-md border-t border-slate-800 px-2 pt-1.5 pb-2 space-y-1.5">
-            {/* Rad 1: Verktygsknappar som alltid får plats */}
             <div className="max-w-3xl mx-auto flex items-center gap-1.5 overflow-x-auto no-scrollbar">
+              <input ref={cameraInputRef} type="file" accept="image/*" capture="environment" onChange={handleImageUpload} className="hidden" />
               <input ref={fileInputRef} type="file" accept="image/*" onChange={handleImageUpload} className="hidden" />
               <button
-                onClick={() => fileInputRef.current?.click()}
-                className="flex-1 min-w-0 py-1.5 px-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-cyan-300 border border-slate-700 flex items-center justify-center gap-1.5 text-xs font-bold active:scale-95"
+                onClick={() => cameraInputRef.current?.click()}
+                className="flex-1 min-w-0 py-1.5 px-2 rounded-xl bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-300 border border-emerald-400/50 flex items-center justify-center gap-1 text-xs font-extrabold active:scale-95"
+                title="Ta ett foto direkt med kameran"
               >
-                <ImageIcon size={16} className="shrink-0" />
+                <Camera size={15} className="shrink-0" />
+                <span className="truncate">Fota</span>
+              </button>
+              <button
+                onClick={() => fileInputRef.current?.click()}
+                className="flex-1 min-w-0 py-1.5 px-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-cyan-300 border border-slate-700 flex items-center justify-center gap-1 text-xs font-bold active:scale-95"
+                title="Välj bild från galleriet"
+              >
+                <ImageIcon size={15} className="shrink-0" />
                 <span className="truncate">Bild</span>
+              </button>
+              <button
+                onClick={openAiStudio}
+                className="flex-1 min-w-0 py-1.5 px-2 rounded-xl bg-fuchsia-500/20 hover:bg-fuchsia-500/30 text-fuchsia-300 border border-fuchsia-400/50 flex items-center justify-center gap-1 text-xs font-extrabold active:scale-95"
+                title="Skapa AI-bild i Bildstudion"
+              >
+                <Wand2 size={15} className="shrink-0" />
+                <span className="truncate">AI-Bild</span>
               </button>
               {perms.draw !== false && (
                 <button
                   onClick={() => setShowDrawModal(true)}
-                  className="flex-1 min-w-0 py-1.5 px-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-amber-300 border border-slate-700 flex items-center justify-center gap-1.5 text-xs font-bold active:scale-95"
+                  className="flex-1 min-w-0 py-1.5 px-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-amber-300 border border-slate-700 flex items-center justify-center gap-1 text-xs font-bold active:scale-95"
                 >
-                  <Palette size={16} className="shrink-0" />
+                  <Palette size={15} className="shrink-0" />
                   <span className="truncate">Rita</span>
                 </button>
               )}
               {perms.pranks !== false && (
                 <button
                   onClick={() => setShowPrankModal(true)}
-                  className="flex-1 min-w-0 py-1.5 px-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-purple-300 border border-slate-700 flex items-center justify-center gap-1.5 text-xs font-bold active:scale-95"
+                  className="py-1.5 px-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-purple-300 border border-slate-700 flex items-center justify-center gap-1 text-xs font-bold shrink-0 active:scale-95"
+                  title="Spex & ljud"
                 >
-                  <Sparkles size={16} className="shrink-0" />
-                  <span className="truncate">Spex</span>
+                  <Sparkles size={15} className="shrink-0" />
                 </button>
               )}
               <button
                 type="button"
                 onClick={() => setShowStickers((s) => !s)}
-                className={`py-1.5 px-2.5 rounded-xl border text-xs font-bold flex items-center justify-center gap-1 shrink-0 active:scale-95 ${
+                className={`py-1.5 px-2 rounded-xl border text-xs font-bold flex items-center justify-center gap-1 shrink-0 active:scale-95 ${
                   showStickers ? "bg-amber-400 text-slate-950 border-amber-300" : "bg-slate-800 text-slate-200 border-slate-700"
                 }`}
               >
@@ -2310,7 +2485,6 @@
               </button>
             </div>
 
-            {/* Rad 2: Själva chattrutan + Skicka/Röst-knapp låst inom skärmbredden */}
             <div className="max-w-3xl mx-auto flex items-center gap-1.5 w-full">
               <form onSubmit={handleSendText} className="flex-1 min-w-0 flex items-center bg-slate-950 border border-slate-700 focus-within:border-cyan-400 rounded-2xl px-3 py-2">
                 <input
