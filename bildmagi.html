@@ -1,0 +1,2888 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Liljas Magiska Bildstudio</title>
+  <style>
+    /* =========================================================================
+       1. FÄRGPALETT & DESIGNVARIABLER (100 % INBYGGD CSS – BLÅ, LILA & ROSA)
+       ========================================================================= */
+    :root {
+      --bg-sky: #e0f2fe;
+      --bg-lavender: #f3e8ff;
+      --bg-pink: #fce7f3;
+
+      --surface-white: #ffffff;
+      --surface-blue: #eff6ff;
+      --surface-purple: #faf5ff;
+      --surface-pink: #fdf2f8;
+
+      --blue-main: #3b82f6;
+      --blue-bright: #0ea5e9;
+      --blue-dark: #1d4ed8;
+      --blue-border: #93c5fd;
+
+      --purple-main: #8b5cf6;
+      --purple-bright: #a855f7;
+      --purple-dark: #6d28d9;
+      --purple-border: #d8b4fe;
+
+      --pink-main: #ec4899;
+      --pink-bright: #f43f5e;
+      --pink-dark: #be185d;
+      --pink-border: #f9a8d4;
+
+      --text-primary: #1e1b4b;
+      --text-secondary: #4c1d95;
+      --text-muted: #6b21a8;
+
+      --radius-xl: 28px;
+      --radius-lg: 20px;
+      --radius-md: 16px;
+      --radius-pill: 9999px;
+
+      --shadow-card: 0 12px 30px -6px rgba(109, 40, 217, 0.14), 0 4px 10px -2px rgba(236, 72, 153, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      min-height: 100vh;
+      overflow-x: hidden;
+      font-family: "Quicksand", "Nunito", "Comic Sans MS", "Segoe UI Rounded", system-ui, -apple-system, sans-serif;
+      color: var(--text-primary);
+      background: linear-gradient(145deg, var(--bg-sky) 0%, var(--bg-lavender) 52%, var(--bg-pink) 100%);
+      background-attachment: fixed;
+      line-height: 1.45;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* =========================================================================
+       2. SIDHUVUD (HEADER)
+       ========================================================================= */
+    .app-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 3px solid var(--purple-border);
+      padding: 12px 16px;
+      box-shadow: 0 4px 20px rgba(139, 92, 246, 0.12);
+    }
+
+    .header-inner {
+      max-width: 1140px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-logo {
+      width: 46px;
+      height: 46px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, var(--blue-bright), var(--purple-main), var(--pink-main));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 24px;
+      color: #ffffff;
+      box-shadow: 0 6px 14px rgba(168, 85, 247, 0.35);
+      flex-shrink: 0;
+    }
+
+    .brand-title {
+      margin: 0;
+      font-size: 1.25rem;
+      font-weight: 900;
+      background: linear-gradient(90deg, var(--blue-dark), var(--purple-dark), var(--pink-dark));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      letter-spacing: -0.02em;
+    }
+
+    .brand-subtitle {
+      margin: 0;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--purple-dark);
+    }
+
+    .header-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* =========================================================================
+       3. KNAPPAR & INTERAKTIVA KONTROLLER
+       ========================================================================= */
+    .btn {
+      appearance: none;
+      border: none;
+      cursor: pointer;
+      font-family: inherit;
+      font-weight: 800;
+      border-radius: var(--radius-lg);
+      padding: 12px 16px;
+      font-size: 0.95rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+      text-decoration: none;
+      min-height: 48px;
+      user-select: none;
+      text-align: center;
+    }
+
+    .btn:active {
+      transform: scale(0.96);
+    }
+
+    .btn:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .btn-sm {
+      padding: 8px 13px;
+      font-size: 0.84rem;
+      min-height: 40px;
+      border-radius: 14px;
+    }
+
+    .btn-lg {
+      padding: 16px 22px;
+      font-size: 1.12rem;
+      border-radius: 24px;
+      min-height: 58px;
+      width: 100%;
+    }
+
+    .btn-blue {
+      background: linear-gradient(135deg, var(--blue-bright), var(--blue-main));
+      color: #ffffff;
+      box-shadow: 0 6px 16px rgba(59, 130, 246, 0.35);
+    }
+
+    .btn-purple {
+      background: linear-gradient(135deg, var(--purple-bright), var(--purple-main));
+      color: #ffffff;
+      box-shadow: 0 6px 16px rgba(139, 92, 246, 0.35);
+    }
+
+    .btn-pink {
+      background: linear-gradient(135deg, var(--pink-main), var(--pink-bright));
+      color: #ffffff;
+      box-shadow: 0 6px 16px rgba(236, 72, 153, 0.35);
+    }
+
+    .btn-rainbow {
+      background: linear-gradient(135deg, var(--blue-main) 0%, var(--purple-main) 50%, var(--pink-main) 100%);
+      color: #ffffff;
+      box-shadow: 0 10px 24px rgba(168, 85, 247, 0.42);
+    }
+
+    .btn-soft-blue {
+      background: #dbeafe;
+      color: #1e3a8a;
+      border: 2px solid var(--blue-border);
+    }
+
+    .btn-soft-purple {
+      background: #f3e8ff;
+      color: #4c1d95;
+      border: 2px solid var(--purple-border);
+    }
+
+    .btn-soft-pink {
+      background: #fce7f3;
+      color: #831843;
+      border: 2px solid var(--pink-border);
+    }
+
+    .btn-muted {
+      background: #f1f5f9;
+      color: #475569;
+      border: 2px solid #cbd5e1;
+    }
+
+    @keyframes pulseMic {
+      0%, 100% {
+        transform: scale(1);
+        box-shadow: 0 0 0 0 rgba(236, 72, 153, 0.65);
+      }
+      50% {
+        transform: scale(1.03);
+        box-shadow: 0 0 0 12px rgba(236, 72, 153, 0);
+      }
+    }
+
+    .btn-listening {
+      background: linear-gradient(135deg, #f43f5e, #a855f7) !important;
+      color: #ffffff !important;
+      animation: pulseMic 1.3s infinite ease-in-out;
+    }
+
+    /* =========================================================================
+       4. HUVUDCONTAINER & NAVIGERINGSFLIKAR
+       ========================================================================= */
+    .main-container {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 16px 14px 48px;
+    }
+
+    .tab-bar {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      background: rgba(255, 255, 255, 0.88);
+      padding: 8px;
+      border-radius: 24px;
+      border: 3px solid var(--purple-border);
+      box-shadow: var(--shadow-card);
+      margin-bottom: 18px;
+    }
+
+    .tab-btn {
+      padding: 12px 14px;
+      border-radius: 18px;
+      border: none;
+      font-family: inherit;
+      font-weight: 900;
+      font-size: 0.98rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: all 0.2s ease;
+      background: transparent;
+      color: var(--purple-dark);
+    }
+
+    .tab-btn.active-studio {
+      background: linear-gradient(135deg, var(--blue-main), var(--purple-main));
+      color: #ffffff;
+      box-shadow: 0 6px 14px rgba(139, 92, 246, 0.3);
+    }
+
+    .tab-btn.active-gallery {
+      background: linear-gradient(135deg, var(--purple-main), var(--pink-main));
+      color: #ffffff;
+      box-shadow: 0 6px 14px rgba(236, 72, 153, 0.3);
+    }
+
+    .badge-pill {
+      background: rgba(255, 255, 255, 0.94);
+      color: var(--pink-dark);
+      padding: 2px 9px;
+      border-radius: var(--radius-pill);
+      font-size: 0.78rem;
+      font-weight: 900;
+    }
+
+    /* =========================================================================
+       5. STUDIO-LAYOUT & KORT (STEG 1, STEG 2, STEG 3)
+       ========================================================================= */
+    .studio-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 18px;
+    }
+
+    @media (min-width: 960px) {
+      .studio-grid {
+        grid-template-columns: 1fr 1.15fr 1fr;
+        align-items: start;
+      }
+    }
+
+    .card {
+      background: var(--surface-white);
+      border-radius: var(--radius-xl);
+      padding: 20px;
+      box-shadow: var(--shadow-card);
+      border: 3px solid var(--purple-border);
+    }
+
+    .card-blue {
+      border-color: var(--blue-border);
+      background: linear-gradient(180deg, #ffffff 0%, var(--surface-blue) 100%);
+    }
+
+    .card-purple {
+      border-color: var(--purple-border);
+      background: linear-gradient(180deg, #ffffff 0%, var(--surface-purple) 100%);
+    }
+
+    .card-pink {
+      border-color: var(--pink-border);
+      background: linear-gradient(180deg, #ffffff 0%, var(--surface-pink) 100%);
+    }
+
+    .step-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .step-number {
+      width: 40px;
+      height: 40px;
+      border-radius: 14px;
+      font-weight: 900;
+      font-size: 1.2rem;
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .step-1-badge {
+      background: linear-gradient(135deg, var(--blue-bright), var(--blue-main));
+    }
+
+    .step-2-badge {
+      background: linear-gradient(135deg, var(--purple-bright), var(--purple-main));
+    }
+
+    .step-3-badge {
+      background: linear-gradient(135deg, var(--pink-main), var(--pink-bright));
+    }
+
+    .step-title {
+      margin: 0;
+      font-size: 1.18rem;
+      font-weight: 900;
+      color: var(--text-primary);
+    }
+
+    .step-desc {
+      margin: 2px 0 0;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--text-secondary);
+    }
+
+    /* =========================================================================
+       6. KAMERA & BILDUPPLADDNING (STEG 1)
+       ========================================================================= */
+    .photo-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    /* Tillgänglig fil-input för Android WebView (aldrig display:none) */
+    .visually-hidden-input {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    .camera-box {
+      margin-top: 14px;
+      background: #1e1b4b;
+      border-radius: var(--radius-lg);
+      padding: 10px;
+      border: 3px solid var(--blue-main);
+      text-align: center;
+    }
+
+    .camera-video {
+      width: 100%;
+      max-height: 280px;
+      border-radius: 14px;
+      background: #0f172a;
+      object-fit: cover;
+      display: block;
+    }
+
+    .camera-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      justify-content: center;
+      margin-top: 10px;
+    }
+
+    .preview-frame {
+      margin-top: 14px;
+      position: relative;
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      border: 3px solid var(--blue-main);
+      background: #eff6ff;
+    }
+
+    .preview-frame img {
+      width: 100%;
+      max-height: 270px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .remove-img-btn {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      background: rgba(244, 63, 94, 0.95);
+      color: #ffffff;
+      border: 2px solid #ffffff;
+      border-radius: var(--radius-pill);
+      padding: 6px 12px;
+      font-weight: 800;
+      font-size: 0.8rem;
+      cursor: pointer;
+    }
+
+    .ai-bubble {
+      margin-top: 14px;
+      background: linear-gradient(135deg, #eff6ff 0%, #f3e8ff 50%, #fce7f3 100%);
+      border: 2px solid var(--purple-main);
+      border-radius: var(--radius-lg);
+      padding: 14px;
+    }
+
+    .ai-bubble-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+
+    .ai-bubble-title {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 900;
+      font-size: 0.95rem;
+      color: var(--purple-dark);
+    }
+
+    .ai-bubble-text {
+      margin: 0;
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    /* =========================================================================
+       7. TEMAN & REKOMMENDATIONER (STEG 2)
+       ========================================================================= */
+    .theme-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    @media (min-width: 480px) {
+      .theme-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    .theme-card {
+      border: 2px solid var(--purple-border);
+      background: #ffffff;
+      border-radius: 16px;
+      padding: 10px 8px;
+      text-align: center;
+      cursor: pointer;
+      font-family: inherit;
+      transition: all 0.16s ease;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .theme-card .theme-emoji {
+      font-size: 1.65rem;
+    }
+
+    .theme-card .theme-name {
+      font-size: 0.8rem;
+      font-weight: 800;
+      color: var(--text-primary);
+      line-height: 1.2;
+    }
+
+    .theme-card.selected {
+      background: linear-gradient(135deg, #dbeafe 0%, #f3e8ff 50%, #fce7f3 100%);
+      border: 3px solid var(--pink-main);
+      box-shadow: 0 6px 14px rgba(236, 72, 153, 0.22);
+      transform: translateY(-2px);
+    }
+
+    .suggestions-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 12px 0 10px;
+    }
+
+    .suggestions-header h3 {
+      margin: 0;
+      font-size: 0.96rem;
+      font-weight: 900;
+      color: var(--purple-dark);
+    }
+
+    .rec-badge {
+      display: inline-block;
+      background: linear-gradient(135deg, #dbeafe, #fce7f3);
+      color: var(--purple-dark);
+      border: 1.5px solid var(--purple-border);
+      font-size: 0.76rem;
+      font-weight: 900;
+      padding: 4px 11px;
+      border-radius: var(--radius-pill);
+      margin-bottom: 10px;
+    }
+
+    .suggestion-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .suggestion-item {
+      background: #ffffff;
+      border: 2px solid var(--purple-border);
+      border-radius: 18px;
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      transition: border-color 0.15s ease;
+    }
+
+    .suggestion-item.chosen {
+      border: 3px solid var(--blue-main);
+      background: #eff6ff;
+    }
+
+    .suggestion-title {
+      margin: 0 0 3px;
+      font-size: 0.98rem;
+      font-weight: 900;
+      color: var(--text-primary);
+    }
+
+    .suggestion-desc {
+      margin: 0;
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--text-secondary);
+    }
+
+    .suggestion-btns {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .suggestion-btns .btn-choose {
+      flex: 1;
+    }
+
+    /* =========================================================================
+       8. ÖNSKERUTA, TROLLA-KNAPP & RESULTAT (STEG 3)
+       ========================================================================= */
+    .selected-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 12px;
+      min-height: 34px;
+    }
+
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: linear-gradient(135deg, #e0f2fe, #f3e8ff);
+      border: 2px solid var(--blue-main);
+      color: var(--text-primary);
+      padding: 6px 12px;
+      border-radius: var(--radius-pill);
+      font-size: 0.82rem;
+      font-weight: 800;
+    }
+
+    .chip button {
+      background: var(--pink-main);
+      color: #ffffff;
+      border: none;
+      border-radius: 50%;
+      width: 20px;
+      height: 20px;
+      font-weight: 900;
+      font-size: 0.75rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0;
+    }
+
+    .wish-label {
+      display: block;
+      font-size: 0.88rem;
+      font-weight: 800;
+      color: var(--pink-dark);
+      margin-bottom: 6px;
+    }
+
+    .wish-tools-row {
+      display: grid;
+      grid-template-columns: 1.35fr 1fr;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .wish-input {
+      width: 100%;
+      border: 2px solid var(--pink-border);
+      border-radius: 18px;
+      padding: 12px 14px;
+      font-family: inherit;
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      background: #ffffff;
+      resize: vertical;
+      min-height: 78px;
+      margin-bottom: 14px;
+      outline: none;
+    }
+
+    .wish-input:focus {
+      border-color: var(--pink-main);
+      box-shadow: 0 0 0 4px rgba(236, 72, 153, 0.15);
+    }
+
+    .result-box {
+      margin-top: 18px;
+      background: linear-gradient(180deg, #fdf2f8 0%, #f3e8ff 100%);
+      border: 3px solid var(--pink-main);
+      border-radius: var(--radius-xl);
+      padding: 16px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .result-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .result-top h3 {
+      margin: 0;
+      font-size: 1.1rem;
+      font-weight: 900;
+      color: var(--pink-dark);
+    }
+
+    .result-img-wrap {
+      border-radius: 18px;
+      overflow: hidden;
+      border: 3px solid var(--purple-main);
+      background: #ffffff;
+      margin-bottom: 12px;
+    }
+
+    .result-img-wrap img {
+      width: 100%;
+      display: block;
+      object-fit: contain;
+      max-height: 360px;
+      cursor: pointer;
+    }
+
+    .result-actions {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 8px;
+    }
+
+    @media (min-width: 420px) {
+      .result-actions {
+        grid-template-columns: 1fr 1fr;
+      }
+      .result-actions .btn-full {
+        grid-column: 1 / -1;
+      }
+    }
+
+    /* =========================================================================
+       9. GALLERI-VY
+       ========================================================================= */
+    .gallery-header-card {
+      background: #ffffff;
+      border: 3px solid var(--purple-border);
+      border-radius: var(--radius-xl);
+      padding: 18px;
+      box-shadow: var(--shadow-card);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+
+    @media (min-width: 600px) {
+      .gallery-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (min-width: 960px) {
+      .gallery-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    .gallery-item {
+      background: #ffffff;
+      border: 3px solid var(--blue-border);
+      border-radius: var(--radius-xl);
+      overflow: hidden;
+      box-shadow: var(--shadow-card);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .gallery-item img {
+      width: 100%;
+      height: 230px;
+      object-fit: cover;
+      display: block;
+      cursor: pointer;
+    }
+
+    .gallery-item-body {
+      padding: 14px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .gallery-empty {
+      background: #ffffff;
+      border: 3px dashed var(--purple-border);
+      border-radius: var(--radius-xl);
+      padding: 36px 20px;
+      text-align: center;
+    }
+
+    /* =========================================================================
+       10. MODALER, LADDNING & NOTISER (TOAST)
+       ========================================================================= */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(30, 27, 75, 0.78);
+      backdrop-filter: blur(6px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-card {
+      background: #ffffff;
+      border: 4px solid var(--purple-main);
+      border-radius: var(--radius-xl);
+      max-width: 560px;
+      width: 100%;
+      max-height: 90vh;
+      overflow-y: auto;
+      padding: 22px;
+      box-shadow: 0 24px 50px rgba(0, 0, 0, 0.35);
+    }
+
+    .modal-card img {
+      width: 100%;
+      max-height: 62vh;
+      object-fit: contain;
+      border-radius: 16px;
+      border: 2px solid var(--pink-border);
+      background: #fdf2f8;
+    }
+
+    .guide-step {
+      background: linear-gradient(135deg, #eff6ff, #f3e8ff);
+      border: 2px solid var(--purple-border);
+      border-radius: 16px;
+      padding: 12px 14px;
+      margin-bottom: 10px;
+    }
+
+    .loading-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 120;
+      background: rgba(30, 27, 75, 0.84);
+      backdrop-filter: blur(8px);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      text-align: center;
+      color: #ffffff;
+    }
+
+    .magic-spinner {
+      width: 74px;
+      height: 74px;
+      border-radius: 50%;
+      border: 6px solid rgba(255, 255, 255, 0.25);
+      border-top-color: #38bdf8;
+      border-right-color: #c084fc;
+      border-bottom-color: #f472b6;
+      animation: spin 1s linear infinite;
+      margin-bottom: 18px;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    .toast-banner {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 150;
+      background: linear-gradient(135deg, var(--blue-dark), var(--purple-dark), var(--pink-dark));
+      color: #ffffff;
+      padding: 12px 20px;
+      border-radius: var(--radius-pill);
+      font-weight: 800;
+      font-size: 0.92rem;
+      box-shadow: 0 12px 28px rgba(30, 27, 75, 0.35);
+      border: 2px solid #ffffff;
+      max-width: 92vw;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- =======================================================================
+       SIDHUVUD (HEADER) MED RÖSTKOMPIS & HJÄLPKNAPP
+       ======================================================================= -->
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="brand">
+        <div class="brand-logo" aria-hidden="true">🦄</div>
+        <div>
+          <h1 class="brand-title">Liljas Magiska Bildstudio</h1>
+          <p class="brand-subtitle">Fota, välj & trolla fram sagobilder!</p>
+        </div>
+      </div>
+
+      <div class="header-controls">
+        <button id="tts-toggle-btn" type="button" class="btn btn-sm btn-soft-blue">
+          <span id="tts-icon">🔊</span>
+          <span id="tts-label">Röstkompis: PÅ</span>
+        </button>
+
+        <button id="help-open-btn" type="button" class="btn btn-sm btn-soft-pink">
+          <span>❓</span>
+          <span>Hur gör man?</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- =======================================================================
+       HUVUDINNEHÅLL
+       ======================================================================= -->
+  <main class="main-container">
+
+    <!-- FLIKVÄLJARE: SKAPA BILD / MITT GALLERI -->
+    <div class="tab-bar" role="tablist">
+      <button id="tab-studio" type="button" class="tab-btn active-studio">
+        <span>🪄 Skapa Bild</span>
+      </button>
+      <button id="tab-gallery" type="button" class="tab-btn">
+        <span>⭐ Mitt Galleri</span>
+        <span id="gallery-count-pill" class="badge-pill">0</span>
+      </button>
+    </div>
+
+    <!-- =====================================================================
+         VY 1: BILDSTUDION (STEG 1, STEG 2, STEG 3)
+         ===================================================================== -->
+    <div id="view-studio" class="studio-grid">
+
+      <!-- STEG 1: BILD ELLER KAMERA -->
+      <section class="card card-blue">
+        <div class="step-header">
+          <div class="step-number step-1-badge">1</div>
+          <div>
+            <h2 class="step-title">Din bild (frivilligt)</h2>
+            <p class="step-desc">Ta ett kort eller välj en bild från mobilen</p>
+          </div>
+        </div>
+
+        <div class="photo-actions">
+          <button id="btn-take-photo" type="button" class="btn btn-blue">
+            <span>📷 Ta ett kort</span>
+          </button>
+          <label for="file-upload-input" class="btn btn-soft-blue" role="button" tabindex="0">
+            <span>🖼️ Välj ett foto</span>
+          </label>
+        </div>
+
+        <!-- Tillgängliga filväljare (vanlig uppladdning + mobil kamera-fallback) -->
+        <input type="file" id="file-upload-input" accept="image/*" class="visually-hidden-input" />
+        <input type="file" id="camera-fallback-input" accept="image/*" capture="environment" class="visually-hidden-input" />
+
+        <!-- Live-kamera -->
+        <div id="camera-container" class="camera-box hidden">
+          <video id="camera-video" class="camera-video" autoplay playsinline muted></video>
+          <div class="camera-controls">
+            <button id="btn-capture-photo" type="button" class="btn btn-sm btn-pink">
+              <span>📸 Knäpp kort!</span>
+            </button>
+            <button id="btn-flip-camera" type="button" class="btn btn-sm btn-soft-purple">
+              <span>🔄 Byt kamera</span>
+            </button>
+            <button id="btn-stop-camera" type="button" class="btn btn-sm btn-muted">
+              <span>✖ Stäng</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Förhandsvisning av vald/tagen bild -->
+        <div id="uploaded-preview-box" class="preview-frame hidden">
+          <img id="uploaded-preview-img" src="" alt="Din valda bild" />
+          <button id="btn-remove-img" type="button" class="remove-img-btn">✖ Ta bort</button>
+        </div>
+
+        <!-- AI-analysbubbla -->
+        <div id="ai-analysis-box" class="ai-bubble hidden">
+          <div class="ai-bubble-header">
+            <div class="ai-bubble-title">
+              <span>🧚‍♀️ AI-kompisen säger:</span>
+            </div>
+            <button id="btn-speak-analysis" type="button" class="btn btn-sm btn-soft-purple">
+              <span>🔊 Lyssna</span>
+            </button>
+          </div>
+          <p id="ai-analysis-text" class="ai-bubble-text">Tittar på din fina bild...</p>
+        </div>
+      </section>
+
+      <!-- STEG 2: VÄLJ BILDTEMA & REKOMMENDATIONER -->
+      <section class="card card-purple">
+        <div class="step-header">
+          <div class="step-number step-2-badge">2</div>
+          <div>
+            <h2 class="step-title">Välj bildtema & magi</h2>
+            <p class="step-desc">Klicka på idéer med tydlig förklaring</p>
+          </div>
+        </div>
+
+        <!-- STATISKT RENDERADE BILDTEMAN (ALLTID SYNLIGA DIREKT VID START) -->
+        <div id="theme-grid" class="theme-grid">
+          <button type="button" class="theme-card selected" data-theme-id="unicorns">
+            <span class="theme-emoji">🦄</span>
+            <span class="theme-name">Sagor &amp; Enhörningar</span>
+          </button>
+          <button type="button" class="theme-card" data-theme-id="animals">
+            <span class="theme-emoji">🐶</span>
+            <span class="theme-name">Söta Djur &amp; Husdjur</span>
+          </button>
+          <button type="button" class="theme-card" data-theme-id="space">
+            <span class="theme-emoji">🚀</span>
+            <span class="theme-name">Rymden &amp; Äventyr</span>
+          </button>
+          <button type="button" class="theme-card" data-theme-id="cartoon">
+            <span class="theme-emoji">🎨</span>
+            <span class="theme-name">Tecknat &amp; Saga</span>
+          </button>
+          <button type="button" class="theme-card" data-theme-id="heroes">
+            <span class="theme-emoji">👑</span>
+            <span class="theme-name">Prinsessor &amp; Hjältar</span>
+          </button>
+          <button type="button" class="theme-card" data-theme-id="candy">
+            <span class="theme-emoji">🍭</span>
+            <span class="theme-name">Godisvärld &amp; Lek</span>
+          </button>
+          <button type="button" class="theme-card" data-theme-id="christmas">
+            <span class="theme-emoji">🎅</span>
+            <span class="theme-name">Jul &amp; Vintermagi</span>
+          </button>
+        </div>
+
+        <div class="suggestions-header">
+          <h3 id="suggestions-heading">✨ Roliga idéer att välja:</h3>
+          <button id="btn-surprise-me" type="button" class="btn btn-sm btn-pink">
+            <span>🎲 Överraska mig!</span>
+          </button>
+        </div>
+
+        <div id="photo-rec-notice" class="rec-badge hidden">
+          📸 Skräddarsytt efter din bild!
+        </div>
+
+        <!-- STATISKA STARTFÖRSLAG SOM ÄVEN UPPDATERAS DYNAMISKT -->
+        <div id="suggestions-list" class="suggestion-list">
+          <div class="suggestion-item">
+            <div>
+              <h4 class="suggestion-title">🦄 Enhörnings-kompis</h4>
+              <p class="suggestion-desc">Lägger till en söt vit enhörning med regnbågsman bredvid i bilden.</p>
+            </div>
+            <div class="suggestion-btns">
+              <button type="button" class="btn btn-sm btn-soft-purple" data-speak-idx="0"><span>🔊 Lyssna</span></button>
+              <button type="button" class="btn btn-sm btn-purple btn-choose" data-choose-idx="0"><span>➕ Välj denna</span></button>
+            </div>
+          </div>
+          <div class="suggestion-item">
+            <div>
+              <h4 class="suggestion-title">🌈 Regnbågsmoln</h4>
+              <p class="suggestion-desc">Gör bakgrunden till en mjuk himmel full av rosa och blå regnbågsmoln.</p>
+            </div>
+            <div class="suggestion-btns">
+              <button type="button" class="btn btn-sm btn-soft-purple" data-speak-idx="1"><span>🔊 Lyssna</span></button>
+              <button type="button" class="btn btn-sm btn-purple btn-choose" data-choose-idx="1"><span>➕ Välj denna</span></button>
+            </div>
+          </div>
+          <div class="suggestion-item">
+            <div>
+              <h4 class="suggestion-title">✨ Stjärnglitter</h4>
+              <p class="suggestion-desc">Strör magiskt lila och blått stjärnglitter som svävar i luften.</p>
+            </div>
+            <div class="suggestion-btns">
+              <button type="button" class="btn btn-sm btn-soft-purple" data-speak-idx="2"><span>🔊 Lyssna</span></button>
+              <button type="button" class="btn btn-sm btn-purple btn-choose" data-choose-idx="2"><span>➕ Välj denna</span></button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- STEG 3: DIN TROLLFORMEL & SKAPA BILD -->
+      <section class="card card-pink">
+        <div class="step-header">
+          <div class="step-number step-3-badge">3</div>
+          <div>
+            <h2 class="step-title">Trolla fram bilden!</h2>
+            <p class="step-desc">Se dina val och skapa ditt konstverk</p>
+          </div>
+        </div>
+
+        <!-- Valda brickor -->
+        <div id="selected-chips" class="selected-chips"></div>
+
+        <label for="custom-wish-input" class="wish-label">
+          ✏️ Egen önskan (prata, klistra in eller skriv):
+        </label>
+
+        <div class="wish-tools-row">
+          <button id="mic-btn" type="button" class="btn btn-sm btn-purple">
+            <span id="mic-btn-icon">🎤</span>
+            <span id="mic-btn-label">Prata in önskemål</span>
+          </button>
+          <button id="btn-paste-clipboard" type="button" class="btn btn-sm btn-soft-blue">
+            <span>📋 Klistra in</span>
+          </button>
+        </div>
+
+        <textarea
+          id="custom-wish-input"
+          class="wish-input"
+          placeholder="T.ex. En glittrig regnbåge och en söt liten drake bredvid..."
+        ></textarea>
+
+        <button id="generate-btn" type="button" class="btn btn-lg btn-rainbow">
+          <span>🪄 Trolla fram min bild!</span>
+        </button>
+
+        <!-- Resultatkort -->
+        <div id="result-box" class="result-box hidden">
+          <div class="result-top">
+            <h3>🎉 Tadaa! Din bild!</h3>
+            <div style="display:flex; gap:6px;">
+              <button id="btn-speak-result" type="button" class="btn btn-sm btn-soft-purple">
+                <span>🔊 Lyssna</span>
+              </button>
+              <button id="btn-zoom-result" type="button" class="btn btn-sm btn-soft-blue">
+                <span>🔍 Förstora</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="result-img-wrap">
+            <img id="result-img" src="" alt="Skapad magisk bild" />
+          </div>
+
+          <div class="result-actions">
+            <button id="save-gallery-btn" type="button" class="btn btn-purple">
+              <span>⭐ Spara i Mitt Galleri</span>
+            </button>
+            <button id="btn-download-result" type="button" class="btn btn-blue">
+              <span>💾 Ladda ner bild</span>
+            </button>
+            <button id="btn-regenerate-result" type="button" class="btn btn-soft-pink btn-full">
+              <span>🔄 Trolla fram en till</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+    </div>
+
+    <!-- =====================================================================
+         VY 2: MITT GALLERI
+         ===================================================================== -->
+    <div id="view-gallery" class="hidden">
+      <div class="gallery-header-card">
+        <div>
+          <h2 style="margin:0; font-size:1.3rem; font-weight:900; color:var(--purple-dark);">
+            ⭐ Liljas Magiska Galleri
+          </h2>
+          <p id="gallery-memory-info" style="margin:4px 0 0; font-size:0.86rem; font-weight:700; color:var(--text-secondary);">
+            0 bilder sparade (0.0 MB)
+          </p>
+        </div>
+
+        <div style="display:flex; flex-wrap:wrap; gap:8px;">
+          <button id="btn-export-album" type="button" class="btn btn-sm btn-soft-blue">
+            <span>📤 Spara ner hela albumet</span>
+          </button>
+          <label for="import-json-input" class="btn btn-sm btn-soft-purple" role="button" tabindex="0">
+            <span>📥 Hämta sparat album</span>
+          </label>
+          <input type="file" id="import-json-input" accept="application/json" class="visually-hidden-input" />
+        </div>
+      </div>
+
+      <div id="gallery-grid" class="gallery-grid"></div>
+    </div>
+
+  </main>
+
+  <!-- =======================================================================
+       MODAL: HUR GÖR MAN? (BARNVÄNLIG GUIDE)
+       ======================================================================= -->
+  <div id="help-modal" class="modal-backdrop hidden">
+    <div class="modal-card">
+      <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:12px;">
+        <h3 style="margin:0; font-size:1.25rem; font-weight:900; color:var(--purple-dark);">
+          🦄 Så här trollar du fram bilder!
+        </h3>
+        <button id="btn-close-help" type="button" class="btn btn-sm btn-soft-pink">✖ Stäng</button>
+      </div>
+
+      <div class="guide-step">
+        <strong>1️⃣ Ta ett kort eller välj ett foto (frivilligt)</strong>
+        <p style="margin:4px 0 0; font-size:0.9rem; font-weight:700;">
+          Du kan ta ett kort med kameran, välja en bild från mobilen, eller hoppa direkt till Steg 2!
+        </p>
+      </div>
+
+      <div class="guide-step">
+        <strong>2️⃣ Välj ett roligt bildtema &amp; idéer</strong>
+        <p style="margin:4px 0 0; font-size:0.9rem; font-weight:700;">
+          Klicka på t.ex. <em>Sagor &amp; Enhörningar</em> eller <em>Jul &amp; Vintermagi</em>. AI-kompisen ger dig förslag med enkla förklaringar!
+        </p>
+      </div>
+
+      <div class="guide-step">
+        <strong>3️⃣ Prata, skriv &amp; tryck på Trolla fram min bild!</strong>
+        <p style="margin:4px 0 0; font-size:0.9rem; font-weight:700;">
+          Tryck på mikrofonen för att prata in din önskan, eller tryck på den stora trollknappen för att se ditt konstverk!
+        </p>
+      </div>
+
+      <button id="btn-ok-help" type="button" class="btn btn-lg btn-rainbow" style="margin-top:8px;">
+        <span>✨ Jag förstår! Nu kör vi!</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- =======================================================================
+       MODAL: FÖRSTORAD BILD
+       ======================================================================= -->
+  <div id="image-modal" class="modal-backdrop hidden">
+    <div class="modal-card">
+      <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:10px; gap:8px;">
+        <h3 id="image-modal-title" style="margin:0; font-size:1.1rem; font-weight:900; color:var(--purple-dark);">
+          Din magiska bild
+        </h3>
+        <button id="btn-close-img-modal" type="button" class="btn btn-sm btn-soft-pink">✖ Stäng</button>
+      </div>
+      <img id="image-modal-img" src="" alt="Förstorad bild" />
+      <div style="margin-top:12px;">
+        <button id="btn-download-modal-img" type="button" class="btn btn-lg btn-blue">
+          <span>💾 Ladda ner bilden</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =======================================================================
+       MODAL: MANUELL INKLISTRING (FALLBACK FÖR MOBIL WEBVIEW)
+       ======================================================================= -->
+  <div id="paste-modal" class="modal-backdrop hidden">
+    <div class="modal-card">
+      <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:10px;">
+        <h3 style="margin:0; font-size:1.15rem; font-weight:900; color:var(--purple-dark);">
+          📋 Klistra in din text här
+        </h3>
+        <button id="btn-close-paste" type="button" class="btn btn-sm btn-soft-pink">✖ Stäng</button>
+      </div>
+      <p style="margin:0 0 10px; font-size:0.88rem; font-weight:700; color:var(--text-secondary);">
+        Håll fingret i rutan nedan och tryck på <strong>Klistra in</strong>:
+      </p>
+      <textarea
+        id="manual-paste-box"
+        class="wish-input"
+        placeholder="Tryck och håll här för att klistra in..."
+        style="min-height:95px;"
+      ></textarea>
+      <button id="btn-confirm-paste" type="button" class="btn btn-lg btn-rainbow">
+        <span>✨ Lägg in i min önskan!</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- =======================================================================
+       LADDNINGSSKÄRM
+       ======================================================================= -->
+  <div id="loading-overlay" class="loading-overlay hidden">
+    <div class="magic-spinner"></div>
+    <h2 id="loading-title" style="margin:0 0 6px; font-size:1.35rem; font-weight:900;">
+      Trollar fram din bild... ✨
+    </h2>
+    <p id="loading-subtitle" style="margin:0; font-size:0.95rem; font-weight:700; color:#e0f2fe;">
+      Blandar blått stjärnstoft, lila magi och rosa regnbågar!
+    </p>
+  </div>
+
+  <!-- =======================================================================
+       NOTIS-BANNER (TOAST)
+       ======================================================================= -->
+  <div id="toast-banner" class="toast-banner hidden"></div>
+
+  <!-- =======================================================================
+       JAVASCRIPT: AI, KAMERA, BILDKOMPRIMERING, RÖSTKOMPIS & GALLERI
+       ======================================================================= -->
+  <script>
+    (function () {
+      'use strict';
+
+      // =======================================================================
+      // 1. ALLA 7 BILDTEMAN & BARNVÄNLIGA FÖRSLAG MED FÖRKLARINGAR
+      // =======================================================================
+      const THEMES = [
+        {
+          id: 'unicorns',
+          emoji: '🦄',
+          label: 'Sagor & Enhörningar',
+          stylePrompt: 'magical pastel fairytale world with sparkling unicorns, rainbow clouds, and gentle glowing stardust',
+          suggestions: [
+            {
+              id: 'uni-1',
+              title: '🦄 Enhörnings-kompis',
+              desc: 'Lägger till en söt vit enhörning med regnbågsman bredvid i bilden.',
+              prompt: 'standing next to a cute friendly white unicorn with a pastel rainbow mane and sparkling golden horn'
+            },
+            {
+              id: 'uni-2',
+              title: '🌈 Regnbågsmoln',
+              desc: 'Gör bakgrunden till en mjuk himmel full av rosa och blå regnbågsmoln.',
+              prompt: 'surrounded by fluffy pink, lavender, and sky-blue clouds with a bright sparkling rainbow in the sky'
+            },
+            {
+              id: 'uni-3',
+              title: '✨ Stjärnglitter',
+              desc: 'Strör magiskt lila och blått stjärnglitter som svävar i luften.',
+              prompt: 'surrounded by floating glowing blue, purple, and pink magical sparkles and tiny twinkling stars'
+            },
+            {
+              id: 'uni-4',
+              title: '🏰 Kristallslott',
+              desc: 'Placerar scenen framför ett glittrande sagoslott i blått och rosa.',
+              prompt: 'in front of a whimsical sparkling crystal fairytale castle with pastel pink and blue towers'
+            },
+            {
+              id: 'uni-5',
+              title: '🦋 Glittrande Fjärilar',
+              desc: 'Låter lysande blå och lila fjärilar dansa runt omkring.',
+              prompt: 'with glowing translucent blue, violet, and pink butterflies fluttering gently around'
+            }
+          ]
+        },
+        {
+          id: 'animals',
+          emoji: '🐶',
+          label: 'Söta Djur & Husdjur',
+          stylePrompt: 'adorable whimsical storybook world filled with cute friendly animals, soft colors, and warm sunshine',
+          suggestions: [
+            {
+              id: 'ani-1',
+              title: '🐱 Bevingad Kattunge',
+              desc: 'En liten fluffig kattunge med söta änglavingar sitter bredvid.',
+              prompt: 'accompanied by an adorable fluffy kitten with tiny shimmering pastel wings'
+            },
+            {
+              id: 'ani-2',
+              title: '🐶 Valp med Blomkrans',
+              desc: 'En glad liten hundvalp med blå och rosa blommor på huvudet.',
+              prompt: 'with a happy cute puppy wearing a crown of blue and pink wildflowers'
+            },
+            {
+              id: 'ani-3',
+              title: '🐰 Kanin i Tekopp',
+              desc: 'En pytteliten söt kanin som kikar upp ur en blommig tekopp.',
+              prompt: 'with a tiny cute bunny peeking out of a giant pastel purple and pink teacup'
+            },
+            {
+              id: 'ani-4',
+              title: '🦊 Magisk Rävunge',
+              desc: 'En söt liten räv med stjärnmönster i pälsen och glittrande svans.',
+              prompt: 'next to a friendly little fox cub with glowing starry fur and a fluffy tail'
+            },
+            {
+              id: 'ani-5',
+              title: '🐼 Pandakompis',
+              desc: 'En gullig liten panda som kramar ett rosa hjärta.',
+              prompt: 'with a cute baby panda holding a soft glowing pink heart'
+            }
+          ]
+        },
+        {
+          id: 'space',
+          emoji: '🚀',
+          label: 'Rymden & Äventyr',
+          stylePrompt: 'colorful child-friendly cosmic space adventure with friendly planets, pastel nebulae, and cheerful stars',
+          suggestions: [
+            {
+              id: 'spa-1',
+              title: '👩‍🚀 Rosa & Blå Rymddräkt',
+              desc: 'Kläderna förvandlas till en glänsande rymddräkt med stjärnmärken.',
+              prompt: 'wearing a cool shiny pastel blue, purple, and pink astronaut spacesuit with star badges'
+            },
+            {
+              id: 'spa-2',
+              title: '🪐 Pastellplaneter',
+              desc: 'Stora glittrande planeter med ringar i lila och blått svävar på himlen.',
+              prompt: 'floating in a colorful space sky filled with glowing purple and blue ringed planets and smiling stars'
+            },
+            {
+              id: 'spa-3',
+              title: '🛸 Söt Rymdraket',
+              desc: 'En rund, glad rymdraket med fönster landar i bakgrunden.',
+              prompt: 'next to a cute round pastel pink and silver rocket ship with glowing portholes'
+            },
+            {
+              id: 'spa-4',
+              title: '👾 Snäll Rymdkompis',
+              desc: 'En liten rund och glad rymdvarelse med tre antenner vinkar glatt.',
+              prompt: 'accompanied by a tiny cute friendly round purple alien with three little antennae waving happily'
+            },
+            {
+              id: 'spa-5',
+              title: '☄️ Regnbågskomet',
+              desc: 'En lysande komet med svans av blått och rosa stjärnstoft far förbi.',
+              prompt: 'with a bright comet trailing blue, purple, and pink stardust across the sky'
+            }
+          ]
+        },
+        {
+          id: 'cartoon',
+          emoji: '🎨',
+          label: 'Tecknat & Saga',
+          stylePrompt: 'vibrant 3D animated storybook illustration style, expressive, joyful, bright pastel blue, purple and pink palette',
+          suggestions: [
+            {
+              id: 'car-1',
+              title: '🎬 3D-Sagofilmstil',
+              desc: 'Gör om hela bilden så den ser ut som en modern tecknad sagofilm.',
+              prompt: 'transformed into a charming 3D animated movie character style with expressive eyes and soft lighting'
+            },
+            {
+              id: 'car-2',
+              title: '🖌️ Akvarell & Sagobok',
+              desc: 'Målar bilden med mjuka vattenfärger som i en vacker bilderbok.',
+              prompt: 'painted in a dreamy watercolor storybook illustration style with soft blue, lavender, and rose washes'
+            },
+            {
+              id: 'car-3',
+              title: '🫧 Svävande Såpbubblor',
+              desc: 'Fyller luften med stora regnbågsskimrande såpbubblor.',
+              prompt: 'surrounded by giant iridescent soap bubbles reflecting blue, purple, and pink colors'
+            },
+            {
+              id: 'car-4',
+              title: '🌸 Körsbärsblommor',
+              desc: 'Mjuka rosa blomblad singlar ner som snöflingor i luften.',
+              prompt: 'surrounded by softly falling pink cherry blossom petals in a magical spring breeze'
+            },
+            {
+              id: 'car-5',
+              title: '✨ Seriefigur-effekt',
+              desc: 'Ger bilden glada färger, stjärnögon och lekfulla linjer.',
+              prompt: 'illustrated in a cheerful colorful comic storybook style with sparkling highlights'
+            }
+          ]
+        },
+        {
+          id: 'heroes',
+          emoji: '👑',
+          label: 'Prinsessor & Hjältar',
+          stylePrompt: 'magical royal fantasy hero portrait, sparkling tiaras, flowing capes, brave and joyful atmosphere',
+          suggestions: [
+            {
+              id: 'her-1',
+              title: '👑 Glittrande Diadem',
+              desc: 'Sätter en vacker krona med blå och rosa ädelstenar på huvudet.',
+              prompt: 'wearing a sparkling silver tiara decorated with blue sapphires and pink crystal gems'
+            },
+            {
+              id: 'her-2',
+              title: '🦸‍♀️ Superhjälte-mantel',
+              desc: 'Lägger till en fladdrande lila och blå mantel med en gyllene stjärna.',
+              prompt: 'wearing a flowing shimmering purple and sky-blue superhero cape with a golden star emblem'
+            },
+            {
+              id: 'her-3',
+              title: '🪄 Magisk Trollstav',
+              desc: 'Håller i en glittrande trollstav som sprutar ut ljusstrålar.',
+              prompt: 'holding a glowing crystal magic wand emitting swirls of blue and pink light'
+            },
+            {
+              id: 'her-4',
+              title: '👗 Sagoklänning',
+              desc: 'Förvandlar kläderna till en glittrig balklänning i blått, lila och rosa.',
+              prompt: 'dressed in a sparkling layered fairytale gown in shades of sky-blue, lavender, and rose pink'
+            },
+            {
+              id: 'her-5',
+              title: '🐉 Liten Snäll Drake',
+              desc: 'En pytteliten, snäll lila drake sitter glatt på axeln.',
+              prompt: 'with a tiny cute friendly pastel-purple baby dragon perched happily nearby'
+            }
+          ]
+        },
+        {
+          id: 'candy',
+          emoji: '🍭',
+          label: 'Godisvärld & Lek',
+          stylePrompt: 'whimsical pastel candy land wonderland, lollipop trees, cotton candy clouds, joyful and bright',
+          suggestions: [
+            {
+              id: 'can-1',
+              title: '🍭 Klubbskog',
+              desc: 'Byter ut träden i bakgrunden mot jättestora randiga godisklubbor.',
+              prompt: 'in a magical forest of giant swirling pink, blue, and purple lollipops'
+            },
+            {
+              id: 'can-2',
+              title: '☁️ Sockervaddsmoln',
+              desc: 'Molnen på himlen ser ut som fluffigt rosa och blått sockervadd.',
+              prompt: 'under a sky filled with fluffy pink and baby-blue cotton candy clouds'
+            },
+            {
+              id: 'can-3',
+              title: '🍦 Glass-slott',
+              desc: 'Ett roligt slott byggt av glasstrutar, strössel och glasyr.',
+              prompt: 'with a whimsical castle made of pastel ice cream cones, frosting, and rainbow sprinkles'
+            },
+            {
+              id: 'can-4',
+              title: '🍩 Munk-ballonger',
+              desc: 'Glaserade munkar med strössel svävar som luftballonger på himlen.',
+              prompt: 'with colorful glazed donuts with sprinkles floating like balloons in the sky'
+            },
+            {
+              id: 'can-5',
+              title: '🧁 Cupcake-trädgård',
+              desc: 'Blommorna på marken är söta små cupcakes med rosa och blå glasyr.',
+              prompt: 'surrounded by a garden of cute cupcakes with swirled blue, purple, and pink frosting'
+            }
+          ]
+        },
+        {
+          id: 'christmas',
+          emoji: '🎅',
+          label: 'Jul & Vintermagi',
+          stylePrompt: 'cozy magical child-friendly Christmas and winter wonderland with Santa, snowmen, gingerbread houses, reindeer, decorated Christmas trees, northern lights, and soft snow',
+          suggestions: [
+            {
+              id: 'xmas-1',
+              title: '🎅 Snäll Tomte & Ren',
+              desc: 'En glad jultomte och en söt ren med röd mule vinkar glatt bredvid.',
+              prompt: 'standing next to a cheerful friendly Santa Claus and a cute reindeer with a glowing red nose'
+            },
+            {
+              id: 'xmas-2',
+              title: '⛄ Snögubbe & Julklappar',
+              desc: 'En glad snögubbe med halsduk och färgglada julklappar med rosetter.',
+              prompt: 'with a cute smiling snowman wearing a colorful scarf and wrapped Christmas presents with ribbons'
+            },
+            {
+              id: 'xmas-3',
+              title: '🎄 Glittrande Julgran',
+              desc: 'En stor grön julgran med varma guldljus, kulor och en lysande stjärna.',
+              prompt: 'next to a decorated sparkling green Christmas tree with warm golden fairy lights, ornaments, and a shining star on top'
+            },
+            {
+              id: 'xmas-4',
+              title: '🏠 Pepparkakshus & Snö',
+              desc: 'Ett sött pepparkakshus med kristyr och godis i ett gnistrande snölandskap.',
+              prompt: 'in front of a magical gingerbread house decorated with white icing and colorful candy in a sparkling snowy winter wonderland'
+            },
+            {
+              id: 'xmas-5',
+              title: '🌌 Norrsken & Vintermagi',
+              desc: 'Färgglatt norrsken i blått, lila och rosa dansar på vinterhimlen över snön.',
+              prompt: 'under a magical night sky filled with glowing blue, purple, and pink northern lights aurora borealis over soft white snow'
+            }
+          ]
+        }
+      ];
+
+      // =======================================================================
+      // 2. APPLIKATIONENS STATE
+      // =======================================================================
+      const state = {
+        selectedThemeId: 'unicorns',
+        uploadedImageDataUrl: null,
+        imageSubjectEnglish: '',
+        latestAnalysisText: '',
+        selectedChoices: [],
+        currentSuggestions: THEMES[0].suggestions,
+        generatedImageUrl: null,
+        lastSummary: '',
+        gallery: [],
+        ttsEnabled: true,
+        cameraStream: null,
+        cameraFacingMode: 'environment',
+        modalImageUrl: '',
+        recognition: null,
+        isListening: false,
+        speechBaseText: ''
+      };
+
+      const GALLERY_STORAGE_KEY = 'liljas_bildstudio_galleri_v2';
+      const TTS_STORAGE_KEY = 'lilja_tts_on';
+
+      // =======================================================================
+      // 3. ROBUST INITIERING VID START
+      // =======================================================================
+      function initApp() {
+        try {
+          loadTtsSetting();
+          loadGallery();
+          renderThemes();
+          const activeTheme = getActiveTheme();
+          renderSuggestions(activeTheme.suggestions, false);
+          renderSelectedChips();
+          bindAllEvents();
+
+          if ('speechSynthesis' in window) {
+            window.speechSynthesis.getVoices();
+            window.speechSynthesis.onvoiceschanged = () => {
+              try {
+                window.speechSynthesis.getVoices();
+              } catch (e) {}
+            };
+          }
+        } catch (err) {
+          console.error('Init error:', err);
+        }
+      }
+
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', initApp);
+      } else {
+        initApp();
+      }
+
+      function getActiveTheme() {
+        return THEMES.find(t => t.id === state.selectedThemeId) || THEMES[0];
+      }
+
+      // =======================================================================
+      // 4. EVENT LISTENERS (ALLA KNAPPAR & INPUTS KOPPLAS SÄKERT)
+      // =======================================================================
+      function bindAllEvents() {
+        // Header
+        onClick('tts-toggle-btn', toggleVoiceCompanion);
+        onClick('help-open-btn', openHelpModal);
+
+        // Flikar
+        onClick('tab-studio', () => switchTab('studio'));
+        onClick('tab-gallery', () => switchTab('gallery'));
+
+        // Steg 1: Kamera & Filväljare
+        onClick('btn-take-photo', startCamera);
+        onClick('btn-capture-photo', capturePhoto);
+        onClick('btn-flip-camera', flipCamera);
+        onClick('btn-stop-camera', stopCamera);
+        onClick('btn-remove-img', clearUploadedImage);
+        onClick('btn-speak-analysis', speakAnalysis);
+
+        const fileInput = document.getElementById('file-upload-input');
+        if (fileInput) fileInput.addEventListener('change', handleFileSelect);
+
+        const camFallbackInput = document.getElementById('camera-fallback-input');
+        if (camFallbackInput) camFallbackInput.addEventListener('change', handleFileSelect);
+
+        // Steg 2: Tema-väljare (event delegation så varje kort alltid fungerar)
+        const themeGrid = document.getElementById('theme-grid');
+        if (themeGrid) {
+          themeGrid.addEventListener('click', (e) => {
+            const card = e.target.closest('[data-theme-id]');
+            if (card) {
+              selectTheme(card.getAttribute('data-theme-id'));
+            }
+          });
+        }
+
+        // Steg 2: Överraska mig & Förslagslista (event delegation)
+        onClick('btn-surprise-me', surpriseMe);
+
+        const suggList = document.getElementById('suggestions-list');
+        if (suggList) {
+          suggList.addEventListener('click', (e) => {
+            const speakBtn = e.target.closest('[data-speak-idx]');
+            if (speakBtn) {
+              const idx = parseInt(speakBtn.getAttribute('data-speak-idx'), 10);
+              if (!Number.isNaN(idx)) speakSuggestion(idx);
+              return;
+            }
+            const chooseBtn = e.target.closest('[data-choose-idx]');
+            if (chooseBtn) {
+              const idx = parseInt(chooseBtn.getAttribute('data-choose-idx'), 10);
+              if (!Number.isNaN(idx)) toggleSuggestion(idx);
+            }
+          });
+        }
+
+        // Steg 3: Valda brickor, Röstinmatning, Klistra in & Trolla fram bild
+        const chipsContainer = document.getElementById('selected-chips');
+        if (chipsContainer) {
+          chipsContainer.addEventListener('click', (e) => {
+            const removeBtn = e.target.closest('[data-remove-chip]');
+            if (removeBtn) {
+              const idx = parseInt(removeBtn.getAttribute('data-remove-chip'), 10);
+              if (!Number.isNaN(idx)) removeChoice(idx);
+            }
+          });
+        }
+
+        onClick('mic-btn', toggleSpeechToText);
+        onClick('btn-paste-clipboard', pasteFromClipboard);
+        onClick('generate-btn', generateMagicImage);
+
+        // Resultatkort
+        onClick('btn-speak-result', speakResult);
+        onClick('btn-zoom-result', () => openFullscreenImage(state.generatedImageUrl, state.lastSummary));
+        onClick('result-img', () => openFullscreenImage(state.generatedImageUrl, state.lastSummary));
+        onClick('save-gallery-btn', saveCurrentToGallery);
+        onClick('btn-download-result', downloadCurrentImage);
+        onClick('btn-regenerate-result', generateMagicImage);
+
+        // Galleri & JSON Export/Import
+        onClick('btn-export-album', exportGalleryJson);
+        const importInput = document.getElementById('import-json-input');
+        if (importInput) importInput.addEventListener('change', importGalleryJson);
+
+        const galleryGrid = document.getElementById('gallery-grid');
+        if (galleryGrid) {
+          galleryGrid.addEventListener('click', (e) => {
+            const goStudioBtn = e.target.closest('[data-go-studio]');
+            if (goStudioBtn) {
+              switchTab('studio');
+              return;
+            }
+            const zoomEl = e.target.closest('[data-gallery-zoom]');
+            if (zoomEl) {
+              const idx = parseInt(zoomEl.getAttribute('data-gallery-zoom'), 10);
+              const item = state.gallery[idx];
+              if (item) openFullscreenImage(item.imageUrl, item.title);
+              return;
+            }
+            const dlEl = e.target.closest('[data-gallery-dl]');
+            if (dlEl) {
+              const idx = parseInt(dlEl.getAttribute('data-gallery-dl'), 10);
+              const item = state.gallery[idx];
+              if (item) triggerDownload(item.imageUrl, `Liljas_Bild_${idx + 1}.jpg`);
+              return;
+            }
+            const delEl = e.target.closest('[data-gallery-del]');
+            if (delEl) {
+              const idx = parseInt(delEl.getAttribute('data-gallery-del'), 10);
+              if (!Number.isNaN(idx)) deleteGalleryItem(idx);
+            }
+          });
+        }
+
+        // Modaler
+        onClick('btn-close-help', closeHelpModal);
+        onClick('btn-ok-help', closeHelpModal);
+        onClick('help-modal', (e) => {
+          if (e.target && e.target.id === 'help-modal') closeHelpModal();
+        });
+
+        onClick('btn-close-img-modal', closeImageModal);
+        onClick('btn-download-modal-img', downloadModalImage);
+        onClick('image-modal', (e) => {
+          if (e.target && e.target.id === 'image-modal') closeImageModal();
+        });
+
+        onClick('btn-close-paste', closePasteModal);
+        onClick('btn-confirm-paste', confirmManualPaste);
+        onClick('paste-modal', (e) => {
+          if (e.target && e.target.id === 'paste-modal') closePasteModal();
+        });
+
+        window.addEventListener('beforeunload', () => {
+          stopCamera();
+          stopSpeechToText();
+          stopSpeech();
+        });
+      }
+
+      function onClick(id, handler) {
+        const el = document.getElementById(id);
+        if (el) {
+          el.addEventListener('click', handler);
+        }
+      }
+
+      // =======================================================================
+      // 5. RÖSTKOMPIS (SVENSK TTS UTAN EMOJINAMN & SYNKAD MED MIKROFON)
+      // =======================================================================
+      function loadTtsSetting() {
+        try {
+          const saved = localStorage.getItem(TTS_STORAGE_KEY);
+          if (saved !== null) state.ttsEnabled = saved === 'true';
+        } catch (e) {}
+        updateTtsButton();
+      }
+
+      function toggleVoiceCompanion() {
+        state.ttsEnabled = !state.ttsEnabled;
+        try {
+          localStorage.setItem(TTS_STORAGE_KEY, String(state.ttsEnabled));
+        } catch (e) {}
+
+        if (!state.ttsEnabled) {
+          stopSpeech();
+        }
+        updateTtsButton();
+        showToast(state.ttsEnabled ? '🔊 Röstkompisen är PÅ!' : '🔇 Röstkompisen är tyst.');
+      }
+
+      function updateTtsButton() {
+        const btn = document.getElementById('tts-toggle-btn');
+        const icon = document.getElementById('tts-icon');
+        const label = document.getElementById('tts-label');
+        if (!btn || !icon || !label) return;
+
+        if (state.ttsEnabled) {
+          btn.className = 'btn btn-sm btn-soft-blue';
+          icon.textContent = '🔊';
+          label.textContent = 'Röstkompis: PÅ';
+        } else {
+          btn.className = 'btn btn-sm btn-muted';
+          icon.textContent = '🔇';
+          label.textContent = 'Röstkompis: AV';
+        }
+      }
+
+      function cleanTextForSpeech(text) {
+        if (!text) return '';
+        return String(text)
+          .replace(/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}\u{FE00}-\u{FE0F}\u{200D}]/gu, '')
+          .replace(/[•*#_~`]/g, ' ')
+          .replace(/\s+/g, ' ')
+          .trim();
+      }
+
+      function stopSpeech() {
+        try {
+          if ('speechSynthesis' in window) {
+            window.speechSynthesis.cancel();
+          }
+        } catch (e) {}
+      }
+
+      function speakText(text, force = false) {
+        try {
+          if (!('speechSynthesis' in window)) {
+            if (force) showToast('Uppläsning stöds inte i denna webbläsare.');
+            return;
+          }
+          if (!state.ttsEnabled && !force) return;
+
+          if (state.isListening) {
+            stopSpeechToText();
+          }
+
+          stopSpeech();
+          const cleaned = cleanTextForSpeech(text);
+          if (!cleaned) return;
+
+          const utter = new SpeechSynthesisUtterance(cleaned);
+          utter.lang = 'sv-SE';
+          utter.rate = 0.94;
+          utter.pitch = 1.08;
+
+          const voices = window.speechSynthesis.getVoices();
+          const svVoice = voices.find(v => v.lang && v.lang.toLowerCase().startsWith('sv'));
+          if (svVoice) utter.voice = svVoice;
+
+          window.speechSynthesis.speak(utter);
+        } catch (e) {}
+      }
+
+      function speakAnalysis() {
+        const el = document.getElementById('ai-analysis-text');
+        const txt = state.latestAnalysisText || (el ? el.textContent : '');
+        speakText(txt, true);
+      }
+
+      function speakSuggestion(index) {
+        const item = state.currentSuggestions[index];
+        if (!item) return;
+        speakText(`${item.title}. ${item.desc}`, true);
+      }
+
+      function speakResult() {
+        const summary = state.lastSummary || 'din magiska bild';
+        speakText(`Tadaa! Här är din magiska bild med ${summary}!`, true);
+      }
+
+      // =======================================================================
+      // 6. TALK-TO-TEXT (SVENSK RÖSTINMATNING) & KLISTRA IN FRÅN URKLIPP
+      // =======================================================================
+      function toggleSpeechToText() {
+        if (state.isListening) {
+          stopSpeechToText();
+          return;
+        }
+
+        const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+        if (!SpeechRec) {
+          showToast('🎤 Din webbläsare stöder inte röstinmatning – skriv eller klistra in i rutan!');
+          return;
+        }
+
+        stopSpeech();
+
+        try {
+          const recognition = new SpeechRec();
+          recognition.lang = 'sv-SE';
+          recognition.interimResults = true;
+          recognition.continuous = false;
+
+          const inputEl = document.getElementById('custom-wish-input');
+          state.speechBaseText = inputEl ? inputEl.value.trim() : '';
+
+          recognition.onstart = () => {
+            state.isListening = true;
+            updateMicButton();
+            showToast('🔴 Lyssnar... Berätta vad du vill trolla fram!');
+          };
+
+          recognition.onresult = (event) => {
+            let spoken = '';
+            for (let i = 0; i < event.results.length; i++) {
+              spoken += event.results[i][0].transcript;
+            }
+            spoken = spoken.trim();
+            if (spoken && inputEl) {
+              inputEl.value = state.speechBaseText
+                ? `${state.speechBaseText} ${spoken}`
+                : spoken;
+            }
+          };
+
+          recognition.onerror = (event) => {
+            state.isListening = false;
+            updateMicButton();
+            if (event.error === 'not-allowed') {
+              showToast('🎤 Mikrofonen behöver tillåtelse för att lyssna.');
+            } else if (event.error !== 'aborted') {
+              showToast('🎤 Kunde inte höra riktigt – tryck på mikrofonen och prova igen!');
+            }
+          };
+
+          recognition.onend = () => {
+            const wasListening = state.isListening;
+            state.isListening = false;
+            updateMicButton();
+            if (wasListening && inputEl && inputEl.value.trim()) {
+              showToast('✨ Ditt tal lades till i önskerutan!');
+            }
+          };
+
+          state.recognition = recognition;
+          recognition.start();
+        } catch (e) {
+          state.isListening = false;
+          updateMicButton();
+          showToast('🎤 Kunde inte starta mikrofonen just nu.');
+        }
+      }
+
+      function stopSpeechToText() {
+        state.isListening = false;
+        updateMicButton();
+        if (state.recognition) {
+          try {
+            state.recognition.stop();
+          } catch (e) {}
+          state.recognition = null;
+        }
+      }
+
+      function updateMicButton() {
+        const btn = document.getElementById('mic-btn');
+        const icon = document.getElementById('mic-btn-icon');
+        const label = document.getElementById('mic-btn-label');
+        if (!btn || !icon || !label) return;
+
+        if (state.isListening) {
+          btn.className = 'btn btn-sm btn-listening';
+          icon.textContent = '🔴';
+          label.textContent = 'Lyssnar... Prata nu!';
+        } else {
+          btn.className = 'btn btn-sm btn-purple';
+          icon.textContent = '🎤';
+          label.textContent = 'Prata in önskemål';
+        }
+      }
+
+      async function pasteFromClipboard() {
+        const inputEl = document.getElementById('custom-wish-input');
+        if (navigator.clipboard && typeof navigator.clipboard.readText === 'function') {
+          try {
+            const clipText = await navigator.clipboard.readText();
+            if (clipText && clipText.trim()) {
+              const current = inputEl.value.trim();
+              inputEl.value = current ? `${current} ${clipText.trim()}` : clipText.trim();
+              showToast('✨ Inklistrat!');
+              return;
+            } else {
+              showToast('📋 Urklipp verkar vara tomt just nu.');
+              return;
+            }
+          } catch (err) {
+            // Fallback till manuell inklistringsruta om WebView blockerar urklipp
+          }
+        }
+        openPasteModal();
+      }
+
+      function openPasteModal() {
+        const box = document.getElementById('manual-paste-box');
+        if (box) box.value = '';
+        const modal = document.getElementById('paste-modal');
+        if (modal) modal.classList.remove('hidden');
+        setTimeout(() => {
+          if (box) box.focus();
+        }, 100);
+      }
+
+      function closePasteModal() {
+        const modal = document.getElementById('paste-modal');
+        if (modal) modal.classList.add('hidden');
+      }
+
+      function confirmManualPaste() {
+        const box = document.getElementById('manual-paste-box');
+        const pasted = box ? box.value.trim() : '';
+        if (pasted) {
+          const inputEl = document.getElementById('custom-wish-input');
+          if (inputEl) {
+            const current = inputEl.value.trim();
+            inputEl.value = current ? `${current} ${pasted}` : pasted;
+          }
+          showToast('✨ Inklistrat!');
+        }
+        closePasteModal();
+      }
+
+      // =======================================================================
+      // 7. BILDKOMPRIMERING VIA HTML5 CANVAS
+      // =======================================================================
+      function compressImageDataUrl(dataUrl, maxDim = 960, quality = 0.82) {
+        return new Promise((resolve) => {
+          if (!dataUrl || !dataUrl.startsWith('data:image')) {
+            resolve(dataUrl);
+            return;
+          }
+          const img = new Image();
+          img.onload = () => {
+            try {
+              let w = img.width;
+              let h = img.height;
+              if (w > maxDim || h > maxDim) {
+                if (w >= h) {
+                  h = Math.round((h * maxDim) / w);
+                  w = maxDim;
+                } else {
+                  w = Math.round((w * maxDim) / h);
+                  h = maxDim;
+                }
+              }
+              const canvas = document.createElement('canvas');
+              canvas.width = w;
+              canvas.height = h;
+              const ctx = canvas.getContext('2d');
+              ctx.fillStyle = '#ffffff';
+              ctx.fillRect(0, 0, w, h);
+              ctx.drawImage(img, 0, 0, w, h);
+              resolve(canvas.toDataURL('image/jpeg', quality));
+            } catch (e) {
+              resolve(dataUrl);
+            }
+          };
+          img.onerror = () => resolve(dataUrl);
+          img.src = dataUrl;
+        });
+      }
+
+      // =======================================================================
+      // 8. KAMERA & BILDUPPLADDNING (STEG 1)
+      // =======================================================================
+      async function startCamera() {
+        stopCamera();
+        const fallbackInput = document.getElementById('camera-fallback-input');
+
+        if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+          if (fallbackInput) fallbackInput.click();
+          return;
+        }
+
+        try {
+          const stream = await navigator.mediaDevices.getUserMedia({
+            video: { facingMode: state.cameraFacingMode },
+            audio: false
+          });
+          state.cameraStream = stream;
+          const videoEl = document.getElementById('camera-video');
+          if (videoEl) videoEl.srcObject = stream;
+          const camContainer = document.getElementById('camera-container');
+          if (camContainer) camContainer.classList.remove('hidden');
+          showToast('📷 Kameran är igång! Tryck på Knäpp kort!');
+        } catch (err) {
+          if (fallbackInput) fallbackInput.click();
+        }
+      }
+
+      function flipCamera() {
+        state.cameraFacingMode = state.cameraFacingMode === 'environment' ? 'user' : 'environment';
+        startCamera();
+      }
+
+      function stopCamera() {
+        if (state.cameraStream) {
+          try {
+            state.cameraStream.getTracks().forEach(t => t.stop());
+          } catch (e) {}
+          state.cameraStream = null;
+        }
+        const videoEl = document.getElementById('camera-video');
+        if (videoEl) videoEl.srcObject = null;
+        const camContainer = document.getElementById('camera-container');
+        if (camContainer) camContainer.classList.add('hidden');
+      }
+
+      async function capturePhoto() {
+        const videoEl = document.getElementById('camera-video');
+        if (!videoEl || !videoEl.videoWidth) return;
+
+        const canvas = document.createElement('canvas');
+        canvas.width = videoEl.videoWidth;
+        canvas.height = videoEl.videoHeight;
+        const ctx = canvas.getContext('2d');
+        ctx.drawImage(videoEl, 0, 0, canvas.width, canvas.height);
+
+        const rawDataUrl = canvas.toDataURL('image/jpeg', 0.9);
+        stopCamera();
+        await handleIncomingImage(rawDataUrl);
+      }
+
+      function handleFileSelect(event) {
+        const files = event.target && event.target.files;
+        if (!files || !files[0]) return;
+        const file = files[0];
+        const reader = new FileReader();
+        reader.onload = async (e) => {
+          if (e.target && e.target.result) {
+            await handleIncomingImage(e.target.result);
+          }
+        };
+        reader.readAsDataURL(file);
+        event.target.value = '';
+      }
+
+      async function handleIncomingImage(rawDataUrl) {
+        const compressed = await compressImageDataUrl(rawDataUrl, 960, 0.82);
+        state.uploadedImageDataUrl = compressed;
+
+        const previewImg = document.getElementById('uploaded-preview-img');
+        const previewBox = document.getElementById('uploaded-preview-box');
+        if (previewImg) previewImg.src = compressed;
+        if (previewBox) previewBox.classList.remove('hidden');
+
+        const bubble = document.getElementById('ai-analysis-box');
+        const textEl = document.getElementById('ai-analysis-text');
+        if (bubble) bubble.classList.remove('hidden');
+        if (textEl) {
+          textEl.textContent = 'Tittar noga på din fina bild och hittar på roliga idéer... ✨';
+        }
+
+        showToast('📸 Vilken fin bild! AI-kompisen tittar på den nu...');
+        await analyzeImageWithAI(compressed);
+      }
+
+      function clearUploadedImage() {
+        state.uploadedImageDataUrl = null;
+        state.imageSubjectEnglish = '';
+        state.latestAnalysisText = '';
+        const previewBox = document.getElementById('uploaded-preview-box');
+        const bubble = document.getElementById('ai-analysis-box');
+        if (previewBox) previewBox.classList.add('hidden');
+        if (bubble) bubble.classList.add('hidden');
+
+        const theme = getActiveTheme();
+        renderSuggestions(theme.suggestions, false);
+        showToast('Bilden borttagen.');
+      }
+
+      // =======================================================================
+      // 9. GEMINI API MED EXPONENTIELL BACKOFF (BILDANALYS & REKOMMENDATIONER)
+      // =======================================================================
+      async function fetchGeminiWithRetry(url, payload) {
+        const delays = [1000, 2000, 4000];
+        for (let i = 0; i <= delays.length; i++) {
+          try {
+            const response = await fetch(url, {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify(payload)
+            });
+            if (!response.ok) throw new Error('HTTP ' + response.status);
+            return await response.json();
+          } catch (err) {
+            if (i === delays.length) throw err;
+            await new Promise(res => setTimeout(res, delays[i]));
+          }
+        }
+      }
+
+      async function analyzeImageWithAI(compressedDataUrl) {
+        const theme = getActiveTheme();
+        const base64Data = compressedDataUrl.split(',')[1];
+        const apiKey = "";
+        const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${apiKey}`;
+
+        const promptText = `Du är en varm, snäll och lekfull AI-kompis för ett 7-årigt barn som heter Lilja.
+Titta noga på bilden som barnet har infogat (det kan t.ex. vara en person, ett husdjur, en teckning, ett gosedjur eller ett rum).
+Valt bildtema just nu är: "${theme.label}".
+
+1. Skriv en kort, glad och barnvänlig kommentar på svenska (max 2 meningar) om vad du ser i bilden och hur roligt det blir att utveckla den i temat "${theme.label}".
+2. Skriv en kort engelsk beskrivning av huvudmotivet i bilden (imageSubjectEnglish) så att det kan bevaras vid bildförvandling.
+3. Skapa exakt 4 skräddarsydda, kreativa och 100 % barnvänliga utvecklingsval baserade på JUST DET SOM SYNS I BILDEN kombinerat med temat "${theme.label}". Varje val ska ha en enkel titel som börjar med en passande emoji, en tydlig barnvänlig förklaring på svenska (desc) av vad som händer med bilden om hon väljer det, och en engelsk bildinstruktion (prompt).`;
+
+        const payload = {
+          contents: [{
+            role: 'user',
+            parts: [
+              { text: promptText },
+              { inlineData: { mimeType: 'image/jpeg', data: base64Data } }
+            ]
+          }],
+          generationConfig: {
+            responseMimeType: 'application/json',
+            responseSchema: {
+              type: 'OBJECT',
+              properties: {
+                friendlyGreeting: { type: 'STRING' },
+                imageSubjectEnglish: { type: 'STRING' },
+                suggestions: {
+                  type: 'ARRAY',
+                  items: {
+                    type: 'OBJECT',
+                    properties: {
+                      title: { type: 'STRING' },
+                      desc: { type: 'STRING' },
+                      prompt: { type: 'STRING' }
+                    },
+                    required: ['title', 'desc', 'prompt']
+                  }
+                }
+              },
+              required: ['friendlyGreeting', 'imageSubjectEnglish', 'suggestions']
+            }
+          }
+        };
+
+        try {
+          const result = await fetchGeminiWithRetry(apiUrl, payload);
+          const rawJson = result?.candidates?.[0]?.content?.parts?.[0]?.text;
+          const parsed = JSON.parse(rawJson);
+
+          const greeting = parsed.friendlyGreeting || `Vilken superfin bild! Nu kan vi trolla fram ${theme.label} med den!`;
+          state.latestAnalysisText = greeting;
+          state.imageSubjectEnglish = parsed.imageSubjectEnglish || '';
+
+          const textEl = document.getElementById('ai-analysis-text');
+          if (textEl) textEl.textContent = greeting;
+
+          speakText(greeting, false);
+
+          if (Array.isArray(parsed.suggestions) && parsed.suggestions.length > 0) {
+            const formatted = parsed.suggestions.slice(0, 5).map((s, idx) => ({
+              id: 'ai-' + Date.now() + '-' + idx,
+              title: s.title,
+              desc: s.desc,
+              prompt: s.prompt
+            }));
+            renderSuggestions(formatted, true);
+          }
+        } catch (err) {
+          const fallbackMsg = `Vilken fin bild! Klicka på de roliga idéerna i temat ${theme.label} så trollar vi med den!`;
+          state.latestAnalysisText = fallbackMsg;
+          const textEl = document.getElementById('ai-analysis-text');
+          if (textEl) textEl.textContent = fallbackMsg;
+          speakText(fallbackMsg, false);
+        }
+      }
+
+      // =======================================================================
+      // 10. TEMAN, FÖRSLAG & VALDA BRICKOR (STEG 2 & 3)
+      // =======================================================================
+      function renderThemes() {
+        const grid = document.getElementById('theme-grid');
+        if (!grid) return;
+        grid.innerHTML = THEMES.map(t => `
+          <button
+            type="button"
+            class="theme-card ${t.id === state.selectedThemeId ? 'selected' : ''}"
+            data-theme-id="${t.id}"
+          >
+            <span class="theme-emoji">${t.emoji}</span>
+            <span class="theme-name">${escapeHtml(t.label)}</span>
+          </button>
+        `).join('');
+      }
+
+      function selectTheme(themeId) {
+        if (!themeId) return;
+        state.selectedThemeId = themeId;
+        renderThemes();
+        const theme = getActiveTheme();
+        renderSuggestions(theme.suggestions, false);
+        showToast(`${theme.emoji} Bildtema valt: ${theme.label}`);
+
+        if (state.uploadedImageDataUrl) {
+          const textEl = document.getElementById('ai-analysis-text');
+          if (textEl) {
+            textEl.textContent = `Hittar nya roliga idéer i temat ${theme.label} för just din bild... ✨`;
+          }
+          analyzeImageWithAI(state.uploadedImageDataUrl);
+        }
+      }
+
+      function renderSuggestions(list, isPhotoBased = false) {
+        state.currentSuggestions = list;
+        const headingEl = document.getElementById('suggestions-heading');
+        const noticeEl = document.getElementById('photo-rec-notice');
+
+        if (headingEl) {
+          headingEl.textContent = isPhotoBased
+            ? '🌟 Idéer för just din bild:'
+            : '✨ Roliga idéer att välja:';
+        }
+        if (noticeEl) {
+          if (isPhotoBased) {
+            noticeEl.classList.remove('hidden');
+          } else {
+            noticeEl.classList.add('hidden');
+          }
+        }
+
+        const container = document.getElementById('suggestions-list');
+        if (!container) return;
+
+        container.innerHTML = list.map((item, idx) => {
+          const isChosen = state.selectedChoices.some(c => c.title === item.title);
+          return `
+            <div class="suggestion-item ${isChosen ? 'chosen' : ''}">
+              <div>
+                <h4 class="suggestion-title">${escapeHtml(item.title)}</h4>
+                <p class="suggestion-desc">${escapeHtml(item.desc)}</p>
+              </div>
+              <div class="suggestion-btns">
+                <button type="button" class="btn btn-sm btn-soft-purple" data-speak-idx="${idx}">
+                  <span>🔊 Lyssna</span>
+                </button>
+                <button type="button" class="btn btn-sm ${isChosen ? 'btn-blue' : 'btn-purple'} btn-choose" data-choose-idx="${idx}">
+                  <span>${isChosen ? '✅ Vald!' : '➕ Välj denna'}</span>
+                </button>
+              </div>
+            </div>
+          `;
+        }).join('');
+      }
+
+      function toggleSuggestion(index) {
+        const item = state.currentSuggestions[index];
+        if (!item) return;
+
+        const existingIdx = state.selectedChoices.findIndex(c => c.title === item.title);
+        if (existingIdx >= 0) {
+          state.selectedChoices.splice(existingIdx, 1);
+        } else {
+          state.selectedChoices.push({ ...item });
+        }
+        const noticeEl = document.getElementById('photo-rec-notice');
+        const isPhotoBased = noticeEl ? !noticeEl.classList.contains('hidden') : false;
+        renderSuggestions(state.currentSuggestions, isPhotoBased);
+        renderSelectedChips();
+      }
+
+      function surpriseMe() {
+        const theme = getActiveTheme();
+        const pool = state.currentSuggestions.length > 0 ? state.currentSuggestions : theme.suggestions;
+        const unselected = pool.filter(p => !state.selectedChoices.some(c => c.title === p.title));
+        const pickFrom = unselected.length > 0 ? unselected : pool;
+        const randomItem = pickFrom[Math.floor(Math.random() * pickFrom.length)];
+        if (!randomItem) return;
+
+        if (!state.selectedChoices.some(c => c.title === randomItem.title)) {
+          state.selectedChoices.push({ ...randomItem });
+        }
+        const noticeEl = document.getElementById('photo-rec-notice');
+        const isPhotoBased = noticeEl ? !noticeEl.classList.contains('hidden') : false;
+        renderSuggestions(state.currentSuggestions, isPhotoBased);
+        renderSelectedChips();
+        showToast(`🎲 Överraskning vald: ${randomItem.title}`);
+        speakText(`Överraskning! Jag valde ${randomItem.title}. ${randomItem.desc}`, false);
+      }
+
+      function renderSelectedChips() {
+        const container = document.getElementById('selected-chips');
+        if (!container) return;
+
+        if (state.selectedChoices.length === 0) {
+          container.innerHTML = `<span style="font-size:0.84rem; font-weight:700; color:var(--text-secondary);">Inga magiska val tillagda än – klicka på idéer i Steg 2!</span>`;
+          return;
+        }
+        container.innerHTML = state.selectedChoices.map((c, idx) => `
+          <span class="chip">
+            <span>${escapeHtml(c.title)}</span>
+            <button type="button" aria-label="Ta bort" data-remove-chip="${idx}">×</button>
+          </span>
+        `).join('');
+      }
+
+      function removeChoice(idx) {
+        state.selectedChoices.splice(idx, 1);
+        const noticeEl = document.getElementById('photo-rec-notice');
+        const isPhotoBased = noticeEl ? !noticeEl.classList.contains('hidden') : false;
+        renderSuggestions(state.currentSuggestions, isPhotoBased);
+        renderSelectedChips();
+      }
+
+      // =======================================================================
+      // 11. GRATIS BILDGENERERING (GEMINI 3.1 FLASH IMAGE + IMAGEN FALLBACK)
+      // =======================================================================
+      async function generateMagicImage() {
+        const theme = getActiveTheme();
+        const wishEl = document.getElementById('custom-wish-input');
+        const customWish = wishEl ? wishEl.value.trim() : '';
+
+        const chosenEnglish = state.selectedChoices.map(c => c.prompt).join(', ');
+        const chosenSwedish = state.selectedChoices.map(c => cleanTextForSpeech(c.title)).join(', ');
+        const summary = [chosenSwedish, customWish].filter(Boolean).join(' och ') || cleanTextForSpeech(theme.label);
+        state.lastSummary = summary;
+
+        setLoading(true, 'Trollar fram din bild... ✨', 'Blandar blått stjärnstoft, lila magi och rosa regnbågar!');
+
+        const apiKey = "";
+        const flashImageUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3.1-flash-image:generateContent?key=${apiKey}`;
+
+        let fullPrompt = `Create a joyful, bright, 100% child-friendly magical storybook illustration in the theme of "${theme.stylePrompt}". `;
+        if (chosenEnglish) {
+          fullPrompt += `Include these magical elements: ${chosenEnglish}. `;
+        }
+        if (customWish) {
+          fullPrompt += `Also include the child's special wish (translated safely into joyful visual details): "${customWish}". `;
+        }
+        fullPrompt += `Warm lighting, charming, wholesome, safe for a 7-year-old child, no scary or violent elements, no text watermarks.`;
+
+        const parts = [];
+        if (state.uploadedImageDataUrl) {
+          const base64Data = state.uploadedImageDataUrl.split(',')[1];
+          parts.push({
+            text: `Transform the attached photo gently and magically while keeping the main person, pet, or subject recognizable and happy. ${fullPrompt}`
+          });
+          parts.push({
+            inlineData: { mimeType: 'image/jpeg', data: base64Data }
+          });
+        } else {
+          parts.push({ text: fullPrompt });
+        }
+
+        const payload = {
+          contents: [{ role: 'user', parts }],
+          generationConfig: {
+            responseModalities: ['IMAGE'],
+            imageConfig: { aspectRatio: '1:1' }
+          }
+        };
+
+        try {
+          let rawOutUrl = null;
+
+          try {
+            const result = await fetchGeminiWithRetry(flashImageUrl, payload);
+            const imgPart = result?.candidates?.[0]?.content?.parts?.find(p => p.inlineData);
+            if (imgPart && imgPart.inlineData?.data) {
+              rawOutUrl = `data:${imgPart.inlineData.mimeType || 'image/png'};base64,${imgPart.inlineData.data}`;
+            }
+          } catch (primaryErr) {
+            // Fallback till Imagen 3.0 om gemini-3.1-flash-image inte svarar
+            const imagenUrl = `https://generativelanguage.googleapis.com/v1beta/models/imagen-3.0-generate-002:predict?key=${apiKey}`;
+            const imagenPrompt = state.imageSubjectEnglish
+              ? `${fullPrompt} Main subject: ${state.imageSubjectEnglish}.`
+              : fullPrompt;
+            const imagenRes = await fetchGeminiWithRetry(imagenUrl, {
+              instances: [{ prompt: imagenPrompt }],
+              parameters: { sampleCount: 1 }
+            });
+            const b64 = imagenRes?.predictions?.[0]?.bytesBase64Encoded;
+            if (b64) {
+              rawOutUrl = `data:image/png;base64,${b64}`;
+            }
+          }
+
+          if (!rawOutUrl) {
+            throw new Error('Ingen bild returnerades');
+          }
+
+          const compressedOut = await compressImageDataUrl(rawOutUrl, 960, 0.85);
+          showGeneratedResult(compressedOut);
+          showToast('🎉 Tadaa! Din magiska bild är klar!');
+          speakText(`Tadaa! Din magiska bild med ${summary} är klar!`, false);
+        } catch (err) {
+          const fallbackUrl = buildMagicStoryCardCanvas(theme, summary);
+          showGeneratedResult(fallbackUrl);
+          showToast('🪄 Sagokort skapat! Prova gärna igen om en liten stund.');
+        } finally {
+          setLoading(false);
+        }
+      }
+
+      function showGeneratedResult(imageUrl) {
+        state.generatedImageUrl = imageUrl;
+        const resImg = document.getElementById('result-img');
+        const resBox = document.getElementById('result-box');
+        if (resImg) resImg.src = imageUrl;
+        if (resBox) resBox.classList.remove('hidden');
+
+        const saveBtn = document.getElementById('save-gallery-btn');
+        if (saveBtn) {
+          saveBtn.disabled = false;
+          saveBtn.innerHTML = '<span>⭐ Spara i Mitt Galleri</span>';
+        }
+
+        if (resBox) {
+          resBox.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
+      }
+
+      function buildMagicStoryCardCanvas(theme, summary) {
+        const canvas = document.createElement('canvas');
+        canvas.width = 800;
+        canvas.height = 800;
+        const ctx = canvas.getContext('2d');
+
+        const grad = ctx.createLinearGradient(0, 0, 800, 800);
+        grad.addColorStop(0, '#bae6fd');
+        grad.addColorStop(0.5, '#e9d5ff');
+        grad.addColorStop(1, '#fbcfe8');
+        ctx.fillStyle = grad;
+        ctx.fillRect(0, 0, 800, 800);
+
+        ctx.strokeStyle = '#a855f7';
+        ctx.lineWidth = 18;
+        ctx.strokeRect(28, 28, 744, 744);
+
+        ctx.textAlign = 'center';
+        ctx.font = '130px sans-serif';
+        ctx.fillText(theme.emoji, 400, 260);
+
+        ctx.fillStyle = '#1e1b4b';
+        ctx.font = 'bold 42px sans-serif';
+        ctx.fillText('Liljas Sagokort', 400, 365);
+
+        ctx.fillStyle = '#6d28d9';
+        ctx.font = 'bold 28px sans-serif';
+        const words = summary.split(' ');
+        let line = '';
+        let y = 440;
+        for (const word of words) {
+          const testLine = line + word + ' ';
+          if (ctx.measureText(testLine).width > 640) {
+            ctx.fillText(line.trim(), 400, y);
+            line = word + ' ';
+            y += 42;
+          } else {
+            line = testLine;
+          }
+        }
+        ctx.fillText(line.trim(), 400, y);
+
+        ctx.font = '48px sans-serif';
+        ctx.fillText('✨ 💙 💜 💖 ✨', 400, 680);
+
+        return canvas.toDataURL('image/jpeg', 0.85);
+      }
+
+      function downloadCurrentImage() {
+        if (!state.generatedImageUrl) return;
+        triggerDownload(state.generatedImageUrl, `Liljas_Magiska_Bild_${Date.now()}.jpg`);
+      }
+
+      function downloadModalImage() {
+        if (!state.modalImageUrl) return;
+        triggerDownload(state.modalImageUrl, `Liljas_Magiska_Bild_${Date.now()}.jpg`);
+      }
+
+      function triggerDownload(url, filename) {
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = filename;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        showToast('💾 Bilden laddades ner!');
+      }
+
+      // =======================================================================
+      // 12. LOKALT GALLERI (LOCALSTORAGE + JSON EXPORT/IMPORT)
+      // =======================================================================
+      function loadGallery() {
+        try {
+          const raw = localStorage.getItem(GALLERY_STORAGE_KEY);
+          state.gallery = raw ? JSON.parse(raw) : [];
+        } catch (e) {
+          state.gallery = [];
+        }
+        updateGalleryStats();
+        renderGallery();
+      }
+
+      function persistGallery() {
+        try {
+          localStorage.setItem(GALLERY_STORAGE_KEY, JSON.stringify(state.gallery));
+          updateGalleryStats();
+          return true;
+        } catch (e) {
+          showToast('⚠️ Galleriet i webbläsaren är fullt! Spara ner albumet eller ta bort en bild.');
+          updateGalleryStats();
+          return false;
+        }
+      }
+
+      function updateGalleryStats() {
+        const count = state.gallery.length;
+        const pill = document.getElementById('gallery-count-pill');
+        if (pill) pill.textContent = count;
+
+        let bytes = 0;
+        try {
+          const raw = localStorage.getItem(GALLERY_STORAGE_KEY) || '';
+          bytes = raw.length * 2;
+        } catch (e) {}
+        const mb = (bytes / (1024 * 1024)).toFixed(1);
+        const infoEl = document.getElementById('gallery-memory-info');
+        if (infoEl) {
+          infoEl.textContent = `${count} ${count === 1 ? 'bild sparad' : 'bilder sparade'} (${mb} MB)`;
+        }
+      }
+
+      async function saveCurrentToGallery() {
+        if (!state.generatedImageUrl) return;
+        const theme = getActiveTheme();
+        const compressed = await compressImageDataUrl(state.generatedImageUrl, 840, 0.80);
+
+        const entry = {
+          id: 'img-' + Date.now(),
+          title: state.lastSummary || theme.label,
+          date: new Date().toLocaleDateString('sv-SE'),
+          imageUrl: compressed
+        };
+
+        state.gallery.unshift(entry);
+        if (!persistGallery()) {
+          state.gallery.shift();
+          updateGalleryStats();
+          return;
+        }
+
+        const btn = document.getElementById('save-gallery-btn');
+        if (btn) {
+          btn.disabled = true;
+          btn.innerHTML = '<span>✅ Sparad i Galleriet!</span>';
+        }
+        renderGallery();
+        showToast('💖 Sparad i Mitt Galleri!');
+      }
+
+      function renderGallery() {
+        const grid = document.getElementById('gallery-grid');
+        if (!grid) return;
+
+        if (state.gallery.length === 0) {
+          grid.innerHTML = `
+            <div class="gallery-empty" style="grid-column: 1 / -1;">
+              <div style="font-size:3rem; margin-bottom:8px;">🦄✨</div>
+              <h3 style="margin:0 0 6px; font-size:1.15rem; font-weight:900; color:var(--purple-dark);">
+                Ditt galleri är tomt än så länge!
+              </h3>
+              <p style="margin:0 0 14px; font-size:0.9rem; font-weight:700; color:var(--text-secondary);">
+                Gå till Skapa Bild och trolla fram ditt första magiska konstverk!
+              </p>
+              <button type="button" class="btn btn-rainbow" data-go-studio="true">
+                <span>🪄 Gå till Bildstudion</span>
+              </button>
+            </div>
+          `;
+          return;
+        }
+
+        grid.innerHTML = state.gallery.map((item, idx) => `
+          <article class="gallery-item">
+            <img src="${item.imageUrl}" alt="${escapeHtml(item.title)}" data-gallery-zoom="${idx}" />
+            <div class="gallery-item-body">
+              <div>
+                <h3 style="margin:0 0 3px; font-size:0.98rem; font-weight:900; color:var(--text-primary);">
+                  ${escapeHtml(item.title)}
+                </h3>
+                <p style="margin:0; font-size:0.78rem; font-weight:700; color:var(--purple-dark);">
+                  📅 ${escapeHtml(item.date)}
+                </p>
+              </div>
+              <div style="display:flex; gap:6px;">
+                <button type="button" class="btn btn-sm btn-soft-blue" style="flex:1;" data-gallery-dl="${idx}">
+                  <span>💾 Ladda ner</span>
+                </button>
+                <button type="button" class="btn btn-sm btn-soft-pink" data-gallery-del="${idx}">
+                  <span>🗑️</span>
+                </button>
+              </div>
+            </div>
+          </article>
+        `).join('');
+      }
+
+      function deleteGalleryItem(idx) {
+        state.gallery.splice(idx, 1);
+        persistGallery();
+        renderGallery();
+        showToast('🗑️ Bilden togs bort från galleriet.');
+      }
+
+      function exportGalleryJson() {
+        if (state.gallery.length === 0) {
+          showToast('Galleriet är tomt – skapa en bild först!');
+          return;
+        }
+        const blob = new Blob([JSON.stringify(state.gallery, null, 2)], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        triggerDownload(url, `Liljas_Magiska_Album_${new Date().toISOString().slice(0, 10)}.json`);
+        setTimeout(() => URL.revokeObjectURL(url), 1500);
+      }
+
+      function importGalleryJson(event) {
+        const files = event.target && event.target.files;
+        if (!files || !files[0]) return;
+        const reader = new FileReader();
+        reader.onload = async (e) => {
+          try {
+            const parsed = JSON.parse(e.target.result);
+            if (!Array.isArray(parsed)) throw new Error('Ogiltigt format');
+
+            const imported = [];
+            for (const item of parsed) {
+              if (item && item.imageUrl) {
+                const safeImg = await compressImageDataUrl(item.imageUrl, 840, 0.80);
+                imported.push({
+                  id: item.id || ('imp-' + Date.now() + '-' + Math.random()),
+                  title: item.title || 'Magisk bild',
+                  date: item.date || new Date().toLocaleDateString('sv-SE'),
+                  imageUrl: safeImg
+                });
+              }
+            }
+            state.gallery = [...imported, ...state.gallery];
+            if (persistGallery()) {
+              renderGallery();
+              showToast(`📥 Hämtade ${imported.length} magiska bilder!`);
+            }
+          } catch (err) {
+            showToast('⚠️ Kunde inte läsa albumfilen.');
+          }
+        };
+        reader.readAsText(files[0]);
+        event.target.value = '';
+      }
+
+      // =======================================================================
+      // 13. FLIKAR, MODALER & HJÄLPFUNKTIONER
+      // =======================================================================
+      function switchTab(tabName) {
+        const studioView = document.getElementById('view-studio');
+        const galleryView = document.getElementById('view-gallery');
+        const tabStudio = document.getElementById('tab-studio');
+        const tabGallery = document.getElementById('tab-gallery');
+
+        if (tabName === 'studio') {
+          if (studioView) studioView.classList.remove('hidden');
+          if (galleryView) galleryView.classList.add('hidden');
+          if (tabStudio) tabStudio.className = 'tab-btn active-studio';
+          if (tabGallery) tabGallery.className = 'tab-btn';
+        } else {
+          stopCamera();
+          if (studioView) studioView.classList.add('hidden');
+          if (galleryView) galleryView.classList.remove('hidden');
+          if (tabStudio) tabStudio.className = 'tab-btn';
+          if (tabGallery) tabGallery.className = 'tab-btn active-gallery';
+          renderGallery();
+        }
+      }
+
+      function openHelpModal() {
+        const modal = document.getElementById('help-modal');
+        if (modal) modal.classList.remove('hidden');
+      }
+
+      function closeHelpModal() {
+        const modal = document.getElementById('help-modal');
+        if (modal) modal.classList.add('hidden');
+      }
+
+      function openFullscreenImage(url, title) {
+        if (!url) return;
+        state.modalImageUrl = url;
+        const img = document.getElementById('image-modal-img');
+        const titleEl = document.getElementById('image-modal-title');
+        const modal = document.getElementById('image-modal');
+        if (img) img.src = url;
+        if (titleEl) titleEl.textContent = title || 'Din magiska bild';
+        if (modal) modal.classList.remove('hidden');
+      }
+
+      function closeImageModal() {
+        const modal = document.getElementById('image-modal');
+        if (modal) modal.classList.add('hidden');
+      }
+
+      function setLoading(isLoading, title = '', subtitle = '') {
+        const overlay = document.getElementById('loading-overlay');
+        if (!overlay) return;
+        if (isLoading) {
+          const titleEl = document.getElementById('loading-title');
+          const subEl = document.getElementById('loading-subtitle');
+          if (titleEl) titleEl.textContent = title;
+          if (subEl) subEl.textContent = subtitle;
+          overlay.classList.remove('hidden');
+        } else {
+          overlay.classList.add('hidden');
+        }
+      }
+
+      let toastTimer = null;
+      function showToast(message) {
+        const el = document.getElementById('toast-banner');
+        if (!el) return;
+        el.textContent = message;
+        el.classList.remove('hidden');
+        if (toastTimer) clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          el.classList.add('hidden');
+        }, 3200);
+      }
+
+      function escapeHtml(str) {
+        return String(str || '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+    })();
+  </script>
+</body>
+</html>
