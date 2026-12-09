@@ -73,8 +73,28 @@
     const STORAGE_KEY_DEVICE_LOCK = "blom_lilja_device_lock_v1";
 
     // =========================================================================
-    // TRIPPEL-BACKUP (ImmortalStore: IndexedDB + localStorage + Moln-brygga)
+    // TRIPPEL-BACKUP + COOKIE-BRYGGA (ImmortalStore: Cookie + IndexedDB + LS)
     // =========================================================================
+    const CookieBridge = {
+      set(name, value, days = 3650) {
+        try {
+          const expires = new Date(Date.now() + days * 864e5).toUTCString();
+          document.cookie = `${name}=${encodeURIComponent(JSON.stringify(value))}; expires=${expires}; path=/; SameSite=Lax`;
+        } catch (e) {}
+      },
+      get(name) {
+        try {
+          const match = document.cookie.match(new RegExp('(?:^|; )' + name.replace(/([.$?*|{}()[\]\\/+^])/g, '\\$1') + '=([^;]*)'));
+          return match ? JSON.parse(decodeURIComponent(match[1])) : null;
+        } catch (e) { return null; }
+      },
+      remove(name) {
+        try {
+          document.cookie = `${name}=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/; SameSite=Lax`;
+        } catch (e) {}
+      }
+    };
+
     const ImmortalStore = {
       dbName: "BlomLiljaImmortalDB",
       storeName: "kv_backup",
@@ -97,6 +117,10 @@
       async set(key, value) {
         const serialized = JSON.stringify({ v: value, t: Date.now() });
         try { localStorage.setItem("immortal_" + key, serialized); } catch (e) {}
+        if (key === "device_lock") {
+          if (value) CookieBridge.set("bl_vip_lock", value);
+          else CookieBridge.remove("bl_vip_lock");
+        }
         const db = await this.getDB();
         if (db) {
           try {
@@ -132,6 +156,10 @@
           else if (pIdb) chosen = pIdb.v;
           else if (pLs) chosen = pLs.v;
         } catch (e) {}
+        if ((chosen === null || chosen === undefined) && key === "device_lock") {
+          const fromCookie = CookieBridge.get("bl_vip_lock");
+          if (fromCookie) return fromCookie;
+        }
         return chosen !== null && chosen !== undefined ? chosen : fallback;
       }
     };
@@ -1195,7 +1223,7 @@
     };
 
     // =========================================================================
-    // HUVUDAPPLIKATION: BLOM & LILJAS FAMILJECHATT
+    // HUVUDKOMPONENT: APP
     // =========================================================================
     function App() {
       const [fbReady, setFbReady] = useState(Boolean(window.__FB_SDK__));
@@ -1203,14 +1231,15 @@
         try {
           const saved = localStorage.getItem(STORAGE_KEY_FB);
           return saved ? JSON.parse(saved) : DEFAULT_FIREBASE_CONFIG;
-        } catch (e) { return DEFAULT_FIREBASE_CONFIG; }
+        } catch (e) {
+          return DEFAULT_FIREBASE_CONFIG;
+        }
       });
-
-      const [cloudStatus, setCloudStatus] = useState("connecting");
       const [dbInstance, setDbInstance] = useState(null);
       const [authUser, setAuthUser] = useState(null);
+      const [cloudStatus, setCloudStatus] = useState("connecting");
 
-      // Säkerhetslås & Enhetsnyckel
+      // Säkerhetslås & Enhetsnyckel (URL + Cookie + localStorage + IndexedDB)
       const [deviceLock, setDeviceLock] = useState(() => {
         try {
           const params = new URLSearchParams(window.location.search);
@@ -1218,18 +1247,35 @@
           const urlUser = params.get("user");
           const isVip = params.get("vip") === "1";
 
-          if (urlRoom && isVip) {
+          if (urlRoom && (isVip || urlUser === "lilja")) {
+            const targetUser = urlUser || "lilja";
             const unlocked = {
               roomCode: urlRoom.join("-"),
-              userId: urlUser || "lilja",
-              lockedChild: (urlUser || "lilja") === "lilja"
+              userId: targetUser,
+              lockedChild: targetUser === "lilja"
             };
             localStorage.setItem(STORAGE_KEY_DEVICE_LOCK, JSON.stringify(unlocked));
-            window.history.replaceState({}, "", window.location.pathname);
+            CookieBridge.set("bl_vip_lock", unlocked);
+
+            // Behåll VIP-parametrarna i URL:en så att "Lägg till på hemskärmen"
+            // ALLTID sparar den kompletta autoinloggningslänken!
+            const keepUrl = new URL(window.location.href);
+            keepUrl.searchParams.set("room", unlocked.roomCode);
+            keepUrl.searchParams.set("vip", "1");
+            keepUrl.searchParams.set("user", targetUser);
+            window.history.replaceState({}, "", keepUrl.toString());
             return unlocked;
           }
+
           const saved = localStorage.getItem(STORAGE_KEY_DEVICE_LOCK);
-          return saved ? JSON.parse(saved) : null;
+          if (saved) return JSON.parse(saved);
+
+          const fromCookie = CookieBridge.get("bl_vip_lock");
+          if (fromCookie) {
+            localStorage.setItem(STORAGE_KEY_DEVICE_LOCK, JSON.stringify(fromCookie));
+            return fromCookie;
+          }
+          return null;
         } catch (e) { return null; }
       });
 
@@ -1268,6 +1314,7 @@
       const handleUnlockDevice = (lockObj) => {
         setDeviceLock(lockObj);
         try { localStorage.setItem(STORAGE_KEY_DEVICE_LOCK, JSON.stringify(lockObj)); } catch (e) {}
+        CookieBridge.set("bl_vip_lock", lockObj);
         ImmortalStore.set("device_lock", lockObj);
         if (lockObj.roomCode) setRoomIcons(parseEmojiCode(lockObj.roomCode) || ["cat", "rocket", "icecream"]);
         if (lockObj.userId) setActiveUserId(lockObj.userId);
@@ -1275,7 +1322,11 @@
 
       const handleLockDevice = () => {
         setDeviceLock(null);
-        try { localStorage.removeItem(STORAGE_KEY_DEVICE_LOCK); } catch (e) {}
+        try {
+          localStorage.removeItem(STORAGE_KEY_DEVICE_LOCK);
+          CookieBridge.remove("bl_vip_lock");
+          window.history.replaceState({}, "", window.location.pathname);
+        } catch (e) {}
         ImmortalStore.set("device_lock", null);
       };
 
